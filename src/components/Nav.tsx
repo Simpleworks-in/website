@@ -14,8 +14,8 @@ const WHATSAPP_HREF = whatsappHref();
 const baseLinks = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
-  { href: "/startup-mentor-bengaluru", label: "Startups" },
   { href: "/programmes", label: "Pricing" },
+  { href: "/startup-mentor-bengaluru", label: "Startups" },
   { href: "/blog", label: "Blog" },
   { href: "/resources", label: "Resources" },
   { href: "/contact", label: "Contact" },
@@ -23,7 +23,7 @@ const baseLinks = [
 
 const links = STORIES_PAGE_LIVE
   ? [
-      ...baseLinks.slice(0, 4),
+      ...baseLinks.slice(0, 3),
       // Full label from 1280px; "Stories" between 1024 and 1280, where the menu is tight.
       {
         href: "/client-success-stories",
@@ -31,7 +31,7 @@ const links = STORIES_PAGE_LIVE
         shortLabel: "Stories",
         lgOnly: true,
       },
-      ...baseLinks.slice(4),
+      ...baseLinks.slice(3),
     ]
   : baseLinks;
 
