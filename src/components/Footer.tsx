@@ -181,12 +181,22 @@ export default function Footer() {
           </li>
           <li>
             <Link
-              href="/msme-business-coach"
+              href="/programmes"
               className="text-xs tracking-wide-3 text-mid transition-colors hover:text-red"
             >
-              MSME Business Coach
+              Pricing
             </Link>
           </li>
+          {STORIES_PAGE_LIVE ? (
+            <li>
+              <Link
+                href="/client-success-stories"
+                className="text-xs tracking-wide-3 text-mid transition-colors hover:text-red"
+              >
+                Client Stories
+              </Link>
+            </li>
+          ) : null}
           <li>
             <Link
               href="/startup-mentor-bengaluru"
@@ -197,18 +207,10 @@ export default function Footer() {
           </li>
           <li>
             <Link
-              href="/tamil-nadu-msme-consultant"
+              href="/msme-business-coach"
               className="text-xs tracking-wide-3 text-mid transition-colors hover:text-red"
             >
-              Tamil Nadu
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/programmes"
-              className="text-xs tracking-wide-3 text-mid transition-colors hover:text-red"
-            >
-              Pricing
+              MSME Business Coach
             </Link>
           </li>
           <li>
@@ -227,16 +229,14 @@ export default function Footer() {
               Resources
             </Link>
           </li>
-          {STORIES_PAGE_LIVE ? (
-            <li>
-              <Link
-                href="/client-success-stories"
-                className="text-xs tracking-wide-3 text-mid transition-colors hover:text-red"
-              >
-                Client Stories
-              </Link>
-            </li>
-          ) : null}
+          <li>
+            <Link
+              href="/tamil-nadu-msme-consultant"
+              className="text-xs tracking-wide-3 text-mid transition-colors hover:text-red"
+            >
+              Tamil Nadu
+            </Link>
+          </li>
           <li>
             <Link
               href="/simpleworks-questions"
