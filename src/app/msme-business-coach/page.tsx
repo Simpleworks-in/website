@@ -44,8 +44,8 @@ export const metadata: Metadata = {
 
 
 const STATS = [
-  { num: "About 30", label: "years in large companies, rising to COO with full P&L" },
-  { num: "Nearly 10", label: "years inside MSMEs, as co-founder and on the management team" },
+  { num: "30", label: "years in large companies, rising to COO with full P&L" },
+  { num: "10", label: "years working in his own MSME" },
   { num: "About 3,000", label: "MSME partners worked with and coached" },
   { num: "1-to-1", label: "no junior team, no group batches" },
 ];
@@ -453,7 +453,7 @@ export default function MsmeBusinessCoachPage() {
                   i === 1 ? "md:border-t-0" : ""
                 } ${i >= 2 ? "lg:border-t-0" : ""}`}
               >
-                <p className="whitespace-nowrap text-[40px] md:text-[44px] font-bold text-red tracking-tight-1 leading-none mb-3">
+                <p className="whitespace-nowrap text-[40px] md:text-[44px] lg:text-[36px] xl:text-[44px] font-bold text-red tracking-tight-1 leading-none mb-3">
                   {s.num}
                 </p>
                 <p className="text-[14px] text-light leading-snug max-w-[260px]">
@@ -465,20 +465,6 @@ export default function MsmeBusinessCoachPage() {
         </div>
       </section>
 
-      {/* IN SHORT */}
-      <section className="border-t border-rule py-8 md:py-10">
-        <div className={WRAP}>
-          <div className="max-w-[720px]">
-            <Eyebrow>In short</Eyebrow>
-            <p className="text-[17px] md:text-[20px] text-ink leading-[1.7]">
-              One-to-one business coaching for founder-led MSMEs with ₹10–200
-              crore in revenue, led personally by Premraj Menon. You get a
-              diagnosed constraint, a costed plan and a weekly review rhythm
-              your team can run. Online across India, and on site in Bengaluru.
-            </p>
-          </div>
-        </div>
-      </section>
 
       {/* 3. RECOGNISE */}
       <section id="signs" className={SECTION}>
