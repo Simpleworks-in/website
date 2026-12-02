@@ -155,7 +155,7 @@ const WHY = {
   eyebrow: "Why Premraj",
   heading: { text: "A consultant who has", red: "sold through the channel." },
   points: [
-    "Nearly 10 years inside MSMEs, with around 3,000 MSME partners.",
+    "10 years inside MSMEs, with around 3,000 MSME partners.",
     "In telecom at BPL Mobile, Airtel and Tata Docomo: sales and distribution, business operations, customer lifecycle management and customer interactions (call centres and relationship centres), ending as Chief Operating Officer of the Kerala circle at Tata Docomo.",
     "Before that, Premraj worked on the business side at Usha International, Apollo Tyres and MRF.",
     "Co-founded Viworks Ventures, working with startups on their sales and go-to-market.",

@@ -134,7 +134,7 @@ const CAREER = [
   ["Software", "Neoffice, from September 2019: management team, running growth and strategy. Neoffice won the ET-SIDBI MSME award for Best Exporter, Micro category, 2019"],
   [
     "Partners",
-    "About 30 years working with around 3,000 MSME partners: dealers, channel partners and others, and coaching them to improve results",
+    "30 years working with around 3,000 MSME partners: dealers, channel partners and others, and coaching them to improve results",
   ],
   ["1987", "Sales trainee, Usha International"],
   ["Tyres", "MRF and Apollo Tyres: dealer networks and government sales"],

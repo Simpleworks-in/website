@@ -107,7 +107,7 @@ export const WHO = {
 
 export const WHY = {
   eyebrow: "Why Simpleworks",
-  heading: { text: "30 years in large companies.", red: "Nearly 10 years inside MSMEs like yours." },
+  heading: { text: "30 years in large companies.", red: "10 years inside MSMEs like yours." },
   portraitAlt: "Premraj Menon, business growth consultant, Bangalore",
   // Directly under the H2. Order matters: item 1 is the main point.
   points: [
@@ -139,7 +139,7 @@ export const WHY = {
       text: "MSME dealers and distributors coached on business performance across three decades",
     },
     {
-      figure: "Nearly 10 yrs",
+      figure: "10 yrs",
       text: "Managing MSMEs: co-founded Viworks Ventures, then ran growth and strategy on the management team at Neoffice (2016–2025)",
     },
   ],

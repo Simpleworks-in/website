@@ -102,11 +102,11 @@ export default function PremrajBio({
             </p>
             <div className="grid gap-8 lg:grid-cols-2 lg:gap-10 mb-8">
               <CareerColumn
-                eyebrow="The C-suite view · About 30 years"
+                eyebrow="The C-suite view · 30 years"
                 rows={CSUITE_VIEW}
               />
               <CareerColumn
-                eyebrow="The owner’s view · Nearly 10 years"
+                eyebrow="The owner’s view · 10 years"
                 rows={OWNER_VIEW}
               />
             </div>

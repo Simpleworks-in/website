@@ -106,7 +106,7 @@ const CHOOSER = {
 };
 
 const FOUNDER =
-  "You work with Premraj himself, not a team. 39 years in business, nearly 10 of them inside MSMEs, and before that the business side at Usha International, Apollo Tyres and MRF.";
+  "You work with Premraj himself, not a team. 39 years in business, 10 of them inside MSMEs, and before that the business side at Usha International, Apollo Tyres and MRF.";
 
 type Programme = {
   id: string;

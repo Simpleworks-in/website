@@ -230,7 +230,7 @@ const WHY = {
     { title: "Built for lean teams, not enterprise functions", text: "No cascade through six layers. One page for the company and one for each team." },
     { title: "No software dependency", text: "A shared Excel sheet and a fixed weekly meeting are enough. The chemical manufacturer ran its whole quarter on one. Software can come later, once the habit exists." },
     { title: "Two live quarters before handover", text: "We stay through two quarters, so the first rough edges are fixed with you, not left behind." },
-    { title: "Premraj Menon leads every engagement personally", text: "39 years in business, and nearly ten years with MSMEs, about 3,000 MSME partners. You work with him directly, not with a junior team." },
+    { title: "Premraj Menon leads every engagement personally", text: "39 years in business, and 10 years inside MSMEs, about 3,000 MSME partners. You work with him directly, not with a junior team." },
   ],
 };
 

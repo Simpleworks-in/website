@@ -45,7 +45,7 @@ export const metadata: Metadata = {
 
 const STATS = [
   { num: "30", label: "years in large companies, rising to COO with full P&L" },
-  { num: "10", label: "years working in his own MSME" },
+  { num: "10", label: "years inside MSMEs, as co-founder and on the management team" },
   { num: "About 3,000", label: "MSME partners worked with and coached" },
   { num: "1-to-1", label: "no junior team, no group batches" },
 ];
@@ -151,7 +151,7 @@ const WHY_CARDS = [
   },
   {
     title: "39 years of senior operating experience",
-    body: "Premraj has held senior leadership roles across five industries — Consumer Durables, Tyres, Automotive, Telecom, and SaaS. That’s not theory or certification. It’s tested judgment applied to your reality. About 30 years in large companies up to COO, then nearly 10 years inside MSMEs.",
+    body: "Premraj has held senior leadership roles across five industries — Consumer Durables, Tyres, Automotive, Telecom, and SaaS. That’s not theory or certification. It’s tested judgment applied to your reality. 30 years in large companies up to COO, then 10 years inside MSMEs.",
   },
   {
     title: "No reports left behind on a desk",
@@ -402,7 +402,7 @@ export default function MsmeBusinessCoachPage() {
               <p className="text-[16px] md:text-[18px] italic text-mid leading-[1.65] mb-8">
                 Growth stalled and every decision still lands on your desk?
                 Premraj Menon, a former COO with 30 years in large companies and
-                10 years working in his own MSME, works with you one-to-one to
+                10 years inside MSMEs, works with you one-to-one to
                 pinpoint your real business problem, build a practical growth
                 plan and carry it out with your team. Business coaching in India
                 for founders in the ₹10–200 crore range: in person in Bangalore,
@@ -611,9 +611,9 @@ export default function MsmeBusinessCoachPage() {
         lead={
           <>
             Most advisors bring one view of a business. Premraj Menon
-            brings two: the C-suite view from about 30 years in large
+            brings two: the C-suite view from 30 years in large
             companies, rising to COO with full P&amp;L, and the
-            owner&rsquo;s view from nearly 10 years inside MSMEs. He now
+            owner&rsquo;s view from 10 years inside MSMEs. He now
             works as a business coach in Bangalore for founder-led MSMEs
             and SMEs.
           </>

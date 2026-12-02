@@ -105,7 +105,7 @@ const QUESTIONS5 = {
   items: [
     {
       q: "Has the consultant run a business, or only advised one?",
-      a: "Premraj ran sales, distribution and operations in telecom, ending as Chief Operating Officer of the Kerala circle at Tata Docomo, and has spent nearly 10 years inside MSMEs.",
+      a: "Premraj ran sales, distribution and operations in telecom, ending as Chief Operating Officer of the Kerala circle at Tata Docomo, and has spent 10 years inside MSMEs.",
     },
     {
       q: "Have they worked with businesses like mine?",
@@ -174,7 +174,7 @@ const WHY = {
   eyebrow: "Why Premraj",
   heading: { text: "A consultant who has worked", red: "inside MSMEs." },
   experience: [
-    "Nearly 10 years inside MSMEs, with around 3,000 MSME partners.",
+    "10 years inside MSMEs, with around 3,000 MSME partners.",
     "Co-founded Viworks Ventures, working with startups on their sales and go-to-market.",
     "Worked on the business side at Usha International, Apollo Tyres and MRF.",
     "In telecom at BPL Mobile, Airtel and Tata Docomo: sales and distribution, business operations and customer service, ending as Chief Operating Officer of the Kerala circle at Tata Docomo.",

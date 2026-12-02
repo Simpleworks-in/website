@@ -44,8 +44,8 @@ export const metadata: Metadata = {
 
 
 const STATS = [
-  { num: "About 30", label: "years in large companies, rising to COO with full P&L" },
-  { num: "Nearly 10", label: "years inside MSMEs, as co-founder and on the management team" },
+  { num: "30", label: "years in large companies, rising to COO with full P&L" },
+  { num: "10", label: "years inside MSMEs, as co-founder and on the management team" },
   { num: "1-to-1", label: "in person in Bangalore or online, no junior team" },
 ];
 
@@ -736,8 +736,8 @@ export default function FamilyBusinessConsultingPage() {
         subLine="Premraj Menon · Founder, Simpleworks Consulting · In person in Bangalore · Online across India"
         lead={
           <>
-            Premraj Menon spent about 30 years in large companies, rising to COO
-            with full P&amp;L, and nearly 10 years inside MSMEs, as co-founder
+            Premraj Menon spent 30 years in large companies, rising to COO
+            with full P&amp;L, and 10 years inside MSMEs, as co-founder
             and on the management team. He now works with family business owners
             and the next generation, in person in Bangalore and online across
             India.
