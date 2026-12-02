@@ -294,7 +294,7 @@ const H2_SMALL =
   "text-[26px] leading-[1.2] md:text-[30px] font-bold tracking-tight-1 text-ink";
 const BODY = "text-[16px] md:text-[17px] text-mid leading-[1.78]";
 const TEXT_LINK = "text-red hover:underline";
-const COL_LABEL = "text-[11px] uppercase tracking-widest font-light text-light";
+const COL_LABEL = "text-[11px] uppercase tracking-widest text-ink";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return <p className={EYEBROW}>{children}</p>;
