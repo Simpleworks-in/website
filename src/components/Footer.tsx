@@ -181,6 +181,14 @@ export default function Footer() {
           </li>
           <li>
             <Link
+              href="/msme-business-coach"
+              className="text-xs tracking-wide-3 text-mid transition-colors hover:text-red"
+            >
+              MSME Business Coach
+            </Link>
+          </li>
+          <li>
+            <Link
               href="/startup-mentor-bengaluru"
               className="text-xs tracking-wide-3 text-mid transition-colors hover:text-red"
             >
@@ -200,7 +208,7 @@ export default function Footer() {
               href="/programmes"
               className="text-xs tracking-wide-3 text-mid transition-colors hover:text-red"
             >
-              Programmes
+              Pricing
             </Link>
           </li>
           <li>
@@ -225,7 +233,7 @@ export default function Footer() {
                 href="/client-success-stories"
                 className="text-xs tracking-wide-3 text-mid transition-colors hover:text-red"
               >
-                Client stories
+                Client Stories
               </Link>
             </li>
           ) : null}

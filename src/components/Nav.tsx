@@ -15,7 +15,7 @@ const baseLinks = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
   { href: "/startup-mentor-bengaluru", label: "Startups" },
-  { href: "/programmes", label: "Programmes" },
+  { href: "/programmes", label: "Pricing" },
   { href: "/blog", label: "Blog" },
   { href: "/resources", label: "Resources" },
   { href: "/contact", label: "Contact" },
@@ -27,7 +27,7 @@ const links = STORIES_PAGE_LIVE
       // Full label from 1280px; "Stories" between 1024 and 1280, where the menu is tight.
       {
         href: "/client-success-stories",
-        label: "Customer Stories",
+        label: "Client Stories",
         shortLabel: "Stories",
         lgOnly: true,
       },
