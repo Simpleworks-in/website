@@ -570,6 +570,14 @@ export default function MsmeBusinessCoachPage() {
             <h2 className={H2}>
               You work directly with <span className="text-red">Premraj.</span>
             </h2>
+            <Image
+              src="/prem-menon.png"
+              alt="Watercolour portrait of Premraj Menon"
+              width={1024}
+              height={1024}
+              sizes="(min-width: 900px) 320px, 70vw"
+              className="mt-8 w-full max-w-[320px] h-auto mix-blend-multiply"
+            />
           </div>
           <div className="flex flex-col gap-4">
             <p className={BODY}>
