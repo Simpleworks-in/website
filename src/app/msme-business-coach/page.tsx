@@ -564,22 +564,30 @@ export default function MsmeBusinessCoachPage() {
 
       {/* 5. WHO YOU'LL WORK WITH */}
       <section id="premraj" className={SECTION}>
-        <div className={`${WRAP} grid gap-8 min-[900px]:grid-cols-2 min-[900px]:gap-[72px]`}>
-          <div>
+        {/* Desktop: heading on top-left; photo and WhatsApp below it; the
+            text starts level with the photo, in the right column. */}
+        <div className={`${WRAP} grid gap-y-8 min-[900px]:grid-cols-2 min-[900px]:gap-x-[72px]`}>
+          <div className="min-[900px]:col-start-1 min-[900px]:row-start-1">
             <Eyebrow>Who you&rsquo;ll work with</Eyebrow>
             <h2 className={H2}>
               You work directly with <span className="text-red">Premraj.</span>
             </h2>
+          </div>
+          <div className="min-[900px]:col-start-1 min-[900px]:row-start-2">
             <Image
               src="/images/landing/prem-menon-portrait.webp"
               alt="Watercolour portrait of Premraj Menon"
               width={1024}
               height={1024}
               sizes="(min-width: 900px) 320px, 70vw"
-              className="mt-8 w-full max-w-[320px] h-auto mix-blend-multiply"
+              className="w-full max-w-[320px] h-auto mix-blend-multiply"
             />
+            <div className="mt-6">
+              <WhatsAppButton pageName={WA_PAGE} dataCta="bio" />
+            </div>
           </div>
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-4 min-[900px]:col-start-2 min-[900px]:row-start-2">
+
             <p className={BODY}>
               30 years in large companies, rising to Chief Operating Officer
               with full P&amp;L, and the last 10 years working in his own MSME.
