@@ -400,12 +400,13 @@ export default function MsmeBusinessCoachPage() {
                 <span className="text-red">yet not growing the way it should?</span>
               </p>
               <p className="text-[16px] md:text-[18px] italic text-mid leading-[1.65] mb-8">
-                Not a seminar, not a report. A former COO with about 30 years in
-                large companies, and nearly 10 more inside MSMEs, helps you
-                pinpoint the real bottleneck, build a practical growth plan and
-                carry it out with your team. Business coaching in India for
-                founders in the ₹10–200 crore range: in person in Bangalore, or
-                online across India.
+                Growth stalled and every decision still lands on your desk?
+                Premraj Menon, a former COO with 30 years in large companies and
+                10 years working in his own MSME, works with you one-to-one to
+                pinpoint your real business problem, build a practical growth
+                plan and carry it out with your team. Business coaching in India
+                for founders in the ₹10–200 crore range: in person in Bangalore,
+                or online across India.
               </p>
               <div className="mb-3">
                 <WhatsAppButton pageName={WA_PAGE} dataCta="hero" />
