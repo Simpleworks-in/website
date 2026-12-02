@@ -329,6 +329,67 @@ const LIBRARY = [
     "How much does it cost?",
     '<p>Every programme has a fixed fee, listed on the <a href="/programmes">programmes page</a>. After a first conversation, Premraj suggests the one that fits and confirms the fee, plus travel at actuals, in writing.</p>',
   ),
+  // ── /msme-business-coach (v4 handover, 2 Dec 2026), in display order ──
+  {
+    id: "coach-what-is",
+    q: "What is MSME business coaching?",
+    a: "MSME business coaching is one-to-one work between a founder and an experienced business leader on the problems holding the business back. The coach helps you find the real problem, build a practical growth plan and keep your team on it until it is done. Premraj Menon offers it to founder-led businesses in the ₹10–200 crore range, in person in Bangalore and online across India.",
+  },
+  {
+    id: "coach-vs-consultant",
+    q: "What does an MSME business coach do differently from a consultant?",
+    a: "A consultant usually studies the business and hands over a report. A coach works alongside you on the problem, week by week, and stays until your team is running the plan without him.",
+  },
+  {
+    id: "coach-vs-mentor",
+    q: "What is the difference between a business coach and a business mentor?",
+    a: "A coach helps you work through your own decisions and holds you to the follow-through, while a mentor passes on what he has learned from running businesses. Founders often need a coach at one stage and a mentor at another. For ongoing mentoring, the Simple Counsel gives you two sessions a month with Premraj and WhatsApp access in between.",
+  },
+  {
+    id: "coach-when",
+    q: "When should an MSME owner hire a business coach?",
+    a: "When growth has stalled, margins are thinning, a few customers carry the business, or every decision still lands on your desk. These are signs that the problem is no longer effort. It is direction and follow-through. A coach helps most when the business is above about ₹10 crore and has a team that can act on the advice.",
+  },
+  {
+    id: "coach-bangalore",
+    q: "Is there a business coach in Bangalore for MSME owners?",
+    a: "Yes. Premraj Menon is a business coach based in Bangalore (Marathahalli) who works in person with founders in the city. He also coaches founders online across India, so you do not have to be in Bangalore to work with him.",
+  },
+  {
+    id: "coach-online",
+    q: "Is business coaching in India available online?",
+    a: "Yes. The Simple Diagnostic and the Simple Counsel can run fully online anywhere in India. The Simple Reset needs weekly on-site visits, so it suits founders in Bangalore or able to meet there regularly.",
+  },
+  {
+    id: "coach-manufacturing",
+    q: "Does Premraj work with manufacturing businesses?",
+    a: "Yes, on the business side of manufacturing: customers, pricing, distribution and follow-through. One example is an automobile components manufacturer in Bangalore that depended on two customers and widened its buyer base. Premraj does not manage production lines or plant engineering.",
+  },
+  rich(
+    "coach-sme",
+    "Do you work with SME and small business owners?",
+    '<p>Yes, when the business is founder-led, above about ₹10 crore and has a team that can act on the advice. Smaller businesses are better served by the <a href="/services/small-business-consulting">small business coaching page</a>.</p>',
+  ),
+  {
+    id: "coach-duration",
+    q: "How long does a business coaching engagement last?",
+    a: "It depends on the programme, and the length is fixed before you start. The Simple Diagnostic is half a day. The Simple Reset runs for 30 or 60 days. The Simple Counsel runs month to month, with a three-month minimum.",
+  },
+  {
+    id: "coach-first-session",
+    q: "What will I have after the first session?",
+    a: "After the Simple Diagnostic you have a written brief that names what is working, what is not and why, a one-hour walkthrough of it, and one clear thing to do first. It is a diagnosis, not an implementation.",
+  },
+  {
+    id: "coach-who",
+    q: "Who is Premraj Menon?",
+    a: "Premraj Menon is a business coach and consultant in Bangalore with 30 years in large companies, rising to Chief Operating Officer of Tata Docomo's Kerala circle, and the last 10 years working in MSMEs, including as co-founder of Viworks Ventures and on the management team at Neoffice. He has coached around 3,000 MSME dealers and distributors. His credentials are from IIM Bangalore and the Ross School of Business, University of Michigan.",
+  },
+  rich(
+    "coach-cost",
+    "How much does business coaching cost?",
+    '<p>Every programme has a fixed fee, agreed before we start, with no hourly billing. The Simple Diagnostic is the usual first step. The full list is on the <a href="/programmes">Pricing page</a>.</p>',
+  ),
 ] as const satisfies readonly FaqItem[];
 
 export type FaqId = (typeof LIBRARY)[number]["id"];
@@ -434,3 +495,19 @@ export function faqPageSchema(items: readonly FaqItem[]) {
     })),
   };
 }
+
+/** /msme-business-coach, in display order (v4 handover). */
+export const coachFaqIds = [
+  "coach-what-is",
+  "coach-vs-consultant",
+  "coach-vs-mentor",
+  "coach-when",
+  "coach-bangalore",
+  "coach-online",
+  "coach-manufacturing",
+  "coach-sme",
+  "coach-duration",
+  "coach-first-session",
+  "coach-who",
+  "coach-cost",
+] as const satisfies readonly FaqId[];
