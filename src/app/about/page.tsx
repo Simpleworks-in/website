@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import { SHARE_IMAGE } from "@/lib/share-image";
 
 export const metadata = {
   title: {
@@ -12,6 +13,7 @@ export const metadata = {
     canonical: "https://www.simpleworks.in/about",
   },
   openGraph: {
+    images: [SHARE_IMAGE],
     title: "About Premraj Menon, MSME Consultant | Simpleworks Consulting",
     description:
       "Premraj Menon, founder of Simpleworks Consulting, Bengaluru. 39 years running businesses — sales trainee in 1987 to COO of Tata Docomo’s Kerala Circle.",

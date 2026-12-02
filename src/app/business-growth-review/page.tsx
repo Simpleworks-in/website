@@ -5,19 +5,21 @@ import { FACTS } from "../../../content/facts";
 import { PRICES, price } from "@/lib/programmes";
 import { whatsappPageName } from "@/lib/whatsapp";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import { SHARE_IMAGE } from "@/lib/share-image";
 
 const WA_PAGE = whatsappPageName("/business-growth-review");
 
 const URL = "https://www.simpleworks.in/business-growth-review";
-const TITLE = "Business Not Growing? Half-Day Growth Review | Simpleworks Consulting";
+const TITLE = "Business Not Growing? Growth Review | Simpleworks Consulting";
 const DESCRIPTION =
-  `Revenue stuck at the same level? A half-day growth review for MSME owners in Bengaluru and across India. Fixed fee of ${price("diagnostic")}, written brief included.`;
+  "Revenue stuck at the same level? A half-day growth review for MSME owners in Bengaluru and across India: one problem, a written brief, a clear first step.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: URL },
   openGraph: {
+    images: [SHARE_IMAGE],
     title: TITLE,
     description: DESCRIPTION,
     url: URL,
@@ -104,6 +106,13 @@ const NEXT_STEPS = [
     note: "Minimum three months",
     text: "Two sessions a month, WhatsApp access for decisions that won't wait, and a quarterly business review. A senior thinking partner, not a report.",
   },
+  {
+    label: "Monthly · online",
+    title: "The Simple Advisory",
+    price: `${price("advisory")} a month online`,
+    note: "Minimum three months",
+    text: "Two 90-minute sessions a month by video call, on your agenda, with a short written summary after each. For owners outside Bangalore.",
+  },
 ];
 
 const GOOD_FIT = [
@@ -139,8 +148,8 @@ const CAREER = [
 // Single source for the visible accordion and the FAQPage JSON-LD.
 const FAQS = [
   {
-    q: "What is the growth review?",
-    a: "A fixed-fee look at why your business has stopped growing: an introductory call, a three-hour working session, a written brief, and a one-hour walkthrough. On the Programmes page it is listed as the Simple Diagnostic.",
+    q: "What is the Simple Diagnostic?",
+    a: "A fixed-fee, half-day growth review of why your business has stopped growing: an introductory call, a three-hour working session, a written brief, and a one-hour walkthrough.",
   },
   {
     q: "How is this different from a free business health check?",
@@ -221,7 +230,7 @@ const serviceJsonLd = {
   ],
   offers: {
     "@type": "Offer",
-    name: "Business growth review",
+    name: "The Simple Diagnostic (half-day growth review)",
     price: String(PRICES.diagnostic),
     priceCurrency: "INR",
     description:
@@ -266,7 +275,7 @@ export default function BusinessGrowthReviewPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      <main>
+      <div>
         {/* 1. Hero */}
         <section className="grid grid-cols-1 items-center gap-10 px-6 pb-14 pt-10 md:grid-cols-2 md:gap-14 md:px-14 md:pb-20 md:pt-20">
           <div className="md:order-2">
@@ -286,9 +295,9 @@ export default function BusinessGrowthReviewPage() {
               <span className="text-red">Find out why in half a day.</span>
             </h1>
             <p className="mb-8 max-w-[520px] text-[16px] italic leading-[1.65] text-mid md:text-[18px]">
-              A fixed-fee growth review for founders whose revenue has
-              flattened. Three hours on your business, a written brief, and one
-              clear thing to fix first.
+              The Simple Diagnostic (half-day growth review) is a fixed-fee
+              review for founders whose revenue has flattened. Three hours on
+              your business, a written brief, and one clear thing to fix first.
             </p>
             <WhatsAppButton pageName={WA_PAGE} dataCta="hero" />
             <p className="mt-4 text-[14px] text-light">
@@ -518,7 +527,7 @@ export default function BusinessGrowthReviewPage() {
             help with, these are the fixed-fee programmes that follow. Every
             fee is agreed before we start.
           </p>
-          <div className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-4">
             {NEXT_STEPS.map((n) => (
               <div key={n.label} className="border-t border-ink pt-5">
                 <p className="mb-3 text-[11px] font-light uppercase tracking-widest text-light md:text-[13px]">
@@ -553,7 +562,7 @@ export default function BusinessGrowthReviewPage() {
           </p>
           <WhatsAppButton pageName={WA_PAGE} dataCta="final-cta" />
         </section>
-      </main>
+      </div>
     </>
   );
 }

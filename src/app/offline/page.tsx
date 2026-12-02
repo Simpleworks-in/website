@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function OfflinePage() {
   return (
-    <main className="mx-auto flex min-h-[70vh] max-w-prose-col flex-col justify-center px-6 py-20">
+    <div className="mx-auto flex min-h-[70vh] max-w-prose-col flex-col justify-center px-6 py-20">
       <p className="text-eyebrow uppercase tracking-wide-9 text-red">
         You&rsquo;re offline
       </p>
@@ -41,6 +41,6 @@ export default function OfflinePage() {
           </Link>
         </li>
       </ul>
-    </main>
+    </div>
   );
 }

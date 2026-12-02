@@ -5,9 +5,10 @@ import { createReader } from "@keystatic/core/reader";
 import keystaticConfig from "../../../keystatic.config";
 import OpenHashDetails from "@/components/OpenHashDetails";
 import { PERSON_ID } from "@/lib/site-schema";
+import { SHARE_IMAGE } from "@/lib/share-image";
 
 const URL = "https://www.simpleworks.in/simpleworks-questions";
-const TITLE = "Questions About Simpleworks and Premraj Menon | Simpleworks";
+const TITLE = "Questions About Premraj Menon | Simpleworks Consulting";
 const DESCRIPTION =
   "Who Premraj Menon is, what Simpleworks does, how the work runs, what it costs, and where it is not the right fit. Straight answers for MSME founders.";
 
@@ -15,7 +16,8 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: URL },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: URL, type: "website" },
+  openGraph: {
+    images: [SHARE_IMAGE], title: TITLE, description: DESCRIPTION, url: URL, type: "website" },
 };
 
 const LINK = /\[([^\]]+)\]\(([^)]+)\)/g;
@@ -82,7 +84,7 @@ export default async function SimpleworksQuestionsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileSchema) }} />
       <OpenHashDetails />
-      <main>
+      <div>
         <section className="grid grid-cols-[2px_1fr] gap-x-10 px-6 pb-10 pt-14 md:px-14 md:pb-12 md:pt-24">
           <div className="w-[2px] bg-red" />
           <div>
@@ -229,7 +231,7 @@ export default async function SimpleworksQuestionsPage() {
             Let&rsquo;s Talk
           </Link>
         </section>
-      </main>
+      </div>
     </>
   );
 }

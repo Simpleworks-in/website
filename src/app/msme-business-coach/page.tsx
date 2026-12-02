@@ -8,13 +8,14 @@ import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import { PRICES, price } from "@/lib/programmes";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import PremrajBio from "@/components/PremrajBio";
+import { SHARE_IMAGE } from "@/lib/share-image";
 
 const WA_PAGE = whatsappPageName("/msme-business-coach");
 
 export const metadata: Metadata = {
-  title: { absolute: "Business Coach for MSME Owners in India | Simpleworks, Bangalore" },
+  title: { absolute: "MSME Business Coach in India | Simpleworks Consulting" },
   description:
-    `One-to-one business coaching for MSME owners across India, in person in Bangalore. Premraj Menon, 39 years' experience. Published fees from ${price("diagnostic")}.`,
+    "MSME business coach for owners across India: one-to-one, in person in Bangalore or online. Premraj Menon, 39 years' experience. Fixed, published fees.",
   keywords:
     "MSME business coach, MSME business coach India, business coach for MSME, MSME mentor India, business mentor for small business India, MSME coaching Bengaluru",
   robots: {
@@ -25,18 +26,20 @@ export const metadata: Metadata = {
     canonical: "https://www.simpleworks.in/msme-business-coach",
   },
   openGraph: {
-    title: "Business Coach for MSME Owners in India | Simpleworks, Bangalore",
+    images: [SHARE_IMAGE],
+    title: "MSME Business Coach in India | Simpleworks Consulting",
     description:
-      `One-to-one business coaching for MSME owners across India, in person in Bangalore. Premraj Menon, 39 years' experience. Published fees from ${price("diagnostic")}.`,
+      "MSME business coach for owners across India: one-to-one, in person in Bangalore or online. Premraj Menon, 39 years' experience. Fixed, published fees.",
     url: "https://www.simpleworks.in/msme-business-coach",
     siteName: "Simpleworks Consulting",
     type: "website",
   },
   twitter: {
+    images: [SHARE_IMAGE],
     card: "summary_large_image",
-    title: "Business Coach for MSME Owners in India | Simpleworks, Bangalore",
+    title: "MSME Business Coach in India | Simpleworks Consulting",
     description:
-      `One-to-one business coaching for MSME owners across India, in person in Bangalore. Premraj Menon, 39 years' experience. Published fees from ${price("diagnostic")}.`,
+      "MSME business coach for owners across India: one-to-one, in person in Bangalore or online. Premraj Menon, 39 years' experience. Fixed, published fees.",
   },
 };
 
@@ -375,7 +378,7 @@ function FaqAnswer({ text }: { text: string }) {
 
 export default function MsmeBusinessCoachPage() {
   return (
-    <main>
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -843,86 +846,6 @@ export default function MsmeBusinessCoachPage() {
         </div>
       </section>
 
-      {/* 9. FAQ */}
-      <section id="faq" className={SECTION}>
-        <div className={`${WRAP} grid gap-10 md:grid-cols-[38fr_62fr] md:gap-16`}>
-          <div className="md:self-start">
-            <Eyebrow>Common questions</Eyebrow>
-            <h2 className={`${H2} mb-6`}>
-              What MSME founders usually{" "}
-              <span className="text-red">ask before starting</span>
-            </h2>
-            <p className={BODY}>
-              Something not covered here?{" "}
-              <WhatsAppButton pageName={WA_PAGE} dataCta="faq" />
-            </p>
-            <p className={`${BODY} mt-3`}>
-              <Link href="/simpleworks-questions" className={TEXT_LINK}>
-                More questions about Simpleworks →
-              </Link>
-            </p>
-          </div>
-          <div className="border-b border-rule">
-            {FAQS.map((item, i) => (
-              <details
-                key={item.q}
-                open={i === 0}
-                className="group border-t border-rule"
-              >
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
-                  <span className="text-[17px] md:text-[19px] font-bold leading-snug text-ink">
-                    {item.q}
-                  </span>
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 16 16"
-                    className="mt-1.5 h-4 w-4 shrink-0 text-ink"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.2"
-                  >
-                    <path d="M2 8h12" />
-                    <path d="M8 2v12" className="group-open:hidden" />
-                  </svg>
-                </summary>
-                <p className="pb-6 pr-10 text-[16px] leading-[1.7] text-mid">
-                  <FaqAnswer text={item.a} />
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 10. CLOSING CTA */}
-      <section id="book" className="border-t border-rule py-14 md:py-20">
-        <div className={`${WRAP} text-center`}>
-          <div className="max-w-[820px] mx-auto">
-            <Eyebrow>Next step</Eyebrow>
-            <h2 className="text-[32px] leading-[1.15] md:text-[52px] font-bold tracking-tight-1 text-ink mb-6">
-              Ready to think clearly{" "}
-              <span className="text-red">about your business?</span>
-            </h2>
-            <p className={`${BODY} mb-10`}>
-              Start with a quick introductory conversation. No commitment, no
-              pitch — just a clear-eyed look at what your MSME is dealing with
-              and whether this helps.
-            </p>
-            <WhatsAppButton pageName={WA_PAGE} dataCta="final-cta" />
-            <p className="mt-6 text-[14px] text-light">
-              Or call{" "}
-              <a href="tel:+919036099000" className={TEXT_LINK}>
-                {FACTS.phone}
-              </a>{" "}
-              ·{" "}
-              <a href={`mailto:${FACTS.email}`} className={TEXT_LINK}>
-                {FACTS.email}
-              </a>
-            </p>
-          </div>
-        </div>
-      </section>
-
       {/* 11. THE ROLE */}
       <section id="role" className={SECTION}>
         <div className={WRAP}>
@@ -1025,6 +948,86 @@ export default function MsmeBusinessCoachPage() {
         </div>
       </section>
 
+      {/* 9. FAQ */}
+      <section id="faq" className={SECTION}>
+        <div className={`${WRAP} grid gap-10 md:grid-cols-[38fr_62fr] md:gap-16`}>
+          <div className="md:self-start">
+            <Eyebrow>Common questions</Eyebrow>
+            <h2 className={`${H2} mb-6`}>
+              What MSME founders usually{" "}
+              <span className="text-red">ask before starting</span>
+            </h2>
+            <p className={BODY}>
+              Something not covered here?{" "}
+              <WhatsAppButton pageName={WA_PAGE} dataCta="faq" />
+            </p>
+            <p className={`${BODY} mt-3`}>
+              <Link href="/simpleworks-questions" className={TEXT_LINK}>
+                More questions about Simpleworks →
+              </Link>
+            </p>
+          </div>
+          <div className="border-b border-rule">
+            {FAQS.map((item, i) => (
+              <details
+                key={item.q}
+                open={i === 0}
+                className="group border-t border-rule"
+              >
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
+                  <span className="text-[17px] md:text-[19px] font-bold leading-snug text-ink">
+                    {item.q}
+                  </span>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 16 16"
+                    className="mt-1.5 h-4 w-4 shrink-0 text-ink"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.2"
+                  >
+                    <path d="M2 8h12" />
+                    <path d="M8 2v12" className="group-open:hidden" />
+                  </svg>
+                </summary>
+                <p className="pb-6 pr-10 text-[16px] leading-[1.7] text-mid">
+                  <FaqAnswer text={item.a} />
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 10. CLOSING CTA */}
+      <section id="book" className="border-t border-rule py-14 md:py-20">
+        <div className={`${WRAP} text-center`}>
+          <div className="max-w-[820px] mx-auto">
+            <Eyebrow>Next step</Eyebrow>
+            <h2 className="text-[32px] leading-[1.15] md:text-[52px] font-bold tracking-tight-1 text-ink mb-6">
+              Ready to think clearly{" "}
+              <span className="text-red">about your business?</span>
+            </h2>
+            <p className={`${BODY} mb-10`}>
+              Start with a quick introductory conversation. No commitment, no
+              pitch — just a clear-eyed look at what your MSME is dealing with
+              and whether this helps.
+            </p>
+            <WhatsAppButton pageName={WA_PAGE} dataCta="final-cta" />
+            <p className="mt-6 text-[14px] text-light">
+              Or call{" "}
+              <a href="tel:+919036099000" className={TEXT_LINK}>
+                {FACTS.phone}
+              </a>{" "}
+              ·{" "}
+              <a href={`mailto:${FACTS.email}`} className={TEXT_LINK}>
+                {FACTS.email}
+              </a>
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* 13. READ MORE */}
       <section id="read" className={`${SECTION} border-b`}>
         <div className={WRAP}>
@@ -1081,6 +1084,6 @@ export default function MsmeBusinessCoachPage() {
         heroId="hero"
         hideWhileVisibleId="book"
       />
-    </main>
+    </div>
   );
 }

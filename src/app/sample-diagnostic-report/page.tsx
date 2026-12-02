@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { SHARE_IMAGE } from "@/lib/share-image";
 
 export const metadata = {
-  title: { absolute: "Sample Diagnostic Report | Simpleworks, Bengaluru" },
+  title: { absolute: "Sample Diagnostic Report | Simpleworks Consulting" },
   description:
     "What a Simpleworks half-day Diagnostic produces, written up in full: what I heard, what it adds up to, and the direction I would take.",
   alternates: {
@@ -10,7 +11,8 @@ export const metadata = {
   },
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Sample Diagnostic Report | Simpleworks",
+    images: [SHARE_IMAGE],
+    title: "Sample Diagnostic Report | Simpleworks Consulting",
     description: "What a half-day Diagnostic produces, written up in full.",
     url: "https://www.simpleworks.in/sample-diagnostic-report",
     type: "article",
@@ -97,7 +99,7 @@ function Exhibit({
 
 export default function SampleDiagnosticReportPage() {
   return (
-    <main>
+    <div>
       <article className="mx-auto max-w-[720px] px-4 md:px-6">
         {/* Cover */}
         <header className="pb-[52px] pt-14 md:pb-[68px] md:pt-20">
@@ -488,6 +490,6 @@ export default function SampleDiagnosticReportPage() {
           resemblance to a real company is coincidental.
         </p>
       </article>
-    </main>
+    </div>
   );
 }

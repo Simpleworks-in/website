@@ -2,6 +2,7 @@ import Link from "next/link";
 import { createReader } from "@keystatic/core/reader";
 import keystaticConfig from "../../../keystatic.config";
 import Reveal from "@/components/Reveal";
+import { SHARE_IMAGE } from "@/lib/share-image";
 
 export const metadata = {
   title: { absolute: "MSME Strategy & Execution Blog | Simpleworks Consulting" },
@@ -11,6 +12,7 @@ export const metadata = {
     canonical: "https://www.simpleworks.in/blog",
   },
   openGraph: {
+    images: [SHARE_IMAGE],
     title: "MSME Strategy & Execution Blog | Simpleworks Consulting",
     description:
       "Practical strategy, execution and leadership advice for Indian MSME founders, from Premraj Menon of Simpleworks Consulting.",

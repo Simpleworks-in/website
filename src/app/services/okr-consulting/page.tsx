@@ -6,6 +6,7 @@ import { faqPageSchema, getFaqs, okrFaqIds } from "@/lib/faqs";
 import { price } from "@/lib/programmes";
 import { whatsappPageName } from "@/lib/whatsapp";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import { SHARE_IMAGE } from "@/lib/share-image";
 
 const WA_PAGE = whatsappPageName("/services/okr-consulting");
 
@@ -25,6 +26,7 @@ export const metadata = {
   description: DESCRIPTION,
   alternates: { canonical: URL },
   openGraph: {
+    images: [SHARE_IMAGE],
     title: TITLE,
     description: DESCRIPTION,
     url: URL,
@@ -33,6 +35,7 @@ export const metadata = {
     type: "website",
   },
   twitter: {
+    images: [SHARE_IMAGE],
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
@@ -212,7 +215,7 @@ const FIT = {
   heading: { text: "OKRs are one part of", red: "strategy implementation." },
   yes: {
     label: "What you get: OKRs inside execution",
-    text: "OKRs sit alongside the review rhythm and clear ownership that turn a plan into results. Execution enablement is the third pillar of the Simpleworks 4P framework.",
+    text: "OKRs sit alongside the review rhythm and clear ownership that turn a plan into results. OKRs are the fourth pillar of the Simpleworks Consulting 4P framework. They run inside the weekly execution review, not as a separate project.",
     link: { label: "See strategy implementation", href: "/services/execution-consulting" },
   },
   no: {

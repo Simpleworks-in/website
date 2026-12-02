@@ -30,7 +30,7 @@ const ul = "list-disc pl-6 space-y-2";
 
 export default function RefundPolicyPage() {
   return (
-    <main className="bg-white font-serif">
+    <div className="bg-white font-serif">
       <div className="mx-auto max-w-3xl px-4 md:px-6 py-16 md:py-24">
         <h1 className="text-3xl md:text-5xl font-semibold leading-tight mb-4">
           Refund &amp; Cancellation <Accent>Policy</Accent>
@@ -97,6 +97,6 @@ export default function RefundPolicyPage() {
           <p><Link className="underline" href="/">Back to home</Link></p>
         </Section>
       </div>
-    </main>
+    </div>
   );
 }

@@ -8,6 +8,7 @@ import { price } from "@/lib/programmes";
 import { whatsappPageName } from "@/lib/whatsapp";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { faqs } from "./faqs";
+import { SHARE_IMAGE } from "@/lib/share-image";
 
 const WA_PAGE = whatsappPageName("/programmes");
 
@@ -18,7 +19,7 @@ const WA_PAGE = whatsappPageName("/programmes");
 // (#simple-diagnostic, #simple-reset, #simple-counsel, #simple-advisory,
 // #custom-engagement): other pages link to them.
 
-const TITLE = "Business Consultant Fees & Programmes in India | Simpleworks Consulting";
+const TITLE = "Business Consultant Fees in India | Simpleworks Consulting";
 const DESCRIPTION =
   "Business consultant fees for MSMEs in India: four fixed-fee programmes or a scoped engagement, with Premraj Menon in Bangalore. No hourly billing.";
 const URL = "https://www.simpleworks.in/programmes";
@@ -28,6 +29,7 @@ export const metadata = {
   description: DESCRIPTION,
   alternates: { canonical: URL },
   openGraph: {
+    images: [SHARE_IMAGE],
     title: TITLE,
     description: DESCRIPTION,
     url: URL,
@@ -36,6 +38,7 @@ export const metadata = {
     type: "website",
   },
   twitter: {
+    images: [SHARE_IMAGE],
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
@@ -463,7 +466,8 @@ function escapeHtml(text: string) {
 }
 
 export default function ProgrammesPage() {
-  const stories = STORIES.items.slice(0, 2);
+  // Salem chemical story first here (site audit, 26 Nov); home and /services lead with the other.
+  const stories = [...STORIES.items.slice(0, 2)].reverse();
 
   return (
     <>

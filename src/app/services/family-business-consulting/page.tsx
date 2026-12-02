@@ -9,16 +9,17 @@ import { ORG_ID } from "@/lib/site-schema";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import PremrajBio from "@/components/PremrajBio";
+import { SHARE_IMAGE } from "@/lib/share-image";
 
 const WA_PAGE = whatsappPageName("/services/family-business-consulting");
 
 // Conversion page, rebuilt 26 Nov 2026 from family-business-consulting-page-audit.md
 // (mock: "Family Business Page Mock" v5). Scope (Prem): leadership succession
 // only. Shares, wills, settlements and tax are for the family's CA and lawyer.
-// One objective: the visitor clicks WhatsApp Premraj.
+// One objective: the visitor clicks the WhatsApp button.
 
 const PAGE_URL = "https://www.simpleworks.in/services/family-business-consulting";
-const TITLE = "Family Business Succession Planning in India | Simpleworks Consulting";
+const TITLE = "Family Business Succession in India | Simpleworks Consulting";
 const DESCRIPTION =
   "Family business consultant for owners across India. Plan the succession, prepare the next generation and separate family from management, with Premraj Menon.";
 
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: PAGE_URL },
   openGraph: {
+    images: [SHARE_IMAGE],
     title: TITLE,
     description: DESCRIPTION,
     url: PAGE_URL,
@@ -35,6 +37,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
+    images: [SHARE_IMAGE],
     title: TITLE,
     description: DESCRIPTION,
   },
@@ -429,7 +432,7 @@ function TwinLadder() {
 
 export default function FamilyBusinessConsultingPage() {
   return (
-    <main>
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
@@ -1031,6 +1034,6 @@ export default function FamilyBusinessConsultingPage() {
 
       {/* FLOATING WHATSAPP (phones only) */}
       <FloatingWhatsApp pageName={WA_PAGE} heroId="hero" hideWhileVisibleId="close" />
-    </main>
+    </div>
   );
 }

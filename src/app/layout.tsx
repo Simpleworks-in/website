@@ -7,6 +7,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import LeadTracking from "@/components/LeadTracking";
 import { siteSchema } from "@/lib/site-schema";
+import { SHARE_IMAGE } from "@/lib/share-image";
 
 const lora = Lora({
   subsets: ["latin"],
@@ -46,10 +47,15 @@ export const metadata: Metadata = {
     address: false,
   },
   openGraph: {
+    images: [SHARE_IMAGE],
     type: "website",
     locale: "en_IN",
     url: "https://www.simpleworks.in",
     siteName: "Simpleworks Consulting",
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [SHARE_IMAGE],
   },
   alternates: {
     canonical: "https://www.simpleworks.in",
@@ -98,7 +104,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           />
         </noscript>
         <Nav />
-        {children}
+        <main id="main">{children}</main>
         <Footer />
         <LeadTracking />
         {gaId ? <GoogleAnalytics gaId={gaId} /> : null}

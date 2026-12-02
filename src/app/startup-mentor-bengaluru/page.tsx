@@ -7,6 +7,7 @@ import { faqPageSchema, getFaqs, startupFaqIds } from "@/lib/faqs";
 import { price } from "@/lib/programmes";
 import { whatsappPageName } from "@/lib/whatsapp";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import { SHARE_IMAGE } from "@/lib/share-image";
 
 const WA_PAGE = whatsappPageName("/startup-mentor-bengaluru");
 
@@ -27,6 +28,7 @@ export const metadata = {
   description: DESCRIPTION,
   alternates: { canonical: URL },
   openGraph: {
+    images: [SHARE_IMAGE],
     title: TITLE,
     description: DESCRIPTION,
     url: URL,
@@ -35,6 +37,7 @@ export const metadata = {
     type: "website",
   },
   twitter: {
+    images: [SHARE_IMAGE],
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,

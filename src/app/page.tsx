@@ -19,6 +19,7 @@ import {
 } from "@/content/home";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import StoryArticle from "@/components/StoryArticle";
+import { SHARE_IMAGE } from "@/lib/share-image";
 
 const WA_PAGE = whatsappPageName("/");
 
@@ -32,6 +33,7 @@ export const metadata = {
     canonical: "https://www.simpleworks.in",
   },
   openGraph: {
+    images: [SHARE_IMAGE],
     title: "Business Consultant in Bangalore & India | Simpleworks Consulting",
     description:
       "Growth stalled and every decision still lands on your desk? Premraj Menon is a business growth consultant for MSME owners in Bangalore and across India.",
@@ -41,6 +43,7 @@ export const metadata = {
     type: "website",
   },
   twitter: {
+    images: [SHARE_IMAGE],
     card: "summary_large_image",
     title: "Business Consultant in Bangalore & India | Simpleworks Consulting",
     description:
@@ -119,7 +122,7 @@ export default function HomePage() {
                 className="block text-[14px] font-bold uppercase tracking-widest text-light leading-[1.6] mb-6 md:mb-8 opacity-0 animate-fade-up"
                 style={{ animationDuration: "0.6s", animationDelay: "0.1s" }}
               >
-                {HERO.eyebrow}
+                {HERO.eyebrow}{" "}
               </span>
               <span
                 className="block text-[40px] md:text-[56px] leading-[1.1] font-bold tracking-tight-1 text-ink opacity-0 animate-fade-up"
@@ -129,29 +132,19 @@ export default function HomePage() {
               </span>
             </h1>
             <p
-              className="text-[16px] md:text-[18px] italic text-mid leading-[1.65] max-w-[560px] mb-4 opacity-0 animate-fade-up"
+              className="text-[16px] md:text-[18px] italic text-mid leading-[1.65] max-w-[560px] mb-7 md:mb-9 opacity-0 animate-fade-up"
               style={{ animationDelay: "0.4s" }}
             >
               {HERO.subhead}
-            </p>
-            <p
-              className={`${BODY} max-w-[560px] mb-4 opacity-0 animate-fade-up`}
-              style={{ animationDelay: "0.45s" }}
-            >
-              {HERO.body}
-            </p>
-            <p
-              className={`${BODY} max-w-[560px] mb-8 md:mb-11 opacity-0 animate-fade-up`}
-              style={{ animationDelay: "0.5s" }}
-            >
-              {HERO.line}
             </p>
             <div
               className="opacity-0 animate-fade-up"
               style={{ animationDelay: "0.55s" }}
             >
               <WhatsAppButton pageName={WA_PAGE} dataCta={HERO.cta.dataCta} />
-              <p className={`${LABEL} mt-5`}>{HERO.tags}</p>
+              <p className={`${BODY} max-w-[560px] mt-7 mb-4`}>{HERO.body}</p>
+              <p className={`${BODY} max-w-[560px] mb-5`}>{HERO.line}</p>
+              <p className={LABEL}>{HERO.tags}</p>
             </div>
           </div>
 

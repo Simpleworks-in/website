@@ -5,6 +5,7 @@ import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { FACTS } from "../../../content/facts";
 import { whatsappPageName } from "@/lib/whatsapp";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import { SHARE_IMAGE } from "@/lib/share-image";
 
 const WA_PAGE = whatsappPageName("/contact");
 
@@ -20,6 +21,7 @@ export const metadata = {
     canonical: "https://www.simpleworks.in/contact",
   },
   openGraph: {
+    images: [SHARE_IMAGE],
     title: "Talk to an MSME Growth Consultant | Simpleworks Consulting",
     description: DESCRIPTION,
     url: "https://www.simpleworks.in/contact",
@@ -125,7 +127,7 @@ export default function ContactPage() {
   const formActionUrl = `https://formspree.io/f/${formspreeId}`;
 
   return (
-    <main>
+    <div>
       {/* 1. Hero: the H1 and the image start level; WhatsApp is the main
           button, and call, email and a booked call sit in a row below both. */}
       <section className="px-6 pb-4 pt-8 md:px-14 md:pb-4 md:pt-10">
@@ -262,9 +264,9 @@ export default function ContactPage() {
                     href="/business-growth-review"
                     className="text-red underline hover:no-underline"
                   >
-                    growth review
-                  </Link>
-                  : ₹25,000, half a day, a written brief you keep.
+                    Simple Diagnostic
+                  </Link>{" "}
+                  (half-day growth review): ₹25,000, a written brief you keep.
                 </p>
               </li>
             </ol>
@@ -320,6 +322,6 @@ export default function ContactPage() {
           ))}
         </div>
       </section>
-    </main>
+    </div>
   );
 }

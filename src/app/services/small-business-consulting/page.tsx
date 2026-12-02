@@ -9,12 +9,13 @@ import { ORG_ID } from "@/lib/site-schema";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import PremrajBio from "@/components/PremrajBio";
+import { SHARE_IMAGE } from "@/lib/share-image";
 
 const WA_PAGE = whatsappPageName("/services/small-business-consulting");
 
 // Conversion page, rebuilt 26 Nov 2026 from small-business-page-final-handover.md
 // (mock: "Small Business Page Mock" v6). One objective: the visitor clicks
-// WhatsApp Premraj. Every button on the page is that one button.
+// the WhatsApp button. Every button on the page is that one button.
 
 const PAGE_URL = "https://www.simpleworks.in/services/small-business-consulting";
 const TITLE = "Small Business Coach & Consultant in India | Simpleworks Consulting";
@@ -26,6 +27,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: PAGE_URL },
   openGraph: {
+    images: [SHARE_IMAGE],
     title: TITLE,
     description: DESCRIPTION,
     url: PAGE_URL,
@@ -34,6 +36,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
+    images: [SHARE_IMAGE],
     title: TITLE,
     description: DESCRIPTION,
   },
@@ -123,17 +126,17 @@ const HELP_TYPES = [
 const STORY_BLOCKS = [
   {
     label: "The problem",
-    text: "Revenue flat for two years. Two anchor customers took most of the output, so every price talk and every late payment hit hard.",
+    text: "Almost everything still ran through the owner. By his own count of the minutes, his day was over 120% full, and he took 12 of the 21 regular decisions himself. Nothing about who decides what was written down.",
     strong: false,
   },
   {
     label: "What we did",
-    text: "Rebuilt the go-to-market plan, mapped a far wider list of buyers, and opened the aftermarket through Bangalore distributors.",
+    text: "We mapped the work task by task across a team of 14, wrote down who decides what with limits for each person, and moved six pieces of work to people who had time.",
     strong: false,
   },
   {
     label: "What’s changed so far",
-    text: "New B2B customers are signing on beyond the two anchors, and the first aftermarket distributor is on board.",
+    text: "The owner’s day is coming down from over 120% to about 100%, and the decisions he takes himself from 12 to 7, without hiring anyone.",
     strong: true,
   },
 ];
@@ -312,7 +315,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 
 export default function SmallBusinessConsultingPage() {
   return (
-    <main>
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
@@ -575,10 +578,10 @@ export default function SmallBusinessConsultingPage() {
           <div className="grid gap-8 border-t border-ink pt-6 md:grid-cols-[5fr_7fr] md:gap-14">
             <div>
               <h3 className="text-[26px] md:text-[30px] font-bold leading-[1.2] tracking-tight-1 text-ink mb-3">
-                Flat for two years, two clients carrying the business.
+                The owner&rsquo;s day was over 120% full. Most decisions ran through him.
               </h3>
               <p className="text-[14px] text-light">
-                Automobile components manufacturer · Bangalore
+                Family-run bulk chemical manufacturer · Salem
               </p>
             </div>
             <div className="flex flex-col gap-6">
@@ -901,6 +904,6 @@ export default function SmallBusinessConsultingPage() {
 
       {/* FLOATING WHATSAPP (phones only) */}
       <FloatingWhatsApp pageName={WA_PAGE} heroId="hero" hideWhileVisibleId="close" />
-    </main>
+    </div>
   );
 }

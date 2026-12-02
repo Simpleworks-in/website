@@ -7,6 +7,7 @@ import { PROGRAMMES, STORIES, type RedHeading } from "@/content/home";
 import { executionFaqIds, faqPageSchema, getFaqs } from "@/lib/faqs";
 import { whatsappPageName } from "@/lib/whatsapp";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import { SHARE_IMAGE } from "@/lib/share-image";
 
 const WA_PAGE = whatsappPageName("/services/execution-consulting");
 
@@ -27,6 +28,7 @@ export const metadata = {
   description: DESCRIPTION,
   alternates: { canonical: URL },
   openGraph: {
+    images: [SHARE_IMAGE],
     title: TITLE,
     description: DESCRIPTION,
     url: URL,
@@ -35,6 +37,7 @@ export const metadata = {
     type: "website",
   },
   twitter: {
+    images: [SHARE_IMAGE],
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
@@ -134,8 +137,8 @@ const COVERS = {
     },
   ],
   okr: {
-    lead: "Setting the quarter’s goals is the fourth pillar. See",
-    link: { label: "Objectives and Key Results (OKRs)", href: "/services/okr-consulting" },
+    lead: "Setting the quarter’s goals is the fourth pillar, and it runs inside this same weekly review.",
+    link: { label: "See how OKRs work", href: "/services/okr-consulting" },
   },
 };
 

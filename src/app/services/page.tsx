@@ -7,6 +7,7 @@ import { HELP, PROGRAMMES, STORIES, type RedHeading, type TextLink } from "@/con
 import { faqPageSchema, getFaqs, hubFaqIds } from "@/lib/faqs";
 import { whatsappPageName } from "@/lib/whatsapp";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import { SHARE_IMAGE } from "@/lib/share-image";
 
 const WA_PAGE = whatsappPageName("/services");
 
@@ -24,6 +25,7 @@ export const metadata = {
   description: DESCRIPTION,
   alternates: { canonical: URL },
   openGraph: {
+    images: [SHARE_IMAGE],
     title: TITLE,
     description: DESCRIPTION,
     url: URL,
@@ -32,6 +34,7 @@ export const metadata = {
     type: "website",
   },
   twitter: {
+    images: [SHARE_IMAGE],
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
@@ -43,7 +46,7 @@ export const metadata = {
 const HERO = {
   eyebrow: "Business Advisory Services · India",
   // Red on the keyword, black on the place (Premraj, 24 Nov).
-  h1: { red: "Business consulting for MSMEs", text: "in Bangalore & India" },
+  h1: { red: "Business advisory services for MSMEs", text: "in Bangalore & India" },
   subhead: { text: "Consulting built for businesses that are", red: "ready to move." },
   intro:
     "Simpleworks Consulting is a boutique business consulting firm in Bangalore. Premraj Menon gives founder-led MSMEs senior business advisory, from strategy through to execution.",

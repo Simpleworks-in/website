@@ -3,6 +3,7 @@ import { createReader } from "@keystatic/core/reader";
 import keystaticConfig from "../../../keystatic.config";
 import Reveal from "@/components/Reveal";
 import ResourceDownloadButton from "@/components/ResourceDownloadButton";
+import { SHARE_IMAGE } from "@/lib/share-image";
 
 export const metadata = {
   title: { absolute: "Resources | Simpleworks Consulting" },
@@ -12,6 +13,7 @@ export const metadata = {
     canonical: "https://www.simpleworks.in/resources",
   },
   openGraph: {
+    images: [SHARE_IMAGE],
     title: "Resources | Simpleworks Consulting",
     description:
       "Downloadable frameworks and guides for Indian MSME and family business founders, from Premraj Menon, Bengaluru.",

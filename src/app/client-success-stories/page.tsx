@@ -6,6 +6,7 @@ import { STORIES_PAGE_LIVE } from "@/lib/stories-live";
 import { getStoriesPageText, getVisibleStories } from "@/lib/client-stories";
 import { whatsappPageName } from "@/lib/whatsapp";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import { SHARE_IMAGE } from "@/lib/share-image";
 
 const WA_PAGE = whatsappPageName("/client-success-stories");
 
@@ -13,7 +14,7 @@ const WA_PAGE = whatsappPageName("/client-success-stories");
 // stays /client-success-stories so Google indexing is not reset. Copy lives in
 // content/stories-page.yaml and content/client-stories/*.yaml (Keystatic).
 
-const TITLE = "Client Stories: What Changed for MSME Owners | Simpleworks Consulting";
+const TITLE = "MSME Client Stories | Simpleworks Consulting";
 const DESCRIPTION =
   "Real work with founder-led MSMEs and startups: what was stuck, what Simpleworks Consulting did, and what has changed so far. Bangalore and across India.";
 const URL = "https://www.simpleworks.in/client-success-stories";
@@ -27,6 +28,7 @@ export const metadata = {
     ? { index: true, follow: true }
     : { index: false, follow: false },
   openGraph: {
+    images: [SHARE_IMAGE],
     title: TITLE,
     description: DESCRIPTION,
     url: URL,
@@ -35,6 +37,7 @@ export const metadata = {
     type: "website",
   },
   twitter: {
+    images: [SHARE_IMAGE],
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,

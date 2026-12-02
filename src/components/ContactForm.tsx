@@ -5,7 +5,7 @@ import { pushEvent } from "@/lib/tracking";
 import WhatsAppButton from "@/components/WhatsAppButton";
 
 const INTEREST_OPTIONS = [
-  "Growth review (Diagnostic)",
+  "Simple Diagnostic (half-day growth review)",
   "Simple Reset",
   "Simple Counsel",
   "Simple Advisory",
@@ -13,7 +13,7 @@ const INTEREST_OPTIONS = [
 ] as const;
 
 const INTEREST_FROM_PARAM: Record<string, (typeof INTEREST_OPTIONS)[number]> = {
-  "growth-review": "Growth review (Diagnostic)",
+  "growth-review": "Simple Diagnostic (half-day growth review)",
   reset: "Simple Reset",
   counsel: "Simple Counsel",
   advisory: "Simple Advisory",
@@ -210,26 +210,26 @@ export default function ContactForm({
           />
         </div>
         <div className="flex flex-col gap-2">
-          <Label htmlFor="email">Email</Label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            className={fieldClass}
-          />
-        </div>
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="phone" optional>
-            Phone
-          </Label>
+          <Label htmlFor="phone">Phone / WhatsApp</Label>
           <input
             id="phone"
             name="phone"
             type="tel"
+            required
             placeholder="+91"
             autoComplete="tel"
+            className={fieldClass}
+          />
+        </div>
+        <div className="flex flex-col gap-2">
+          <Label htmlFor="email" optional>
+            Email
+          </Label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
             className={fieldClass}
           />
         </div>
