@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
-import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { FACTS } from "../../../content/facts";
 import { whatsappPageName } from "@/lib/whatsapp";
 import WhatsAppButton from "@/components/WhatsAppButton";

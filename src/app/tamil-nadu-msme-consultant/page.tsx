@@ -4,7 +4,6 @@ import Link from "next/link";
 import { createReader } from "@keystatic/core/reader";
 import keystaticConfig from "../../../keystatic.config";
 import Reveal from "@/components/Reveal";
-import WhatsAppIcon from "@/components/WhatsAppIcon";
 import type { RedHeading } from "@/content/home";
 import { faqPageSchema, getFaqs, tnFaqIds } from "@/lib/faqs";
 import { whatsappPageName } from "@/lib/whatsapp";

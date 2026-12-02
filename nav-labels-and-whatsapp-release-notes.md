@@ -34,7 +34,7 @@ This note stands in for a PR description. It covers the handover
 
 - One shared component, `src/components/WhatsAppButton.tsx` (props `pageName`, `dataCta`):
   green WhatsApp logo (`#25D366`, `aria-hidden`), label `WhatsApp`, white background,
-  red border, 44px tall. Hover turns it ink with white text; the logo stays green.
+  red border, 44px tall. Hover gives a light red tint (bg-red/10); text stays ink and the logo stays green.
   It never sits on red.
 - Message: `Hi Premraj, I'm on your website's {page} page and I think you can help. Can we speak?`
   Pages without a name get the fallback. Page names live in `src/lib/whatsapp.ts`.

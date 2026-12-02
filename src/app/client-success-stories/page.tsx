@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
-import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { FACTS } from "../../../content/facts";
 import { STORIES_PAGE_LIVE } from "@/lib/stories-live";
 import { getStoriesPageText, getVisibleStories } from "@/lib/client-stories";

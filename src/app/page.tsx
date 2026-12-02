@@ -17,7 +17,6 @@ import {
   WHY,
   type RedHeading,
 } from "@/content/home";
-import WhatsAppIcon from "@/components/WhatsAppIcon";
 import StoryArticle from "@/components/StoryArticle";
 import { SHARE_IMAGE } from "@/lib/share-image";
 

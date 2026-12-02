@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import WhatsAppIcon from "@/components/WhatsAppIcon";
 import type { RedHeading } from "@/content/home";
 import { faqPageSchema, getFaqs, okrFaqIds } from "@/lib/faqs";
 import { price } from "@/lib/programmes";

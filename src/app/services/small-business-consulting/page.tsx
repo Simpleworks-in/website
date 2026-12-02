@@ -6,7 +6,6 @@ import { whatsappPageName } from "@/lib/whatsapp";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { PRICES, price } from "@/lib/programmes";
 import { ORG_ID } from "@/lib/site-schema";
-import WhatsAppIcon from "@/components/WhatsAppIcon";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import PremrajBio from "@/components/PremrajBio";
 import { SHARE_IMAGE } from "@/lib/share-image";

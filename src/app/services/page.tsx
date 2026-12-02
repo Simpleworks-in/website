@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import StoryArticle from "@/components/StoryArticle";
-import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { HELP, PROGRAMMES, STORIES, type RedHeading, type TextLink } from "@/content/home";
 import { faqPageSchema, getFaqs, hubFaqIds } from "@/lib/faqs";
 import { whatsappPageName } from "@/lib/whatsapp";
