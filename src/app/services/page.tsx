@@ -5,7 +5,10 @@ import StoryArticle from "@/components/StoryArticle";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { HELP, PROGRAMMES, STORIES, type RedHeading, type TextLink } from "@/content/home";
 import { faqPageSchema, getFaqs, hubFaqIds } from "@/lib/faqs";
-import { whatsappHref } from "@/lib/whatsapp";
+import { whatsappPageName } from "@/lib/whatsapp";
+import WhatsAppButton from "@/components/WhatsAppButton";
+
+const WA_PAGE = whatsappPageName("/services");
 
 // /services hub, redesigned 24 Nov 2026 (services-hub-redesign-handover.md).
 // Owner's problem first, in the homepage's voice: the five rows, the
@@ -321,16 +324,7 @@ export default function ServicesPage() {
             </p>
             <p className={`${BODY} max-w-[560px] mb-4`}>{HERO.body}</p>
             <p className={`${BODY} max-w-[560px]`}>{HERO.scope}</p>
-            <a
-              href={whatsappHref()}
-              data-cta={HERO.cta.dataCta}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${BUTTON} mt-8 md:mt-10`}
-            >
-              <WhatsAppIcon size={20} />
-              {HERO.cta.label} &nbsp;→
-            </a>
+            <div className="mt-8 md:mt-10"><WhatsAppButton pageName={WA_PAGE} dataCta={HERO.cta.dataCta} /></div>
           </div>
           {/* Top margin = eyebrow height, so the image lines up with the H1. */}
           <div className="min-[900px]:flex-[1.4_1_480px] min-w-0 min-[900px]:mt-[41px]">
@@ -388,16 +382,7 @@ export default function ServicesPage() {
             {HELP.quoteBody}&rdquo;{" "}
             <span className="text-light whitespace-nowrap">&mdash; {HELP.quoteBy}</span>
           </p>
-          <a
-            href={whatsappHref(HELP.cta.whatsappText)}
-            data-cta={PROBLEMS.cta.dataCta}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${BUTTON} shrink-0`}
-          >
-            <WhatsAppIcon size={20} />
-            {PROBLEMS.cta.label} &nbsp;→
-          </a>
+          <div className="shrink-0"><WhatsAppButton pageName={WA_PAGE} dataCta={PROBLEMS.cta.dataCta} /></div>
         </div>
       </section>
 
@@ -499,16 +484,7 @@ export default function ServicesPage() {
             <Heading heading={CLOSING.heading} />
           </div>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-            <a
-              href={whatsappHref()}
-              data-cta={CLOSING.primary.dataCta}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={BUTTON}
-            >
-              <WhatsAppIcon size={20} />
-              {CLOSING.primary.label} &nbsp;→
-            </a>
+            <WhatsAppButton pageName={WA_PAGE} dataCta={CLOSING.primary.dataCta} />
             <Link
               href={CLOSING.secondary.href}
               data-cta={CLOSING.secondary.dataCta}

@@ -7,7 +7,10 @@ import Reveal from "@/components/Reveal";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import type { RedHeading } from "@/content/home";
 import { faqPageSchema, getFaqs, tnFaqIds } from "@/lib/faqs";
-import { whatsappHref } from "@/lib/whatsapp";
+import { whatsappPageName } from "@/lib/whatsapp";
+import WhatsAppButton from "@/components/WhatsAppButton";
+
+const WA_PAGE = whatsappPageName("/tamil-nadu-msme-consultant");
 
 // /tamil-nadu-msme-consultant, rebuilt 25 Nov 2026 from the "Tamil Nadu page
 // redesign" Claude Design canvas. Written for a Tamil Nadu owner comparing a
@@ -42,9 +45,6 @@ export const metadata: Metadata = {
   },
 };
 
-const CTA_LABEL = "WhatsApp Premraj";
-const WHATSAPP_TEXT =
-  "Hi Premraj, I run a business in Tamil Nadu and would like to talk about it.";
 const PHONE = { href: "tel:+919036099000", label: "+91 90360 99000" };
 
 const HOSUR_POST =
@@ -280,30 +280,6 @@ function SectionHeader({
   );
 }
 
-function WhatsAppButton({
-  dataCta,
-  label = CTA_LABEL,
-  text = WHATSAPP_TEXT,
-  className = "",
-}: {
-  dataCta: string;
-  label?: string;
-  text?: string;
-  className?: string;
-}) {
-  return (
-    <a
-      href={whatsappHref(text)}
-      data-cta={dataCta}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`${BUTTON} ${className}`}
-    >
-      <WhatsAppIcon size={18} />
-      {label}
-    </a>
-  );
-}
 
 function PhoneLine({ dataCta, after }: { dataCta: string; after?: string }) {
   return (
@@ -364,7 +340,7 @@ export default async function TamilNaduMsmeConsultantPage() {
               {HERO.sub}
             </p>
             <p className={`${BODY} max-w-[600px]`}>{HERO.lead}</p>
-            <WhatsAppButton dataCta="tn-hero" className="mt-8 md:mt-10" />
+            <div className="mt-8 md:mt-10"><WhatsAppButton pageName={WA_PAGE} dataCta="tn-hero" /></div>
             <p className="mt-4 text-[14px] leading-[1.6] text-light">{HERO.prompt}</p>
             <p className="text-[14px] leading-[1.6] text-light">
               Or call{" "}
@@ -417,12 +393,7 @@ export default async function TamilNaduMsmeConsultantPage() {
             </div>
           ))}
         </div>
-        <WhatsAppButton
-          dataCta={SITUATIONS.cta.dataCta}
-          label={SITUATIONS.cta.label}
-          text={SITUATIONS.cta.text}
-          className="mt-10"
-        />
+        <div className="mt-10"><WhatsAppButton pageName={WA_PAGE} dataCta={SITUATIONS.cta.dataCta} /></div>
       </section>
 
       {/* ── 3. FIVE QUESTIONS ── answered from confirmed facts only. */}
@@ -509,12 +480,7 @@ export default async function TamilNaduMsmeConsultantPage() {
               sizes="(min-width: 768px) 280px, 60vw"
               className="mix-blend-multiply w-[220px] md:w-full h-auto"
             />
-            <WhatsAppButton
-              dataCta={WHY.cta.dataCta}
-              label={WHY.cta.label}
-              text={WHY.cta.text}
-              className="mt-6"
-            />
+            <div className="mt-6"><WhatsAppButton pageName={WA_PAGE} dataCta={WHY.cta.dataCta} /></div>
           </div>
           <div className="min-w-0 flex-1">
             <SectionHeader eyebrow={WHY.eyebrow} heading={WHY.heading} />
@@ -551,7 +517,7 @@ export default async function TamilNaduMsmeConsultantPage() {
         <div className="max-w-[760px]">
           <Heading heading={CLOSING.heading} />
           <p className={`${BODY} mt-4 mb-8 max-w-[640px]`}>{CLOSING.text}</p>
-          <WhatsAppButton dataCta="tn-closing" />
+          <WhatsAppButton pageName={WA_PAGE} dataCta="tn-closing" />
           <PhoneLine dataCta="tn-closing-phone" after={CLOSING.trust} />
         </div>
       </section>

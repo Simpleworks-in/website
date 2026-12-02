@@ -1,5 +1,5 @@
 import Image from "next/image";
-import WhatsAppIcon from "@/components/WhatsAppIcon";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 // Shared "You work with Premraj, not a junior team." section, used on
 // /msme-business-coach and /services/small-business-consulting. Career lines,
@@ -61,7 +61,7 @@ function CareerColumn({
 
 export default function PremrajBio({
   sectionClassName = SECTION,
-  ctaHref,
+  pageName,
   portraitAlt,
   subLine,
   lead,
@@ -69,7 +69,8 @@ export default function PremrajBio({
 }: {
   /** Section padding; defaults to the /msme-business-coach spacing. */
   sectionClassName?: string;
-  ctaHref: string;
+  /** Page name for the WhatsApp message; null uses the fallback. */
+  pageName: string | null;
   portraitAlt: string;
   subLine: React.ReactNode;
   lead: React.ReactNode;
@@ -116,16 +117,7 @@ export default function PremrajBio({
               IIM Bengaluru · Ross School of Business, University of Michigan
             </p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-              <a
-                href={ctaHref}
-                data-cta="bio"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={BTN}
-              >
-                <WhatsAppIcon />
-                WhatsApp Premraj
-              </a>
+              <WhatsAppButton pageName={pageName} dataCta="bio" />
               <span className="text-[14px] text-light">
                 No pitch, no commitment.
               </span>

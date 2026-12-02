@@ -4,7 +4,10 @@ import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { FACTS } from "../../../content/facts";
 import { STORIES_PAGE_LIVE } from "@/lib/stories-live";
 import { getStoriesPageText, getVisibleStories } from "@/lib/client-stories";
-import { whatsappHref } from "@/lib/whatsapp";
+import { whatsappPageName } from "@/lib/whatsapp";
+import WhatsAppButton from "@/components/WhatsAppButton";
+
+const WA_PAGE = whatsappPageName("/client-success-stories");
 
 // Client Stories (renamed from "Client Success Stories", 24 Nov 2026). The URL
 // stays /client-success-stories so Google indexing is not reset. Copy lives in
@@ -210,16 +213,7 @@ export default async function ClientStoriesPage() {
           {text.ctaHeading} <span className="text-red">{text.ctaHeadingRed}</span>
         </h2>
         <p className={`${BODY} mt-4 mb-8 max-w-[560px]`}>{text.ctaBody}</p>
-        <a
-          href={whatsappHref()}
-          data-cta="stories-cta"
-          target="_blank"
-          rel="noopener noreferrer"
-          className={BUTTON}
-        >
-          <WhatsAppIcon size={20} />
-          {text.ctaButtonLabel} &nbsp;→
-        </a>
+        <WhatsAppButton pageName={WA_PAGE} dataCta="stories-cta" />
         <p className="mt-5 text-[14px] leading-[1.7] text-light">
           {text.ctaCaption}{" "}
           <a

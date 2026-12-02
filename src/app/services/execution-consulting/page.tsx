@@ -5,7 +5,10 @@ import StoryArticle from "@/components/StoryArticle";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { PROGRAMMES, STORIES, type RedHeading } from "@/content/home";
 import { executionFaqIds, faqPageSchema, getFaqs } from "@/lib/faqs";
-import { whatsappHref } from "@/lib/whatsapp";
+import { whatsappPageName } from "@/lib/whatsapp";
+import WhatsAppButton from "@/components/WhatsAppButton";
+
+const WA_PAGE = whatsappPageName("/services/execution-consulting");
 
 // /services/execution-consulting, redesigned 24 Nov 2026
 // (execution-consulting-page-audit.md plus Premraj's decisions). Same
@@ -317,16 +320,7 @@ export default function ExecutionConsultingPage() {
               {HERO.subhead}
             </p>
             <p className={`${BODY} max-w-[560px]`}>{HERO.body}</p>
-            <a
-              href={whatsappHref()}
-              data-cta={HERO.cta.dataCta}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${BUTTON} mt-8 md:mt-10`}
-            >
-              <WhatsAppIcon size={20} />
-              {HERO.cta.label} &nbsp;→
-            </a>
+            <div className="mt-8 md:mt-10"><WhatsAppButton pageName={WA_PAGE} dataCta={HERO.cta.dataCta} /></div>
           </div>
           {/* Top margin = eyebrow height, so the image lines up with the H1. */}
           <div className="min-[900px]:flex-[1.4_1_480px] min-w-0 min-[900px]:mt-[41px]">
@@ -554,16 +548,7 @@ export default function ExecutionConsultingPage() {
           <Heading heading={CLOSING.heading} />
           <p className={`${BODY} mt-4 mb-8 max-w-[560px]`}>{CLOSING.text}</p>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-            <a
-              href={whatsappHref()}
-              data-cta={CLOSING.cta.dataCta}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={BUTTON}
-            >
-              <WhatsAppIcon size={20} />
-              {CLOSING.cta.label} &nbsp;→
-            </a>
+            <WhatsAppButton pageName={WA_PAGE} dataCta={CLOSING.cta.dataCta} />
             <p className="text-[14px] text-light">{CLOSING.trust}</p>
           </div>
         </div>

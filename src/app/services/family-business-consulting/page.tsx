@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { FACTS } from "../../../../content/facts";
-import { whatsappHref } from "@/lib/whatsapp";
+import { whatsappPageName } from "@/lib/whatsapp";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import { PRICES, price } from "@/lib/programmes";
 import { ORG_ID } from "@/lib/site-schema";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import PremrajBio from "@/components/PremrajBio";
+
+const WA_PAGE = whatsappPageName("/services/family-business-consulting");
 
 // Conversion page, rebuilt 26 Nov 2026 from family-business-consulting-page-audit.md
 // (mock: "Family Business Page Mock" v5). Scope (Prem): leadership succession
@@ -37,7 +40,6 @@ export const metadata: Metadata = {
   },
 };
 
-const CONTACT_LINK = whatsappHref();
 
 const STATS = [
   { num: "About 30", label: "years in large companies, rising to COO with full P&L" },
@@ -318,20 +320,6 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
   return <p className={EYEBROW}>{children}</p>;
 }
 
-function WhatsAppButton({ cta }: { cta: string }) {
-  return (
-    <a
-      href={CONTACT_LINK}
-      data-cta={cta}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`${BTN} whitespace-nowrap`}
-    >
-      <WhatsAppIcon />
-      WhatsApp Premraj
-    </a>
-  );
-}
 
 function FeeRow({
   label,
@@ -499,7 +487,7 @@ export default function FamilyBusinessConsultingPage() {
                 Shares, wills and tax stay with your CA and lawyer.
               </p>
               <div className="mb-3">
-                <WhatsAppButton cta="hero" />
+                <WhatsAppButton pageName={WA_PAGE} dataCta="hero" />
               </div>
               <p className="text-[14px] text-light">
                 Premraj replies personally. No pitch, no commitment.
@@ -589,7 +577,7 @@ export default function FamilyBusinessConsultingPage() {
           </ul>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
             <p className={BODY}>Sound familiar? Tell Premraj which one.</p>
-            <WhatsAppButton cta="recognise" />
+            <WhatsAppButton pageName={WA_PAGE} dataCta="recognise" />
           </div>
         </div>
       </section>
@@ -741,7 +729,7 @@ export default function FamilyBusinessConsultingPage() {
       {/* 7. PREMRAJ (shared bio) */}
       <PremrajBio
         sectionClassName={SECTION}
-        ctaHref={CONTACT_LINK}
+        pageName={WA_PAGE}
         portraitAlt="Premraj Menon"
         subLine="Premraj Menon · Founder, Simpleworks Consulting · In person in Bangalore · Online across India"
         lead={
@@ -796,7 +784,7 @@ export default function FamilyBusinessConsultingPage() {
               Premraj will sign an NDA before you share your numbers.
             </p>
             <div className="shrink-0">
-              <WhatsAppButton cta="next-step" />
+              <WhatsAppButton pageName={WA_PAGE} dataCta="next-step" />
             </div>
           </div>
         </div>
@@ -989,7 +977,7 @@ export default function FamilyBusinessConsultingPage() {
               the family. A short WhatsApp message is enough. Premraj replies
               himself.
             </p>
-            <WhatsAppButton cta="final-cta" />
+            <WhatsAppButton pageName={WA_PAGE} dataCta="final-cta" />
             <p className="mt-6 text-[14px] text-light">
               Or call{" "}
               <a href="tel:+919036099000" className={TEXT_LINK}>
@@ -1042,7 +1030,7 @@ export default function FamilyBusinessConsultingPage() {
       </section>
 
       {/* FLOATING WHATSAPP (phones only) */}
-      <FloatingWhatsApp href={CONTACT_LINK} heroId="hero" hideWhileVisibleId="close" />
+      <FloatingWhatsApp pageName={WA_PAGE} heroId="hero" hideWhileVisibleId="close" />
     </main>
   );
 }

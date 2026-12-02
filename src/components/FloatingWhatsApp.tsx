@@ -2,17 +2,18 @@
 
 import { useEffect, useState } from "react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { whatsappLink } from "@/lib/whatsapp";
 
 // Phone-only floating WhatsApp pill (hidden at 760px and up, where the sticky
-// nav already carries "WhatsApp Premraj"). Shows once the hero has scrolled
+// nav already carries the WhatsApp button). Shows once the hero has scrolled
 // out of view and hides while the closing CTA is on screen. LeadTracking
 // picks up the click as `whatsapp_click` with link_location "floating".
 export default function FloatingWhatsApp({
-  href,
+  pageName,
   heroId,
   hideWhileVisibleId,
 }: {
-  href: string;
+  pageName: string | null;
   heroId: string;
   hideWhileVisibleId: string;
 }) {
@@ -42,18 +43,18 @@ export default function FloatingWhatsApp({
 
   return (
     <a
-      href={href}
+      href={whatsappLink(pageName)}
       data-cta="floating"
       target="_blank"
       rel="noopener noreferrer"
       aria-hidden={!show}
       tabIndex={show ? 0 : -1}
-      className={`fixed bottom-4 right-4 z-[90] inline-flex min-h-[48px] items-center gap-2 rounded-full border border-red bg-white px-5 text-[16px] font-bold text-ink transition-[opacity,transform] duration-200 min-[760px]:hidden ${
+      className={`fixed bottom-4 right-4 z-[90] inline-flex min-h-[48px] items-center gap-2 rounded-full border border-red bg-white px-5 text-[16px] font-bold text-ink transition-[opacity,transform,background-color,color] hover:bg-ink hover:text-white duration-200 min-[760px]:hidden ${
         show ? "opacity-100 translate-y-0" : "pointer-events-none invisible opacity-0 translate-y-2"
       }`}
     >
       <WhatsAppIcon className="!mr-0 !h-5 !w-5" />
-      WhatsApp Premraj
+      WhatsApp
     </a>
   );
 }

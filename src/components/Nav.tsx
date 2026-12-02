@@ -6,10 +6,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import logo from "../../public/Simpleworks_image_only_S.png";
-import { whatsappHref } from "@/lib/whatsapp";
-import WhatsAppIcon from "@/components/WhatsAppIcon";
-
-const WHATSAPP_HREF = whatsappHref();
+import { whatsappPageName } from "@/lib/whatsapp";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 const baseLinks = [
   { href: "/about", label: "About" },
@@ -38,6 +36,7 @@ const links = STORIES_PAGE_LIVE
 export default function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const pageName = whatsappPageName(pathname);
 
   const isActive = (href: string) =>
     pathname === href || pathname?.startsWith(href + "/");
@@ -92,15 +91,7 @@ export default function Nav() {
             );
           })}
           <li>
-            <a
-              href={WHATSAPP_HREF}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-[1px] border border-red px-4 py-2 text-[13px] lg:px-[22px] tracking-wide-2 text-red transition-colors hover:bg-red hover:text-white"
-            >
-              <WhatsAppIcon />
-              WhatsApp Premraj
-            </a>
+            <WhatsAppButton pageName={pageName} dataCta="nav" />
           </li>
         </ul>
 
@@ -163,17 +154,8 @@ export default function Nav() {
                 </li>
               );
             })}
-            <li className="pt-2">
-              <a
-                href={WHATSAPP_HREF}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setOpen(false)}
-                className="inline-block rounded-[1px] border border-red px-6 py-2.5 text-[13px] tracking-wide-2 text-red transition-colors hover:bg-red hover:text-white"
-              >
-                <WhatsAppIcon />
-                WhatsApp Premraj
-              </a>
+            <li className="pt-2" onClick={() => setOpen(false)}>
+              <WhatsAppButton pageName={pageName} dataCta="nav" />
             </li>
           </ul>
         </div>

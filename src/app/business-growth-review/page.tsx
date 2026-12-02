@@ -3,6 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { FACTS } from "../../../content/facts";
 import { PRICES, price } from "@/lib/programmes";
+import { whatsappPageName } from "@/lib/whatsapp";
+import WhatsAppButton from "@/components/WhatsAppButton";
+
+const WA_PAGE = whatsappPageName("/business-growth-review");
 
 const URL = "https://www.simpleworks.in/business-growth-review";
 const TITLE = "Business Not Growing? Half-Day Growth Review | Simpleworks Consulting";
@@ -22,10 +26,6 @@ export const metadata: Metadata = {
   },
 };
 
-// Every CTA on this page goes to WhatsApp.
-const CTA_HREF = `https://wa.me/${FACTS.whatsappNumber}?text=${encodeURIComponent(
-  "Hi Premraj, I'd like to book a growth review for my business.",
-)}`;
 
 const btn =
   "inline-block whitespace-nowrap rounded-[1px] border border-red bg-transparent px-9 py-[14px] font-serif text-[14px] text-red transition-colors hover:bg-red hover:text-white";
@@ -290,9 +290,7 @@ export default function BusinessGrowthReviewPage() {
               flattened. Three hours on your business, a written brief, and one
               clear thing to fix first.
             </p>
-            <a href={CTA_HREF} data-cta="hero" className={btn}>
-              Book a growth review
-            </a>
+            <WhatsAppButton pageName={WA_PAGE} dataCta="hero" />
             <p className="mt-4 text-[14px] text-light">
               <strong className="font-bold text-ink">{price("diagnostic")}</strong> fixed fee ·
               written brief included
@@ -413,9 +411,7 @@ export default function BusinessGrowthReviewPage() {
                 height={1024}
                 className="h-auto w-full max-w-[260px]"
               />
-              <a href={CTA_HREF} data-cta="portrait" className={`${btn} mt-8`}>
-                Book a growth review
-              </a>
+              <div className="mt-8"><WhatsAppButton pageName={WA_PAGE} dataCta="portrait" /></div>
             </div>
             <div>
               <p className={eyebrow}>Who does the work</p>
@@ -555,9 +551,7 @@ export default function BusinessGrowthReviewPage() {
             Start with a short introductory call. If the review isn&rsquo;t the
             right fit, we will say so before you pay anything.
           </p>
-          <a href={CTA_HREF} data-cta="final-cta" className={btn}>
-            Book an introductory call
-          </a>
+          <WhatsAppButton pageName={WA_PAGE} dataCta="final-cta" />
         </section>
       </main>
     </>

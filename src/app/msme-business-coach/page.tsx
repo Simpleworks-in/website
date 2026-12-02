@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { FACTS } from "../../../content/facts";
-import { whatsappHref } from "@/lib/whatsapp";
+import { whatsappPageName } from "@/lib/whatsapp";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import { PRICES, price } from "@/lib/programmes";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import PremrajBio from "@/components/PremrajBio";
+
+const WA_PAGE = whatsappPageName("/msme-business-coach");
 
 export const metadata: Metadata = {
   title: { absolute: "Business Coach for MSME Owners in India | Simpleworks, Bangalore" },
@@ -37,7 +40,6 @@ export const metadata: Metadata = {
   },
 };
 
-const CONTACT_LINK = whatsappHref();
 
 const STATS = [
   { num: "About 30", label: "years in large companies, rising to COO with full P&L" },
@@ -404,16 +406,7 @@ export default function MsmeBusinessCoachPage() {
                 online across India.
               </p>
               <div className="mb-3">
-                <a
-                  href={CONTACT_LINK}
-                  data-cta="hero"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={BTN}
-                >
-                  <WhatsAppIcon />
-                  WhatsApp Premraj
-                </a>
+                <WhatsAppButton pageName={WA_PAGE} dataCta="hero" />
               </div>
               <p className="text-[14px] text-light mb-6">
                 Premraj replies personally. No pitch, no commitment.
@@ -526,15 +519,7 @@ export default function MsmeBusinessCoachPage() {
             </ul>
           </div>
           <div className="mt-8 border-t border-rule pt-5">
-            <a
-              href={CONTACT_LINK}
-              data-cta="recognise"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${TEXT_LINK} block text-[16px]`}
-            >
-              Sound familiar? Tell Premraj which one →
-            </a>
+            <div><WhatsAppButton pageName={WA_PAGE} dataCta="recognise" /></div>
           </div>
         </div>
       </section>
@@ -626,7 +611,7 @@ export default function MsmeBusinessCoachPage() {
 
       {/* 5. WHO YOU'LL WORK WITH */}
       <PremrajBio
-        ctaHref={CONTACT_LINK}
+        pageName={WA_PAGE}
         portraitAlt="Premraj Menon, MSME Business Coach"
         subLine={
           <>
@@ -744,16 +729,7 @@ export default function MsmeBusinessCoachPage() {
               Premraj will sign an NDA before you share your numbers.
             </p>
             <div className="shrink-0">
-              <a
-                href={CONTACT_LINK}
-                data-cta="next-step"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={BTN}
-              >
-                <WhatsAppIcon />
-                WhatsApp Premraj
-              </a>
+              <WhatsAppButton pageName={WA_PAGE} dataCta="next-step" />
             </div>
           </div>
         </div>
@@ -878,15 +854,7 @@ export default function MsmeBusinessCoachPage() {
             </h2>
             <p className={BODY}>
               Something not covered here?{" "}
-              <a
-                href={CONTACT_LINK}
-                data-cta="faq"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={TEXT_LINK}
-              >
-                Ask Premraj on WhatsApp →
-              </a>
+              <WhatsAppButton pageName={WA_PAGE} dataCta="faq" />
             </p>
             <p className={`${BODY} mt-3`}>
               <Link href="/simpleworks-questions" className={TEXT_LINK}>
@@ -940,16 +908,7 @@ export default function MsmeBusinessCoachPage() {
               pitch — just a clear-eyed look at what your MSME is dealing with
               and whether this helps.
             </p>
-            <a
-              href={CONTACT_LINK}
-              data-cta="final-cta"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={BTN}
-            >
-              <WhatsAppIcon />
-              WhatsApp Premraj
-            </a>
+            <WhatsAppButton pageName={WA_PAGE} dataCta="final-cta" />
             <p className="mt-6 text-[14px] text-light">
               Or call{" "}
               <a href="tel:+919036099000" className={TEXT_LINK}>
@@ -1118,7 +1077,7 @@ export default function MsmeBusinessCoachPage() {
 
       {/* 14. FLOATING WHATSAPP (phones only) */}
       <FloatingWhatsApp
-        href={CONTACT_LINK}
+        pageName={WA_PAGE}
         heroId="hero"
         hideWhileVisibleId="book"
       />

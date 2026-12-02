@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { pushEvent } from "@/lib/tracking";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 const INTEREST_OPTIONS = [
   "Growth review (Diagnostic)",
@@ -51,12 +52,13 @@ function Label({
 
 export default function ContactForm({
   formActionUrl,
-  whatsappHref,
+  pageName,
   source = "contact",
   linkLocation = "contact",
 }: {
   formActionUrl: string;
-  whatsappHref: string;
+  /** Page name for the WhatsApp message; null uses the fallback. */
+  pageName: string | null;
   /** Which page the form sits on; sent to Formspree as a hidden field. */
   source?: string;
   /** Sent as link_location on the generate_lead event. */
@@ -161,15 +163,7 @@ export default function ContactForm({
         </p>
         <p className="mt-4 text-[15px] leading-[1.7] text-light">
           Need to talk sooner?{" "}
-          <a
-            href={whatsappHref}
-            data-cta="contact-form-success"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-red underline hover:no-underline"
-          >
-            Message on WhatsApp
-          </a>
+          <WhatsAppButton pageName={pageName} dataCta="contact-form-success" />
           .
         </p>
       </div>
@@ -306,15 +300,7 @@ export default function ContactForm({
       {status === "error" && (
         <p className="text-[14px] text-red">
           That didn&rsquo;t send. Please try again, or{" "}
-          <a
-            href={whatsappHref}
-            data-cta="contact-form-error"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline hover:no-underline"
-          >
-            message on WhatsApp
-          </a>
+          <WhatsAppButton pageName={pageName} dataCta="contact-form-error" />
           .
         </p>
       )}

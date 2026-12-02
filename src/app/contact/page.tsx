@@ -3,6 +3,10 @@ import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { FACTS } from "../../../content/facts";
+import { whatsappPageName } from "@/lib/whatsapp";
+import WhatsAppButton from "@/components/WhatsAppButton";
+
+const WA_PAGE = whatsappPageName("/contact");
 
 const DESCRIPTION =
   "Talk to Premraj Menon about what's holding your business back. WhatsApp, book a 30-minute Google Meet, or send a note. Replies within one business day.";
@@ -23,9 +27,6 @@ export const metadata = {
   },
 };
 
-const WHATSAPP_HREF = `https://wa.me/${FACTS.whatsappNumber}?text=${encodeURIComponent(
-  "Hi Premraj, I run a [business] in [city], about ₹__ Cr revenue and __ people. What's stuck: __"
-)}`;
 const CALENDAR_HREF = "https://calendar.app.google/rVCgwR2PUwPorN658";
 
 const eyebrow =
@@ -43,8 +44,9 @@ const WAYS = [
     label: "Fastest · usually same day",
     title: "Message on WhatsApp",
     text: "Tell Premraj what you run and what's stuck. A message is pre-filled to get you started.",
-    button: "WhatsApp Premraj",
-    href: WHATSAPP_HREF,
+    button: "WhatsApp",
+    // null: rendered as the shared WhatsAppButton.
+    href: null,
     cta: "contact-whatsapp",
     external: true,
     note: "",
@@ -139,16 +141,7 @@ export default function ContactPage() {
               suits you. Premraj reads every message himself. No pitch, no
               pressure.
             </p>
-            <a
-              href={WHATSAPP_HREF}
-              data-cta="contact-hero-whatsapp"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={btn}
-            >
-              <WhatsAppIcon />
-              WhatsApp Premraj
-            </a>
+            <WhatsAppButton pageName={WA_PAGE} dataCta="contact-hero-whatsapp" />
             <p className="mt-3 text-[14px] text-light">
               Fastest. Premraj usually replies the same day.
             </p>
@@ -209,17 +202,20 @@ export default function ContactPage() {
               <h3 className={`${h3} mb-3`}>{w.title}</h3>
               <p className="mb-8 text-[16px] leading-[1.7] text-mid">{w.text}</p>
               <div className="mt-auto md:mt-0">
-                <a
-                  href={w.href}
-                  data-cta={w.cta}
-                  {...(w.external
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                  className={btn}
-                >
-                  {w.cta === "contact-whatsapp" ? <WhatsAppIcon /> : null}
-                  {w.button}
-                </a>
+                {w.href === null ? (
+                  <WhatsAppButton pageName={WA_PAGE} dataCta={w.cta} />
+                ) : (
+                  <a
+                    href={w.href}
+                    data-cta={w.cta}
+                    {...(w.external
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                    className={btn}
+                  >
+                    {w.button}
+                  </a>
+                )}
                 {w.note && (
                   <p className="mt-3 text-[14px] text-light">{w.note}</p>
                 )}
@@ -236,7 +232,7 @@ export default function ContactPage() {
             <h2 className={h2}>Send a note</h2>
             <ContactForm
               formActionUrl={formActionUrl}
-              whatsappHref={WHATSAPP_HREF}
+              pageName={WA_PAGE}
             />
           </div>
           <div>

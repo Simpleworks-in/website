@@ -5,7 +5,10 @@ import WhatsAppIcon from "@/components/WhatsAppIcon";
 import type { RedHeading } from "@/content/home";
 import { faqPageSchema, getFaqs, startupFaqIds } from "@/lib/faqs";
 import { price } from "@/lib/programmes";
-import { whatsappHref } from "@/lib/whatsapp";
+import { whatsappPageName } from "@/lib/whatsapp";
+import WhatsAppButton from "@/components/WhatsAppButton";
+
+const WA_PAGE = whatsappPageName("/startup-mentor-bengaluru");
 
 // /startup-mentor-bengaluru, redesigned 24 Nov 2026 from the Claude Design
 // canvas "Startup mentor page redesign". URL unchanged; visible copy says
@@ -312,30 +315,6 @@ function RedBullets({ items }: { items: string[] }) {
   );
 }
 
-function WhatsAppButton({
-  label,
-  dataCta,
-  text,
-  className = "",
-}: {
-  label: string;
-  dataCta: string;
-  text?: string;
-  className?: string;
-}) {
-  return (
-    <a
-      href={whatsappHref(text)}
-      data-cta={dataCta}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`${BUTTON} ${className}`}
-    >
-      <WhatsAppIcon size={20} />
-      {label} &nbsp;→
-    </a>
-  );
-}
 
 function escapeHtml(text: string) {
   return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -363,7 +342,7 @@ export default function StartupMentorPage() {
               {HERO.subhead}
             </p>
             <p className={`${BODY} max-w-[560px]`}>{HERO.body}</p>
-            <WhatsAppButton label={HERO.cta.label} dataCta={HERO.cta.dataCta} className="mt-8 md:mt-10" />
+            <div className="mt-8 md:mt-10"><WhatsAppButton pageName={WA_PAGE} dataCta={HERO.cta.dataCta} /></div>
           </div>
           {/* Wider column and no top offset on this page (Premraj, 24 Nov): the
               image starts level with the eyebrow and stands taller. */}
@@ -394,11 +373,7 @@ export default function StartupMentorPage() {
         </ul>
         <div className="flex flex-col gap-y-5 border-t-[0.5px] border-rule pt-8">
           <p className={`${BODY} max-w-[680px]`}>{SITUATIONS.lead}</p>
-          <WhatsAppButton
-            label={SITUATIONS.cta.label}
-            dataCta={SITUATIONS.cta.dataCta}
-            text={SITUATIONS.cta.whatsappText}
-          />
+          <WhatsAppButton pageName={WA_PAGE} dataCta={SITUATIONS.cta.dataCta} />
         </div>
       </section>
 
@@ -580,12 +555,7 @@ export default function StartupMentorPage() {
             <p className="mt-7 max-w-[760px] border-t-[0.5px] border-rule pt-6 text-[18px] md:text-[20px] font-bold leading-[1.5] text-ink">
               {WHY.closing}
             </p>
-            <WhatsAppButton
-              label={WHY.cta.label}
-              dataCta={WHY.cta.dataCta}
-              text={WHY.cta.whatsappText}
-              className="mt-7"
-            />
+            <div className="mt-7"><WhatsAppButton pageName={WA_PAGE} dataCta={WHY.cta.dataCta} /></div>
           </div>
         </div>
       </section>
@@ -664,7 +634,7 @@ export default function StartupMentorPage() {
           <Heading heading={CLOSING.heading} />
           <p className={`${BODY} mt-4 mb-8 max-w-[560px]`}>{CLOSING.text}</p>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-            <WhatsAppButton label={CLOSING.cta.label} dataCta={CLOSING.cta.dataCta} />
+            <WhatsAppButton pageName={WA_PAGE} dataCta={CLOSING.cta.dataCta} />
             <p className="text-[14px] text-light">{CLOSING.trust}</p>
           </div>
         </div>

@@ -4,7 +4,10 @@ import WhatsAppIcon from "@/components/WhatsAppIcon";
 import type { RedHeading } from "@/content/home";
 import { faqPageSchema, getFaqs, okrFaqIds } from "@/lib/faqs";
 import { price } from "@/lib/programmes";
-import { whatsappHref } from "@/lib/whatsapp";
+import { whatsappPageName } from "@/lib/whatsapp";
+import WhatsAppButton from "@/components/WhatsAppButton";
+
+const WA_PAGE = whatsappPageName("/services/okr-consulting");
 
 // /services/okr-consulting, rebuilt 25 Nov 2026 from okr-page-final-handover.md
 // (mock "OKR Page Mock" v16). OKRs sit inside strategy implementation: no
@@ -35,8 +38,6 @@ export const metadata = {
     description: DESCRIPTION,
   },
 };
-
-const CTA_LABEL = "WhatsApp Premraj";
 
 // ── Copy ──
 
@@ -338,20 +339,6 @@ function SectionHeader({ eyebrow, heading }: { eyebrow: string; heading: RedHead
   );
 }
 
-function WhatsAppButton({ dataCta, className = "" }: { dataCta: string; className?: string }) {
-  return (
-    <a
-      href={whatsappHref()}
-      data-cta={dataCta}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`${BUTTON} ${className}`}
-    >
-      <WhatsAppIcon size={18} />
-      {CTA_LABEL}
-    </a>
-  );
-}
 
 function KrList({ krs }: { krs: { text: string; owner: string }[] }) {
   return (
@@ -398,7 +385,7 @@ export default function OkrConsultingPage() {
             </h1>
             <p className="mb-6 max-w-[560px] text-[16px] md:text-[18px] italic leading-[1.65] text-mid">{HERO.sub}</p>
             <p className={`${BODY} max-w-[560px]`}>{HERO.lead}</p>
-            <WhatsAppButton dataCta="okr-hero" className="mt-8 md:mt-10" />
+            <div className="mt-8 md:mt-10"><WhatsAppButton pageName={WA_PAGE} dataCta="okr-hero" /></div>
             <dl className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-y-4 border-t-[0.5px] border-rule pt-6 max-w-[620px]">
               {HERO.facts.map((f, i) => (
                 <div key={f.big} className={`sm:px-5 ${i === 0 ? "sm:pl-0" : "sm:border-l-[0.5px] sm:border-rule"}`}>
@@ -533,7 +520,7 @@ export default function OkrConsultingPage() {
           </div>
         </div>
         <p className="mt-5 text-[13px] italic text-light">{EXAMPLES.caption}</p>
-        <WhatsAppButton dataCta="okr-example" className="mt-8" />
+        <div className="mt-8"><WhatsAppButton pageName={WA_PAGE} dataCta="okr-example" /></div>
       </section>
 
       {/* ── 6. CADENCE ── */}
@@ -699,7 +686,7 @@ export default function OkrConsultingPage() {
           <p className={EYEBROW}>{CLOSING.eyebrow}</p>
           <Heading heading={CLOSING.heading} />
           <p className={`${BODY} mt-4 mb-8 max-w-[600px]`}>{CLOSING.text}</p>
-          <WhatsAppButton dataCta="okr-closing" />
+          <WhatsAppButton pageName={WA_PAGE} dataCta="okr-closing" />
           <p className="mt-5 text-[14px] text-light">{CLOSING.trust}</p>
         </div>
       </section>

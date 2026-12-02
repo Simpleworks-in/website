@@ -3,7 +3,8 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
 import { faqPageSchema, getFaqs, homeFaqIds } from "@/lib/faqs";
-import { whatsappHref } from "@/lib/whatsapp";
+import { whatsappPageName } from "@/lib/whatsapp";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import { FACTS } from "../../content/facts";
 import {
   CONTACT,
@@ -18,6 +19,8 @@ import {
 } from "@/content/home";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import StoryArticle from "@/components/StoryArticle";
+
+const WA_PAGE = whatsappPageName("/");
 
 export const metadata = {
   title: {
@@ -147,16 +150,7 @@ export default function HomePage() {
               className="opacity-0 animate-fade-up"
               style={{ animationDelay: "0.55s" }}
             >
-              <a
-                href={whatsappHref()}
-                data-cta={HERO.cta.dataCta}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={BUTTON}
-              >
-                <WhatsAppIcon size={20} />
-                {HERO.cta.label}
-              </a>
+              <WhatsAppButton pageName={WA_PAGE} dataCta={HERO.cta.dataCta} />
               <p className={`${LABEL} mt-5`}>{HERO.tags}</p>
             </div>
           </div>
@@ -230,16 +224,7 @@ export default function HomePage() {
             {HELP.quoteBody}&rdquo;{" "}
             <span className="text-light whitespace-nowrap">&mdash; {HELP.quoteBy}</span>
           </p>
-          <a
-            href={whatsappHref(HELP.cta.whatsappText)}
-            data-cta={HELP.cta.dataCta}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${BUTTON} shrink-0`}
-          >
-            <WhatsAppIcon size={20} />
-            {HELP.cta.label} &nbsp;→
-          </a>
+          <div className="shrink-0"><WhatsAppButton pageName={WA_PAGE} dataCta={HELP.cta.dataCta} /></div>
         </div>
       </section>
 
@@ -321,16 +306,7 @@ export default function HomePage() {
               ))}
             </div>
           </div>
-          <a
-            href={whatsappHref(WHY.cta.whatsappText)}
-            data-cta={WHY.cta.dataCta}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${BUTTON} lg:col-start-1 lg:row-start-2`}
-          >
-            <WhatsAppIcon size={20} />
-            {WHY.cta.label} &nbsp;→
-          </a>
+          <div className="lg:col-start-1 lg:row-start-2"><WhatsAppButton pageName={WA_PAGE} dataCta={WHY.cta.dataCta} /></div>
         </div>
       </section>
 
@@ -377,16 +353,7 @@ export default function HomePage() {
           ))}
         </div>
         <div className={`${ACTION_ROW} border-t-[0.5px] border-rule mt-8 pt-6`}>
-          <a
-            href={whatsappHref(PROGRAMMES.cta.whatsappText)}
-            data-cta={PROGRAMMES.cta.dataCta}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={BUTTON}
-          >
-            <WhatsAppIcon size={20} />
-            {PROGRAMMES.cta.label} &nbsp;→
-          </a>
+          <WhatsAppButton pageName={WA_PAGE} dataCta={PROGRAMMES.cta.dataCta} />
           <p className="text-[15px] text-light leading-[1.6]">
             {PROGRAMMES.customText}{" "}
             <Link
@@ -469,22 +436,13 @@ export default function HomePage() {
             >
               {CONTACT.calendar.label} &nbsp;→
             </a>
-            <a
-              href={whatsappHref()}
-              data-cta={CONTACT.whatsapp.dataCta}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${TEXT_LINK} inline-flex items-center`}
-            >
-              <WhatsAppIcon size={18} />
-              {CONTACT.whatsapp.label}
-            </a>
+            <WhatsAppButton pageName={WA_PAGE} dataCta={CONTACT.whatsapp.dataCta} />
           </div>
         </div>
 
         <ContactForm
           formActionUrl={formActionUrl}
-          whatsappHref={whatsappHref()}
+          pageName={WA_PAGE}
           source="home"
           linkLocation="home-contact"
         />

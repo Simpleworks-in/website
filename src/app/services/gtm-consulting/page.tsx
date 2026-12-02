@@ -6,7 +6,10 @@ import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { STORIES, type HomeStory, type RedHeading, type TextLink } from "@/content/home";
 import { faqPageSchema, getFaqs, gtmFaqIds } from "@/lib/faqs";
 import { price } from "@/lib/programmes";
-import { whatsappHref } from "@/lib/whatsapp";
+import { whatsappPageName } from "@/lib/whatsapp";
+import WhatsAppButton from "@/components/WhatsAppButton";
+
+const WA_PAGE = whatsappPageName("/services/gtm-consulting");
 
 // /services/gtm-consulting. Redesigned 24 Nov 2026, then reordered the same day
 // after a structure review: recognise the problem → see we understand Indian
@@ -39,10 +42,6 @@ export const metadata = {
     description: DESCRIPTION,
   },
 };
-
-// A WhatsApp opening the owner can fill in: what he sells, where, what next.
-const GTM_WHATSAPP =
-  "Hi Premraj, we make / sell: … We sell today in: … The market we want to open next: …";
 
 // ── Copy ──
 
@@ -302,30 +301,6 @@ function SectionHeader({ eyebrow, heading }: { eyebrow: string; heading: RedHead
   );
 }
 
-function WhatsAppButton({
-  label,
-  dataCta,
-  text,
-  className = "",
-}: {
-  label: string;
-  dataCta: string;
-  text?: string;
-  className?: string;
-}) {
-  return (
-    <a
-      href={whatsappHref(text)}
-      data-cta={dataCta}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`${BUTTON} ${className}`}
-    >
-      <WhatsAppIcon size={20} />
-      {label} &nbsp;→
-    </a>
-  );
-}
 
 function escapeHtml(text: string) {
   return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -355,12 +330,7 @@ export default function GtmConsultingPage() {
               {HERO.subhead}
             </p>
             <p className={`${BODY} max-w-[560px]`}>{HERO.body}</p>
-            <WhatsAppButton
-              label={HERO.cta.label}
-              dataCta={HERO.cta.dataCta}
-              text={GTM_WHATSAPP}
-              className="mt-8 md:mt-10"
-            />
+            <div className="mt-8 md:mt-10"><WhatsAppButton pageName={WA_PAGE} dataCta={HERO.cta.dataCta} /></div>
             <p className="mt-3 max-w-[480px] text-[14px] leading-[1.6] text-light">{HERO.prompt}</p>
           </div>
           {/* Top margin = eyebrow height, so the image lines up with the H1. */}
@@ -503,7 +473,7 @@ export default function GtmConsultingPage() {
         </div>
         <div className="mt-12 flex flex-col gap-y-5 border-t-[0.5px] border-rule pt-8">
           <p className={`${BODY} max-w-[680px]`}>{PROOF.cta.lead}</p>
-          <WhatsAppButton label={PROOF.cta.label} dataCta={PROOF.cta.dataCta} text={GTM_WHATSAPP} />
+          <WhatsAppButton pageName={WA_PAGE} dataCta={PROOF.cta.dataCta} />
         </div>
       </section>
 
@@ -563,7 +533,7 @@ export default function GtmConsultingPage() {
           ))}
         </ul>
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 border-t-[0.5px] border-rule pt-8">
-          <WhatsAppButton label={HOW.cta.label} dataCta={HOW.cta.dataCta} text={GTM_WHATSAPP} />
+          <WhatsAppButton pageName={WA_PAGE} dataCta={HOW.cta.dataCta} />
           <Link href={HOW.link.href} className={TEXT_LINK}>
             {HOW.link.label} &rarr;
           </Link>
@@ -614,7 +584,7 @@ export default function GtmConsultingPage() {
           <Heading heading={CLOSING.heading} />
           <p className={`${BODY} mt-4 mb-8 max-w-[600px]`}>{CLOSING.text}</p>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-            <WhatsAppButton label={CLOSING.cta.label} dataCta={CLOSING.cta.dataCta} text={GTM_WHATSAPP} />
+            <WhatsAppButton pageName={WA_PAGE} dataCta={CLOSING.cta.dataCta} />
             <p className="text-[14px] text-light">{CLOSING.trust}</p>
           </div>
         </div>
