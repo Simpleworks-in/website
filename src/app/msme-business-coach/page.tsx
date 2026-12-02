@@ -130,10 +130,12 @@ const STORY = [
   },
 ];
 
+// The problem first, then who it is for. Bullet 3 keeps the exact phrase
+// "business coaching for manufacturing" (v4 keyword table).
 const FIT_BULLETS = [
-  "A founder-led MSME or SME above about ₹10 crore, with a team that can act on the advice.",
-  "Business coaching for manufacturing owners, traders, distributors and service firms.",
   "Growth has stalled, margins are thinning, or you are still the centre of every decision.",
+  "A founder-led MSME or SME above about ₹10 crore, with a team that can act on the advice.",
+  "Business coaching for manufacturing owners, as well as traders, distributors and service firms.",
   "Family businesses preparing the next generation to take over.",
 ];
 
