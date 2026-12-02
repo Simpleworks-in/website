@@ -571,7 +571,7 @@ export default function MsmeBusinessCoachPage() {
               You work directly with <span className="text-red">Premraj.</span>
             </h2>
             <Image
-              src="/prem-menon.png"
+              src="/images/landing/prem-menon-portrait.webp"
               alt="Watercolour portrait of Premraj Menon"
               width={1024}
               height={1024}
