@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { SHARE_IMAGE } from "@/lib/share-image";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import { whatsappPageName } from "@/lib/whatsapp";
 
 export const metadata = {
   title: {
@@ -594,12 +596,9 @@ export default function AboutPage() {
 
           <div className="my-1 h-[0.5px] w-full bg-rule" />
 
-          <a
-            href="mailto:pm@simpleworks.in"
-            className="inline-flex w-fit items-center gap-2.5 rounded-[1px] border-[1.5px] border-red px-8 py-3.5 text-[14px] tracking-wide-3 text-red transition-colors hover:bg-red hover:text-white"
-          >
-            Start a Conversation &nbsp;→
-          </a>
+          <div>
+            <WhatsAppButton pageName={whatsappPageName("/about")} dataCta="about-contact" />
+          </div>
         </div>
       </section>
 
