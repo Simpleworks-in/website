@@ -20,7 +20,6 @@ export const HERO = {
   subhead:
     "At Simpleworks Consulting, we work with MSME owners and family businesses in Bangalore and across India to get growth moving again, build teams that take ownership, and run a business that doesn’t depend on the owner for everything.",
   body: "We work alongside you, from the first conversation to the weekly review, so you move from firefighting to focused growth.",
-  line: "39 years of business leadership and entrepreneurial experience · Business Growth & Strategy Advisor",
   cta: { label: "Let’s discuss your business", dataCta: "hero" },
   tags: "Business Growth · Founder Effectiveness · Team Accountability · Execution",
   imageAlt: "MSME owner reviewing business growth with Simpleworks Consulting, Bangalore",

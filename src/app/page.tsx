@@ -114,7 +114,7 @@ export default function HomePage() {
           <div className="absolute right-0 top-0 bottom-0 w-[2px] bg-red" />
         </div>
 
-        <div className="flex-1 min-w-0 grid grid-cols-1 min-[900px]:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] gap-x-14 gap-y-10 items-start px-6 pt-12 pb-10 md:px-12 lg:pt-[72px] lg:pb-[72px] lg:pl-14 lg:pr-[60px]">
+        <div className="flex-1 min-w-0 grid grid-cols-1 min-[900px]:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] gap-x-14 gap-y-10 items-start min-[900px]:items-center px-6 pt-12 pb-10 md:px-12 lg:pt-[72px] lg:pb-12 lg:pl-14 lg:pr-[60px]">
           <div>
             <h1 className="mb-5 md:mb-[26px]">
               <span
@@ -141,8 +141,7 @@ export default function HomePage() {
               style={{ animationDelay: "0.55s" }}
             >
               <WhatsAppButton pageName={WA_PAGE} dataCta={HERO.cta.dataCta} />
-              <p className={`${BODY} max-w-[560px] mt-7 mb-4`}>{HERO.body}</p>
-              <p className={`${BODY} max-w-[560px] mb-5`}>{HERO.line}</p>
+              <p className={`${BODY} max-w-[560px] mt-7 mb-5`}>{HERO.body}</p>
               <p className={LABEL}>{HERO.tags}</p>
             </div>
           </div>
