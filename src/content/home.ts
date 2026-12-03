@@ -245,7 +245,7 @@ export const PROGRAMMES = {
   eyebrow: "How to start",
   heading: { text: "Fixed-fee programmes.", red: "Clear end points." },
   intro:
-    "Every engagement starts with a quick introductory call. If there is a fit, you choose the format, and you know the fee and the end date before we begin.",
+    "Every engagement starts with a quick, free introductory call to understand your business and your challenge. If we think we can help you, and you agree, you choose the format, and you know the fee and the end date before we begin.",
   cards: [
     {
       name: "Diagnostic",
@@ -285,9 +285,9 @@ export const PROGRAMMES = {
     },
   ],
   cta: {
-    label: "Let’s have a quick introductory call",
+    label: "Let’s have a free introductory call",
     dataCta: "programmes",
-    whatsappText: "Hi Premraj, I’d like a quick introductory call about my business.",
+    whatsappText: "Hi Premraj, I’d like a free introductory call about my business.",
   },
   customText: "Need something different? Custom engagements get a fixed written quote.",
   compareLink: { label: "Compare all programmes", href: "/programmes" },
@@ -302,7 +302,7 @@ export const FAQ_SECTION = {
 export const CONTACT = {
   eyebrow: "Contact Us",
   heading: { text: "Let’s have an honest conversation about", red: "your business." },
-  body: "Tell us a little about the business. Premraj replies within one business day to set up a quick introductory call.",
+  body: "Tell us a little about the business. Premraj replies within one business day to set up a free introductory call.",
   address: `${FACTS.locality}, ${FACTS.city} ${FACTS.postalCode}, ${FACTS.region}`,
   calendar: {
     label: "Book an appointment",

@@ -19,14 +19,6 @@ const INTEREST_FROM_PARAM: Record<string, (typeof INTEREST_OPTIONS)[number]> = {
   advisory: "Simple Advisory",
 };
 
-const REVENUE_OPTIONS = [
-  "Below ₹2 crore",
-  "₹2–10 crore",
-  "₹10–50 crore",
-  "₹50–200 crore",
-  "Above ₹200 crore",
-];
-
 const MIN_ONE_THING = 20;
 
 const fieldClass =
@@ -136,7 +128,6 @@ export default function ContactForm({
           link_location: linkLocation,
           source_page: sourcePage,
           interest: String(data.get("interest") ?? ""),
-          revenue_band: String(data.get("revenue") ?? ""),
         });
         form.reset();
       } else {
@@ -233,24 +224,7 @@ export default function ContactForm({
             className={fieldClass}
           />
         </div>
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="revenue">Annual revenue</Label>
-          <select
-            id="revenue"
-            name="revenue"
-            required
-            defaultValue=""
-            className={fieldClass}
-          >
-            <option value="">Choose one</option>
-            {REVENUE_OPTIONS.map((o) => (
-              <option key={o} value={o}>
-                {o}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2 md:col-span-2">
           <Label htmlFor="interest">What are you interested in?</Label>
           <select
             id="interest"
