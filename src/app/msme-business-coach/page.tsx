@@ -321,7 +321,7 @@ export default function MsmeBusinessCoachPage() {
       {/* 1. HERO + STATS */}
       <section id="hero" className="py-10 md:py-14">
         <div className={WRAP}>
-          <div className="flex flex-col-reverse gap-10 md:flex-row md:items-start md:gap-12">
+          <div className="flex flex-col-reverse gap-10 md:flex-row md:items-center md:gap-12">
             <div className="md:basis-[55%]">
               <h1 className="text-eyebrow-lg tracking-wide-8 uppercase text-light mb-6 md:mb-8">
                 Business Coach for MSME Owners in India
@@ -366,14 +366,14 @@ export default function MsmeBusinessCoachPage() {
                 calls across India
               </p>
             </div>
-            <div className="md:basis-[45%] md:pt-8">
+            <div className="md:basis-[45%]">
               <Image
                 src="/images/msme-business-coach/hero-founder-factory-floor.webp"
                 alt="Illustration of a founder standing with arms crossed on a factory floor, with machining centres and workers behind him"
                 width={944}
                 height={1136}
-                sizes="(min-width: 768px) 380px, 80vw"
-                className="w-full max-w-[340px] md:max-w-[380px] md:ml-auto mx-auto h-auto"
+                sizes="(min-width: 1280px) 520px, (min-width: 768px) 42vw, 90vw"
+                className="w-full max-w-[420px] md:max-w-[520px] md:ml-auto mx-auto h-auto"
                 priority
               />
             </div>
