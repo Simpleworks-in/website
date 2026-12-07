@@ -46,6 +46,13 @@ export const offerCatalog = {
     },
     {
       "@type": "Offer",
+      name: "Simple Reset (60 days)",
+      price: String(PRICES.reset60),
+      priceCurrency: "INR",
+      url: `${SITE}/programmes`,
+    },
+    {
+      "@type": "Offer",
       name: "Simple Counsel",
       priceCurrency: "INR",
       url: `${SITE}/programmes`,

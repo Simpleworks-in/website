@@ -1,26 +1,40 @@
 # Simpleworks Consulting
 
-> Independent management consulting firm based in Bengaluru, working with founder-led Indian MSMEs and family businesses (₹10–200 crore revenue) on go-to-market strategy, OKR execution, and business coaching. Led directly by founder Premraj Menon — no junior consultants, no handoffs. Full engagements are in-person in Bengaluru; advisory calls are available remotely.
+> Simpleworks Consulting is a boutique management consulting firm in Bengaluru, India, founded in 2026 by Premraj Menon. It helps founder-led Indian MSMEs and software startups with ₹10–200 crore in revenue with strategy, go-to-market, OKR design and execution enablement, using the Simpleworks 4P Framework.
+
+Premraj Menon has 39 years of experience across consumer durables, automotive tyres, telecom and IT/SaaS, including roles at MRF Limited, Apollo Tyres, Usha International, BPL Mobile, Bharti Airtel and Tata Docomo. He studied at IIM Bangalore and the Ross School of Business, University of Michigan. Programme fees are fixed and published. Clients are across India; on-site work is based in Bengaluru.
 
 ## Core pages
-- [Home](https://www.simpleworks.in/): Overview of Simpleworks and what the firm does
-- [About](https://www.simpleworks.in/about): Premraj Menon's background — 39 years across MRF, Apollo Tyres, BPL Mobile, Bharti Airtel, COO Tata Docomo Kerala Circle, Viworks Ventures, Neoffice.ai
-- [Services](https://www.simpleworks.in/services): Full service overview — GTM strategy, OKR execution, business coaching
-- [Contact](https://www.simpleworks.in/contact): How to reach Simpleworks, book a first call
+- [Home](https://www.simpleworks.in/): What the firm does and who it works with
+- [About](https://www.simpleworks.in/about): Premraj Menon's background, credentials and approach
+- [Programmes and fees](https://www.simpleworks.in/programmes): Simple Diagnostic ₹25,000; Simple Reset ₹1,40,000 (30 days) or ₹2,80,000 (60 days); Simple Counsel ₹75,000 per month; Simple Advisory ₹35,000 per month
+- [Simple Diagnostic](https://www.simpleworks.in/business-growth-review): One-time ₹25,000 review of what is blocking growth
+- [Services](https://www.simpleworks.in/services): Strategy, go-to-market, OKRs and execution for MSMEs
+- [Client success stories](https://www.simpleworks.in/client-success-stories): Anonymised case studies from Indian businesses
+- [Questions about Premraj Menon](https://www.simpleworks.in/simpleworks-questions): Answers on background, fees, who we work with and how to start
+- [Contact](https://www.simpleworks.in/contact): Book a free introductory call
 
 ## Service pages
 - [MSME Consulting](https://www.simpleworks.in/services/msme-consulting)
+- [GTM Consulting](https://www.simpleworks.in/services/gtm-consulting)
+- [OKR Consulting](https://www.simpleworks.in/services/okr-consulting)
+- [Execution Consulting](https://www.simpleworks.in/services/execution-consulting)
 - [Small Business Consulting](https://www.simpleworks.in/services/small-business-consulting)
 - [Family Business Consulting](https://www.simpleworks.in/services/family-business-consulting)
-- [OKR Consulting](https://www.simpleworks.in/services/okr-consulting)
-- [GTM Consulting](https://www.simpleworks.in/services/gtm-consulting)
-- [Execution Consulting](https://www.simpleworks.in/services/execution-consulting)
 - [MSME Business Coach](https://www.simpleworks.in/msme-business-coach)
 - [Startup Mentor Bengaluru](https://www.simpleworks.in/startup-mentor-bengaluru)
+- [Tamil Nadu MSME Consultant](https://www.simpleworks.in/tamil-nadu-msme-consultant)
 
-## Resources
-- [Blog](https://www.simpleworks.in/blog): Articles on MSME growth, GTM, execution, and business coaching
+## Method
+- [Simpleworks 4P Framework](https://www.simpleworks.in/blog/business-strategy-consulting-for-indian-msm-es-how-the-simpleworks-4-p-framework-turns-problems-into-plans): Strategy, go-to-market, execution and OKRs treated as one linked system
+
+## Insights
+- [Blog](https://www.simpleworks.in/blog): Articles on MSME strategy, go-to-market and execution
 - [Resources](https://www.simpleworks.in/resources)
+
+## Contact
+- Email: pm@simpleworks.in
+- Phone: +91 90360 99000
 
 ## Optional
 - [Sitemap](https://www.simpleworks.in/sitemap.xml)

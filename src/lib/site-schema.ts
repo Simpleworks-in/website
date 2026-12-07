@@ -18,6 +18,8 @@ export const siteSchema = {
       description:
         "Management consulting practice in Bengaluru working with Indian MSMEs on strategy, go-to-market and execution.",
       url: "https://www.simpleworks.in",
+      logo: "https://www.simpleworks.in/icon-512.png",
+      foundingDate: "2026-06",
       email: FACTS.email,
       telephone: FACTS.phoneSchema,
       priceRange: "₹₹₹",
@@ -30,7 +32,11 @@ export const siteSchema = {
         addressCountry: "IN",
       },
       founder: { "@id": PERSON_ID },
-      areaServed: { "@type": "Country", name: "India" },
+      areaServed: [
+        { "@type": "Country", name: "India" },
+        { "@type": "City", name: "Bengaluru" },
+        { "@type": "State", name: "Tamil Nadu" },
+      ],
       // Prices come from lib/programmes.ts, the same constant the pages render.
       hasOfferCatalog: offerCatalog,
       knowsAbout: [
@@ -68,7 +74,7 @@ export const siteSchema = {
         },
         {
           "@type": "EducationalOrganization",
-          name: "Indian Institute of Management Bengaluru",
+          name: "Indian Institute of Management Bangalore",
         },
         {
           "@type": "EducationalOrganization",

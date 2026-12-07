@@ -142,7 +142,7 @@ const CAREER = [
     "Telecom",
     "BPL Mobile, Bharti Airtel, then Tata Docomo, rising to COO of the Kerala circle with full P&L",
   ],
-  ["Study", "IIM Bengaluru; Ross School of Business, University of Michigan"],
+  ["Study", "IIM Bangalore; Ross School of Business, University of Michigan"],
 ];
 
 // Single source for the visible accordion and the FAQPage JSON-LD.

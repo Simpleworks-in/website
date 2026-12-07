@@ -114,7 +114,7 @@ export default function PremrajBio({
               {meaning}
             </p>
             <p className="text-[14px] text-light mb-8">
-              IIM Bengaluru · Ross School of Business, University of Michigan
+              IIM Bangalore · Ross School of Business, University of Michigan
             </p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
               <WhatsAppButton pageName={pageName} dataCta="bio" />
