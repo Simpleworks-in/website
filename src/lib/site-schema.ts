@@ -19,6 +19,10 @@ export const siteSchema = {
         "Management consulting practice in Bengaluru working with Indian MSMEs on strategy, go-to-market and execution.",
       url: "https://www.simpleworks.in",
       logo: "https://www.simpleworks.in/icon-512.png",
+      image: [
+        "https://www.simpleworks.in/hero-illustration.png",
+        "https://www.simpleworks.in/og-default.jpg",
+      ],
       foundingDate: "2026-06",
       email: FACTS.email,
       telephone: FACTS.phoneSchema,
@@ -58,6 +62,7 @@ export const siteSchema = {
       "@id": PERSON_ID,
       name: FACTS.founder,
       jobTitle: "Founder and Principal Consultant",
+      image: "https://www.simpleworks.in/prem-menon.png",
       worksFor: { "@id": ORG_ID },
       email: FACTS.email,
       telephone: FACTS.phoneSchema,
