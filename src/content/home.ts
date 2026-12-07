@@ -139,7 +139,7 @@ export const WHY = {
     },
     {
       figure: "10 yrs",
-      text: "Managing MSMEs: co-founded Viworks Ventures, then ran growth and strategy on the management team at Neoffice (2016–2025)",
+      text: "Managing MSMEs: co-founded Viworks Ventures (2016–2019), then ran growth and strategy on the management team at Neoffice from September 2019",
     },
   ],
   credentials:
@@ -270,7 +270,7 @@ export const PROGRAMMES = {
       mode: "In person · Bangalore",
       price: price("counsel"),
       note: "Per month · three-month minimum",
-      desc: "Two sessions a month, WhatsApp access in between, and a quarterly leadership review.",
+      desc: "Two visits a month to your office, WhatsApp access in between, and a quarterly leadership review.",
       link: { label: "Simple Counsel details", href: "/programmes#simple-counsel" },
     },
     {

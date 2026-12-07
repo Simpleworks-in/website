@@ -61,7 +61,7 @@ const LIBRARY = [
   {
     id: "corporate-background",
     q: "Your background is corporate. How does that apply to a business my size?",
-    a: "A fair question. The honest answer: a ₹25 crore business isn’t a scaled-down version of the corporates I ran — you don’t have a planning department or six layers to absorb a bad call. But the career looks different from the inside. Through those corporate years, my customers were businesses like yours — distributor owners, dealers, and retailers turning over ₹12 to ₹150 crore, mostly family-owned, often carrying several brands at once. At Airtel, I led a team in direct sales to MSMEs and corporates, covering 2,500 accounts. At Tata Docomo, I managed a multi-crore business across a network of small and large distribution partners. So a large part of my working life has gone into understanding how smaller businesses actually buy, operate, and decide — I spent those years in their offices, not mine. From 2016 to 2025, I co-founded Viworks Ventures and then joined the management team at Neoffice — small teams, tight cash. The judgement comes from large companies. The context is one I’ve worked in for most of 39 years, stripped down to what a business your size can actually carry, run by the people you already have.",
+    a: "A fair question. The honest answer: a ₹25 crore business isn’t a scaled-down version of the corporates I ran — you don’t have a planning department or six layers to absorb a bad call. But the career looks different from the inside. Through those corporate years, my customers were businesses like yours — distributor owners, dealers, and retailers turning over ₹12 to ₹150 crore, mostly family-owned, often carrying several brands at once. At Airtel, I led a team in direct sales to MSMEs and corporates, covering 2,500 accounts. At Tata Docomo, I managed a multi-crore business across a network of small and large distribution partners. So a large part of my working life has gone into understanding how smaller businesses actually buy, operate, and decide — I spent those years in their offices, not mine. From 2016 to 2019 I co-founded and ran Viworks Ventures, and in September 2019 I joined the management team at Neoffice — small teams, tight cash. The judgement comes from large companies. The context is one I’ve worked in for most of 39 years, stripped down to what a business your size can actually carry, run by the people you already have.",
   },
 
   // ── /services hub items (24 Nov 2026) ──
@@ -126,7 +126,7 @@ const LIBRARY = [
   rich(
     "mentoring",
     "Do you offer business mentoring?",
-    `<p>Yes. The Simple Counsel is built for this. Premraj works alongside you as a senior thinking partner over a longer period and helps you reach the goals you've set for the business. You get two sessions a month on your agenda, WhatsApp access for urgent decisions, and a quarterly business review with your leadership team. The programme runs for a minimum of three months.</p><p>If you need more time together, we can increase the number of visits.</p><p><a href="https://www.simpleworks.in/programmes">See The Simple Counsel →</a></p>`,
+    `<p>Yes. The Simple Counsel is built for this. Premraj works alongside you as a senior thinking partner over a longer period and helps you reach the goals you've set for the business. You get two visits a month to your office, on your agenda, WhatsApp access for urgent decisions, and a quarterly business review with your leadership team. The programme runs for a minimum of three months.</p><p>If you need more time together, we can increase the number of visits.</p><p><a href="https://www.simpleworks.in/programmes">See The Simple Counsel →</a></p>`,
   ),
   // ── /services/msme-consulting ──
   {
@@ -343,7 +343,7 @@ const LIBRARY = [
   {
     id: "coach-vs-mentor",
     q: "What is the difference between a business coach and a business mentor?",
-    a: "A coach helps you work through your own decisions and holds you to the follow-through, while a mentor passes on what he has learned from running businesses. Founders often need a coach at one stage and a mentor at another. For ongoing mentoring, the Simple Counsel gives you two sessions a month with Premraj and WhatsApp access in between.",
+    a: "A coach helps you work through your own decisions and holds you to the follow-through, while a mentor passes on what he has learned from running businesses. Founders often need a coach at one stage and a mentor at another. For ongoing mentoring, the Simple Counsel gives you two visits a month from Premraj at your office and WhatsApp access in between.",
   },
   {
     id: "coach-when",
@@ -358,7 +358,7 @@ const LIBRARY = [
   {
     id: "coach-online",
     q: "Is business coaching in India available online?",
-    a: "Yes. The Simple Diagnostic and the Simple Counsel can run fully online anywhere in India. The Simple Reset needs weekly on-site visits, so it suits founders in Bangalore or able to meet there regularly.",
+    a: "Yes. The Simple Diagnostic and the Simple Advisory can run fully online anywhere in India. The Simple Counsel is two visits a month to your office. The Simple Reset needs weekly on-site visits, so it suits founders in Bangalore or able to meet there regularly.",
   },
   {
     id: "coach-manufacturing",
@@ -378,7 +378,7 @@ const LIBRARY = [
   {
     id: "coach-first-session",
     q: "What will I have after the first session?",
-    a: "After the Simple Diagnostic you have a written brief that names what is working, what is not and why, a one-hour walkthrough of it, and one clear thing to do first. It is a diagnosis, not an implementation.",
+    a: "After the Simple Diagnostic you have, within a week, a written brief that names what is working, what is not and why, a one-hour walkthrough of it, and one clear thing to do first. It is a diagnosis, not an implementation.",
   },
   {
     id: "coach-who",

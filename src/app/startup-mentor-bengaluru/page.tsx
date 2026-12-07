@@ -201,7 +201,7 @@ const HOW = {
   lead: "Each programme has one fixed fee, agreed before we begin. No equity, no hourly billing.",
   programmes: [
     { name: "Simple Diagnostic", text: "find what is really holding growth back, in half a day.", fee: price("diagnostic") },
-    { name: "Simple Counsel", text: "two sessions a month in person in Bangalore, with WhatsApp access.", fee: `${price("counsel")} a month` },
+    { name: "Simple Counsel", text: "two visits a month to your office in Bangalore, with WhatsApp access.", fee: `${price("counsel")} a month` },
     { name: "Simple Advisory", text: "two 90-minute online sessions a month, from anywhere in India.", fee: `${price("advisory")} a month` },
   ],
   link: { label: "See all programmes and fees", href: "/programmes" },

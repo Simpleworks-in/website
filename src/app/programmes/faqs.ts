@@ -48,7 +48,7 @@ export const faqs: Faq[] = [
   },
   rich(
     "Do you offer business mentoring?",
-    `<p>Yes. <a href="#simple-counsel">The Simple Counsel</a> is built for it: two sessions a month on your agenda, WhatsApp access for urgent decisions, and a quarterly business review with your leadership team, at ${price("counsel")} a month. If you would rather work online, the Simple Advisory is ${price("advisory")} a month for two 90-minute sessions, without the WhatsApp access or the quarterly review.</p>`,
+    `<p>Yes. <a href="#simple-counsel">The Simple Counsel</a> is built for it: two visits a month to your office, on your agenda, WhatsApp access for urgent decisions, and a quarterly business review with your leadership team, at ${price("counsel")} a month. If you would rather work online, the Simple Advisory is ${price("advisory")} a month for two 90-minute sessions, without the WhatsApp access or the quarterly review.</p>`,
   ),
   {
     q: "Who will actually do the work?",

@@ -104,7 +104,7 @@ const NEXT_STEPS = [
     title: "The Simple Counsel",
     price: `${price("counsel")} a month in person`,
     note: "Minimum three months",
-    text: "Two sessions a month, WhatsApp access for decisions that won't wait, and a quarterly business review. A senior thinking partner, not a report.",
+    text: "Two visits a month to your office, WhatsApp access for decisions that won't wait, and a quarterly business review. A senior thinking partner, not a report.",
   },
   {
     label: "Monthly · online",

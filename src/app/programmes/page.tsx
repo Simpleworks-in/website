@@ -140,7 +140,7 @@ const PROGRAMMES: Programme[] = [
     ],
     get: [
       "A three-hour working session on the problem you name (two or three shorter sessions if online)",
-      "A written diagnostic brief: what’s working, what isn’t, and why",
+      "A written diagnostic brief within a week: what’s working, what isn’t, and why",
       "A one-hour walkthrough of the brief with you",
       "One clear recommendation for what to do first",
     ],
@@ -204,7 +204,7 @@ const PROGRAMMES: Programme[] = [
       { label: "Output", value: "A decision partner, not a report" },
     ],
     get: [
-      "Two sessions a month, on your agenda",
+      "Two visits a month to your office, on your agenda",
       "WhatsApp access for decisions that won’t wait",
       "A quarterly business review, and one leadership meeting a quarter if useful",
       "No reports to file: this is thinking, not documents",
@@ -256,7 +256,7 @@ const COMPARE = {
   heading: { text: "The programmes", red: "at a glance." },
   cols: ["Programme", "Fee", "Duration", "Format", "You get"],
   rows: [
-    ["The Simple Diagnostic", price("diagnostic"), "Half a day", DELIVERY.diagnostic, "A written brief and one clear first step"],
+    ["The Simple Diagnostic", price("diagnostic"), "Half a day", DELIVERY.diagnostic, "A written brief within a week, and one clear first step"],
     ["The Simple Reset", `${price("reset30")} / ${price("reset60")}`, "30 or 60 days", DELIVERY.reset, "Root cause, a designed fix, and (60 days) the fix in place"],
     ["The Simple Counsel", `${price("counsel")} a month`, "Three-month minimum", DELIVERY.counsel, "A senior thinking partner, WhatsApp access, a quarterly review"],
     ["The Simple Advisory", `${price("advisory")} a month`, "Three-month minimum", DELIVERY.advisory, "Two 90-minute sessions a month, with summaries"],

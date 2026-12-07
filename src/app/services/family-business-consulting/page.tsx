@@ -288,7 +288,7 @@ const serviceSchema = {
       "@type": "Offer",
       name: "The Simple Counsel",
       description:
-        "In person in Bangalore. Two sessions a month, WhatsApp access and a quarterly review. Three-month minimum.",
+        "In person in Bangalore. Two visits a month to your office, WhatsApp access and a quarterly review. Three-month minimum.",
       priceCurrency: "INR",
       priceSpecification: monthly(PRICES.counsel),
       url: "https://www.simpleworks.in/programmes",
@@ -849,7 +849,7 @@ export default function FamilyBusinessConsultingPage() {
             caption="In person · Three-month minimum"
           >
             <p className={BODY}>
-              A senior mentor in person in Bangalore. Two sessions a month on your
+              A senior mentor in person in Bangalore. Two visits a month to your office, on your
               agenda, WhatsApp access for live decisions, and a quarterly review
               with the family members in the business.
             </p>
