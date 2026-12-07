@@ -18,8 +18,7 @@ const TITLE = "MSME Strategy Consultant in India | Simpleworks Consulting";
 const DESCRIPTION =
   "MSME strategy consultant for founder-led businesses across India, based in Bangalore. Strategy, sales and distribution, and execution on fixed-fee programmes.";
 const URL = "https://www.simpleworks.in/services/msme-consulting";
-const FOUR_P_POST =
-  "/blog/business-strategy-consulting-for-indian-msm-es-how-the-simpleworks-4-p-framework-turns-problems-into-plans";
+const FOUR_P_POST = "/4p-framework";
 
 export const metadata = {
   title: { absolute: TITLE },

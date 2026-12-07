@@ -47,8 +47,7 @@ export const metadata: Metadata = {
   },
 };
 
-const FOUR_P_POST =
-  "/blog/business-strategy-consulting-for-indian-msm-es-how-the-simpleworks-4-p-framework-turns-problems-into-plans";
+const FOUR_P_POST = "/4p-framework";
 
 const STATS = [
   { num: "30 yrs", label: "In large companies, rising to Chief Operating Officer with full P&L" },

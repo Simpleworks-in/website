@@ -19,8 +19,7 @@ const TITLE = "Startup Mentor & Advisor in India | Simpleworks Consulting";
 const DESCRIPTION =
   "Startup mentor and advisor for founders across India, based in Bangalore: go-to-market, first sales hires and execution, one to one. No equity, no cohorts.";
 const URL = "https://www.simpleworks.in/startup-mentor-bengaluru";
-const FOUR_P_POST =
-  "/blog/business-strategy-consulting-for-indian-msm-es-how-the-simpleworks-4-p-framework-turns-problems-into-plans";
+const FOUR_P_POST = "/4p-framework";
 
 export const metadata = {
   title: { absolute: TITLE },

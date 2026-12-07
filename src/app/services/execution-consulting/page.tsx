@@ -19,8 +19,7 @@ const TITLE = "Strategy Implementation Consultant in India | Simpleworks Consult
 const DESCRIPTION =
   "Strategy implementation consultant in Bangalore for MSMEs across India: clear owners, a weekly review that works, and fixed-fee programmes.";
 const URL = "https://www.simpleworks.in/services/execution-consulting";
-const FOUR_P_POST =
-  "/blog/business-strategy-consulting-for-indian-msm-es-how-the-simpleworks-4-p-framework-turns-problems-into-plans";
+const FOUR_P_POST = "/4p-framework";
 
 export const metadata = {
   title: { absolute: TITLE },

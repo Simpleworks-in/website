@@ -21,8 +21,7 @@ const TITLE = "Go-to-Market Strategy Consultant in India | Simpleworks Consultin
 const DESCRIPTION =
   "Go-to-market strategy consultant in Bangalore for MSMEs and startups across India: the right customers, dealer and distributor channels, fixed-fee programmes.";
 const URL = "https://www.simpleworks.in/services/gtm-consulting";
-const FOUR_P_POST =
-  "/blog/business-strategy-consulting-for-indian-msm-es-how-the-simpleworks-4-p-framework-turns-problems-into-plans";
+const FOUR_P_POST = "/4p-framework";
 
 export const metadata = {
   title: { absolute: TITLE },

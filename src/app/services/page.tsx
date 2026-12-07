@@ -182,7 +182,7 @@ const DEEPER = {
         },
         {
           label: "Simpleworks Consulting 4P Framework",
-          href: "/blog/business-strategy-consulting-for-indian-msm-es-how-the-simpleworks-4-p-framework-turns-problems-into-plans",
+          href: "/4p-framework",
         },
       ],
     },
