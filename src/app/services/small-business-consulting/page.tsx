@@ -165,7 +165,7 @@ const FAQS = [
   },
   {
     q: "How much does a small business coach cost in India?",
-    a: `Fees at Simpleworks Consulting are fixed and published. The Simple Diagnostic is ${price("diagnostic")}, paid after the engagement. The Simple Advisory is ${price("advisory")} a month for two 90-minute online sessions, with a three-month minimum, paid at the end of each month. There is no hourly billing.`,
+    a: `Fees at Simpleworks Consulting are fixed and published. The Simple Diagnostic is ${price("diagnostic")}, paid after the introductory call, before we begin. The Simple Advisory is ${price("advisory")} a month for two 90-minute online sessions, with a three-month minimum, paid at the end of each month. There is no hourly billing.`,
   },
   {
     q: "Can small business coaching work online?",
@@ -272,7 +272,7 @@ const serviceSchema = {
       "@type": "Offer",
       name: "The Simple Diagnostic",
       description:
-        "One problem you name: a three-hour working session online, a written brief and a one-hour walkthrough. Paid after the engagement.",
+        "One problem you name: a three-hour working session online, a written brief and a one-hour walkthrough. The Diagnostic is paid after the introductory call, before we begin.",
       price: String(PRICES.diagnostic),
       priceCurrency: "INR",
       url: "https://www.simpleworks.in/business-growth-review",
@@ -660,7 +660,7 @@ export default function SmallBusinessConsultingPage() {
               If it&rsquo;s a fit, you would most likely start with the Simple
               Diagnostic: one problem you name, worked through in half a day.{" "}
               <strong className="font-bold text-ink">
-                You pay after the engagement, not before.
+                The Diagnostic is paid after the introductory call, before we begin.
               </strong>{" "}
               Premraj will sign an NDA before you share your numbers.
             </p>
@@ -704,7 +704,7 @@ export default function SmallBusinessConsultingPage() {
                 two or three shorter sessions online, a written brief and a
                 one-hour walkthrough.{" "}
                 <strong className="font-bold text-ink">
-                  Paid after the engagement.
+                  The Diagnostic is paid after the introductory call, before we begin.
                 </strong>
               </p>
               <Link href="/business-growth-review" className={`${TEXT_LINK} text-[15px]`}>

@@ -178,7 +178,7 @@ const FAQS = [
   },
   {
     q: "How much does it cost?",
-    a: `Fees are fixed and published. The Simple Diagnostic is ${price("diagnostic")}, paid after the engagement. In Bangalore, the Simple Reset is ${price("reset30")} for 30 days or ${price("reset60")} for 60 days, and the Simple Counsel is ${price("counsel")} a month in person. Online, the Simple Advisory is ${price("advisory")} a month, paid at the end of each month. Both monthly programmes have a three-month minimum. There is no hourly billing.`,
+    a: `Fees are fixed and published. The Simple Diagnostic is ${price("diagnostic")}, paid after the introductory call, before we begin. In Bangalore, the Simple Reset is ${price("reset30")} for 30 days or ${price("reset60")} for 60 days, and the Simple Counsel is ${price("counsel")} a month in person. Online, the Simple Advisory is ${price("advisory")} a month, paid at the end of each month. Both monthly programmes have a three-month minimum. There is no hourly billing.`,
   },
   {
     q: "Is Simpleworks Consulting a mediator or a therapist for family conflict?",
@@ -263,7 +263,7 @@ const serviceSchema = {
       "@type": "Offer",
       name: "The Simple Diagnostic",
       description:
-        "One problem you name: a three-hour working session, a written brief and a one-hour walkthrough. In person in Bangalore or online. Paid after the engagement.",
+        "One problem you name: a three-hour working session, a written brief and a one-hour walkthrough. In person in Bangalore or online. The Diagnostic is paid after the introductory call, before we begin.",
       price: String(PRICES.diagnostic),
       priceCurrency: "INR",
       url: "https://www.simpleworks.in/business-growth-review",
@@ -781,7 +781,7 @@ export default function FamilyBusinessConsultingPage() {
               If it&rsquo;s a fit, most families start with the Simple
               Diagnostic: one problem you name, worked through in half a day.{" "}
               <strong className="font-bold text-ink">
-                You pay after the engagement, not before.
+                The Diagnostic is paid after the introductory call, before we begin.
               </strong>{" "}
               Premraj will sign an NDA before you share your numbers.
             </p>
@@ -816,7 +816,7 @@ export default function FamilyBusinessConsultingPage() {
               One problem you name, such as what role to give your son or
               daughter first. A three-hour working session (two or three shorter
               sessions online), a written brief and a one-hour walkthrough.{" "}
-              <strong className="font-bold text-ink">Paid after the engagement.</strong>
+              <strong className="font-bold text-ink">The Diagnostic is paid after the introductory call, before we begin.</strong>
             </p>
             <Link href="/business-growth-review" className={`${TEXT_LINK} text-[15px]`}>
               See what the Diagnostic covers →

@@ -144,7 +144,7 @@ const PROGRAMMES: Programme[] = [
       "A one-hour walkthrough of the brief with you",
       "One clear recommendation for what to do first",
     ],
-    fee: { amount: price("diagnostic"), note: "Fixed · paid after the session" },
+    fee: { amount: price("diagnostic"), note: "Fixed · paid before we begin" },
     links: [
       { label: "What the Diagnostic covers", href: "/business-growth-review" },
       { label: "See a sample report", href: "/sample-diagnostic-report" },

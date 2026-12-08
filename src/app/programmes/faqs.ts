@@ -20,7 +20,7 @@ const rich = (q: string, aHtml: string): Faq => ({ q, a: stripHtml(aHtml), aHtml
 export const faqs: Faq[] = [
   rich(
     "How much does a business consultant cost in India?",
-    `<p>Many consultants bill by the hour or the day. We don’t. Each programme has one fixed fee, agreed before we start:</p><ul><li><strong>The Simple Diagnostic:</strong> ${price("diagnostic")}, paid after the session.</li><li><strong>The Simple Reset:</strong> ${price("reset30")} for 30 days, or ${price("reset60")} for 60 days.</li><li><strong>The Simple Counsel:</strong> ${price("counsel")} a month, in person, three-month minimum.</li><li><strong>The Simple Advisory:</strong> ${price("advisory")} a month, online, three-month minimum.</li><li><strong>Custom Engagement:</strong> a fixed written quote before we begin.</li></ul>`,
+    `<p>Many consultants bill by the hour or the day. We don’t. Each programme has one fixed fee, agreed before we start:</p><ul><li><strong>The Simple Diagnostic:</strong> ${price("diagnostic")}, paid after the introductory call, before we begin.</li><li><strong>The Simple Reset:</strong> ${price("reset30")} for 30 days, or ${price("reset60")} for 60 days.</li><li><strong>The Simple Counsel:</strong> ${price("counsel")} a month, in person, three-month minimum.</li><li><strong>The Simple Advisory:</strong> ${price("advisory")} a month, online, three-month minimum.</li><li><strong>Custom Engagement:</strong> a fixed written quote before we begin.</li></ul>`,
   ),
   rich(
     "Which programme should I start with?",
@@ -40,7 +40,7 @@ export const faqs: Faq[] = [
   ),
   {
     q: "How do we pay, and when?",
-    a: "We raise an invoice for each payment, with a Zoho payment link in it, so you can pay by UPI, net banking or another mode that suits you. The Diagnostic is invoiced after the session. The 30-day Reset is billed at month end, and the 60-day Reset in two monthly parts. The Counsel and the Advisory are billed at the end of each month. Travel outside Bangalore is charged at actuals.",
+    a: "We raise an invoice for each payment, with a Zoho payment link in it, so you can pay by UPI, net banking or another mode that suits you. The Diagnostic is paid after the introductory call, before we begin. The 30-day Reset is billed at month end, and the 60-day Reset in two monthly parts. The Counsel and the Advisory are billed at the end of each month. Travel outside Bangalore is charged at actuals.",
   },
   {
     q: "Can the engagement be done online?",

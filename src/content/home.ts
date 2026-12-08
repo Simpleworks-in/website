@@ -251,7 +251,7 @@ export const PROGRAMMES = {
       forWho: "For an owner who wants clarity on one pressing business problem.",
       mode: "In person or online",
       price: price("diagnostic"),
-      note: "One time · paid after the session",
+      note: "One time · paid before we begin",
       desc: "One problem you name, worked through in a three-hour working session, then a one-hour walkthrough of what to do next.",
       link: { label: "Simple Diagnostic details", href: "/business-growth-review" },
     },

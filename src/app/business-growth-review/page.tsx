@@ -362,7 +362,7 @@ export default function BusinessGrowthReviewPage() {
                 {price("diagnostic")}
               </p>
               <p className="mt-4 text-[14px] text-light">
-                Paid after the engagement. No hourly billing.
+                The Diagnostic is paid after the introductory call, before we begin. No hourly billing.
               </p>
             </div>
             <div>

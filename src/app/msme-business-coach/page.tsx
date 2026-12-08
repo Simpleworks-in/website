@@ -251,7 +251,7 @@ const serviceSchema = {
       "@type": "Offer",
       name: "The Simple Diagnostic",
       description:
-        "One problem you name: a three-hour working session, a written brief and a one-hour walkthrough. In person or online. Paid after the engagement.",
+        "One problem you name: a three-hour working session, a written brief and a one-hour walkthrough. In person or online. The Diagnostic is paid after the introductory call, before we begin.",
       price: String(PRICES.diagnostic),
       priceCurrency: "INR",
       url: "https://www.simpleworks.in/business-growth-review",
