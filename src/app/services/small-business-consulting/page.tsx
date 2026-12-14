@@ -561,6 +561,11 @@ export default function SmallBusinessConsultingPage() {
             Consulting works. The Simple Diagnostic finds the problem. The
             Simple Advisory keeps you moving on the fix.
           </p>
+          <p className={`${BODY} mt-4 max-w-[720px]`}>
+            Looking for a business mentor? Simple Advisory does that job:
+            Premraj works through your decisions with you online, month after
+            month.
+          </p>
         </div>
       </section>
 
