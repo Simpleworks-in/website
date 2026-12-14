@@ -27,7 +27,7 @@ export const metadata = {
     absolute: "Business Consultant in Bangalore & India | Simpleworks Consulting",
   },
   description:
-    "Growth stalled and every decision still lands on your desk? Premraj Menon is a business growth consultant for MSME owners in Bangalore and across India.",
+    "Growth stalled and everything depends on you? Simpleworks Consulting helps MSME owners in Bangalore and across India grow.",
   alternates: {
     canonical: "https://www.simpleworks.in",
   },
@@ -35,7 +35,7 @@ export const metadata = {
     images: [SHARE_IMAGE],
     title: "Business Consultant in Bangalore & India | Simpleworks Consulting",
     description:
-      "Growth stalled and every decision still lands on your desk? Premraj Menon is a business growth consultant for MSME owners in Bangalore and across India.",
+      "Growth stalled and everything depends on you? Simpleworks Consulting helps MSME owners in Bangalore and across India grow.",
     url: "https://www.simpleworks.in",
     siteName: "Simpleworks Consulting",
     locale: "en_IN",
@@ -46,7 +46,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Business Consultant in Bangalore & India | Simpleworks Consulting",
     description:
-      "Growth stalled and every decision still lands on your desk? Premraj Menon is a business growth consultant for MSME owners in Bangalore and across India.",
+      "Growth stalled and everything depends on you? Simpleworks Consulting helps MSME owners in Bangalore and across India grow.",
   },
 };
 
@@ -378,12 +378,14 @@ export default function HomePage() {
                   +
                 </span>
               </summary>
-              <div
-                className={`${BODY} pb-[26px] max-w-[760px] [&_p]:mb-3 [&_p:last-child]:mb-0 [&_a]:text-red [&_a]:underline hover:[&_a]:no-underline`}
-                dangerouslySetInnerHTML={{
-                  __html: item.aHtml ?? `<p>${escapeHtml(item.a)}</p>`,
-                }}
-              />
+              <div data-nosnippet>
+                <div
+                  className={`${BODY} pb-[26px] max-w-[760px] [&_p]:mb-3 [&_p:last-child]:mb-0 [&_a]:text-red [&_a]:underline hover:[&_a]:no-underline`}
+                  dangerouslySetInnerHTML={{
+                    __html: item.aHtml ?? `<p>${escapeHtml(item.a)}</p>`,
+                  }}
+                />
+              </div>
             </details>
           ))}
         </div>

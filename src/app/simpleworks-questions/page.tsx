@@ -8,9 +8,9 @@ import { PERSON_ID } from "@/lib/site-schema";
 import { SHARE_IMAGE } from "@/lib/share-image";
 
 const URL = "https://www.simpleworks.in/simpleworks-questions";
-const TITLE = "Questions About Premraj Menon | Simpleworks Consulting";
+const TITLE = "Simpleworks Consulting: Your Questions Answered";
 const DESCRIPTION =
-  "Who Premraj Menon is, what Simpleworks does, how the work runs, what it costs, and where it is not the right fit. Straight answers for MSME founders.";
+  "Who Premraj Menon is, how Simpleworks Consulting works with MSME owners, what it costs, and where it is not the right fit. Straight answers.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

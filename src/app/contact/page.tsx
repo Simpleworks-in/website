@@ -319,6 +319,14 @@ export default function ContactPage() {
               </a>
             </div>
           ))}
+          <div>
+            <p className={eyebrow}>Business</p>
+            <address className="text-[17px] not-italic leading-[1.5] text-ink">
+              {FACTS.orgName}
+              <br />
+              {FACTS.locality}, {FACTS.city} {FACTS.postalCode}, {FACTS.region}
+            </address>
+          </div>
         </div>
       </section>
     </div>

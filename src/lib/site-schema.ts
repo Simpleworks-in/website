@@ -29,7 +29,7 @@ export const siteSchema = {
       priceRange: "₹₹₹",
       address: {
         "@type": "PostalAddress",
-        streetAddress: FACTS.streetAddress,
+        streetAddress: FACTS.locality,
         addressLocality: FACTS.city,
         addressRegion: FACTS.region,
         postalCode: FACTS.postalCode,
@@ -55,7 +55,9 @@ export const siteSchema = {
       sameAs: [
         "https://www.linkedin.com/company/simpleworks-consulting/",
         "https://www.instagram.com/simpleworksconsulting/",
+        "https://www.google.com/maps?cid=13152317465436300618",
       ],
+      hasMap: "https://www.google.com/maps?cid=13152317465436300618",
     },
     {
       "@type": "Person",
