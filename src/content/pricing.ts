@@ -29,7 +29,6 @@ export type Card = {
   word: string;
   /** Id of the matching box under "What each programme covers". */
   anchor: string;
-  tag?: string;
   where: string;
   quote: string;
   dataCta: string;
@@ -45,7 +44,6 @@ export const GROUPS: { title: string; sub: string; cards: Card[] }[] = [
       {
         word: "Diagnostic",
         anchor: "simple-diagnostic",
-        tag: "Not sure? Start here",
         where: "In person or online",
         quote: "Something is wrong. I can’t see what.",
         dataCta: "pricing-diagnostic",

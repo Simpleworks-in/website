@@ -11,9 +11,7 @@
 .grp > h2 { font-size: 26px; line-height: 1.25; font-weight: 700; padding-bottom: 10px; border-bottom: 2px solid var(--text); }
 .grp > h2 span { display: block; font-size: 17px; font-weight: 400; color: var(--mid); margin-top: 2px; }
 .pc { border: 1px solid rgb(201 201 201); padding: 22px 20px 20px; display: flex; flex-direction: column; min-width: 0; }
-.pc.first { border: 2px solid var(--red); }
-.tag { font-size: 15px; font-weight: 700; color: var(--red); min-height: 24px; line-height: 24px; }
-.pc .hd3 h3 { font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; margin-top: 4px; }
+.pc .hd3 h3 { font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; }
 .wh { font-size: 15px; line-height: 1.5; color: rgb(89 89 89); margin-top: 4px; }
 .nm { font-size: 18px; line-height: 1.4; color: var(--text); margin-top: 14px; text-wrap: balance; }
 .sw { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--text); margin-top: 12px; }
@@ -70,7 +68,8 @@
 .honest { font-size: 21px; line-height: 1.5; border-left: 2px solid var(--red); padding-left: 22px; margin-top: 30px; max-width: 760px; }
 
 /* How to start */
-.start { max-width: 760px; margin-top: 36px; }
+/* div.start outranks the homepage's red .wbox border without editing it. */
+div.start { max-width: 760px; margin-top: 36px; border-color: rgb(201 201 201); }
 .start > p:first-child { margin-top: 0; }
 
 @media (min-width: 640px) {
@@ -78,10 +77,6 @@
   .grp > h2 { grid-column: 1 / -1; }
   .terms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cov dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 639px) {
-  .tag:empty { display: none; }
-  .pc .hd3 h3 { margin-top: 0; }
 }
 @media (min-width: 768px) {
   .hl { font-size: 52px; }
@@ -97,18 +92,18 @@
 }
 @media (min-width: 1200px) {
   /* Four across, with prices, buttons and ticks lined up across the cards. */
-  .price4 { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(10, auto); row-gap: 0; }
+  .price4 { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(9, auto); row-gap: 0; }
   .grp { grid-column: span 2; grid-row: 1 / -1; grid-template-columns: subgrid; grid-template-rows: subgrid; row-gap: 0; }
   .grp > h2 { margin-bottom: 18px; }
   .pc { grid-row: 2 / -1; display: grid; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
   .pc > * { min-width: 0; }
-  .pc .hd3 { grid-row: 2; }
-  .pc .nm { grid-row: 3; }
-  .pc .sw { grid-row: 4; }
-  .pc .amt { grid-row: 5; }
-  .pc .pay { grid-row: 6; }
-  .pc > a { grid-row: 7; }
-  .pc .ticks { grid-row: 8; }
-  .pc .more { grid-row: 9; align-self: end; }
+  .pc .hd3 { grid-row: 1; }
+  .pc .nm { grid-row: 2; }
+  .pc .sw { grid-row: 3; }
+  .pc .amt { grid-row: 4; }
+  .pc .pay { grid-row: 5; }
+  .pc > a { grid-row: 6; }
+  .pc .ticks { grid-row: 7; }
+  .pc .more { grid-row: 8; align-self: end; }
   .terms { display: flex; flex-wrap: wrap; justify-content: space-between; }
 }

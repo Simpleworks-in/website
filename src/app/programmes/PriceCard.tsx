@@ -23,8 +23,7 @@ export default function PriceCard({
   const hidden = (i: number) => (i === selected ? "" : c.off);
 
   return (
-    <article className={`${c.pc} ${card.tag ? c.first : ""}`}>
-      <p className={c.tag}>{card.tag}</p>
+    <article className={c.pc}>
       <div className={c.hd3}>
         <h3>
           Simple <span className="text-red">{card.word}</span>
