@@ -126,7 +126,7 @@ const LIBRARY = [
   rich(
     "mentoring",
     "Do you offer business mentoring?",
-    `<p>Yes. The Simple Counsel is built for this. Premraj works alongside you as a senior thinking partner over a longer period and helps you reach the goals you've set for the business. You get two visits a month to your office, on your agenda, WhatsApp access for urgent decisions, and a quarterly business review with your leadership team. The programme runs for a minimum of three months.</p><p>If you need more time together, we can increase the number of visits.</p><p><a href="https://www.simpleworks.in/programmes">See The Simple Counsel →</a></p>`,
+    `<p>Yes. The Simple Counsel is built for this. Premraj works alongside you as a senior thinking partner over a longer period and helps you reach the goals you've set for the business. You get two days a month at your office, on your agenda, WhatsApp access for urgent decisions, and a quarterly business review with your leadership team. The programme runs for a minimum of three months.</p><p>If you need more time together, we can increase the number of visits.</p><p><a href="https://www.simpleworks.in/programmes">See The Simple Counsel →</a></p>`,
   ),
   // ── /services/msme-consulting ──
   {

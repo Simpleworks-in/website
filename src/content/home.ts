@@ -379,7 +379,7 @@ export const PROGRAMMES = {
       mode: "In person · Bangalore",
       price: price("counsel"),
       note: "Per month · three-month minimum",
-      desc: "Two visits a month to your office, WhatsApp access in between, and a quarterly leadership review.",
+      desc: "Two days a month at your office, WhatsApp access in between, and a quarterly leadership review.",
       link: { label: "Simple Counsel details", href: "/programmes#simple-counsel" },
     },
     {

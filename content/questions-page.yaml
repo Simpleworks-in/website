@@ -71,6 +71,11 @@
           "answer": "The Simple Diagnostic is a three-hour working session (two or three shorter sessions if online) for a single business problem the founder is facing. You get a written diagnostic brief naming what is working, what is not and why, and a one-hour walkthrough. You leave with one clear thing to do first. It is a diagnosis, not an implementation."
         },
         {
+          "id": "when-to-hire",
+          "question": "When should I hire a business consultant?",
+          "answer": "When a problem has stayed unsolved for two or three quarters despite real effort, when growth has stalled and you can’t see why, or when every decision still runs through you. If you can name the problem but not its cause, the [Simple Diagnostic](/business-growth-review) is the cheapest way to find out."
+        },
+        {
           "id": "gain",
           "question": "What will I gain at each stage?",
           "answer": "After the Diagnostic you know what is really holding the business back and what to do first. After the Reset the gaps are costed in rupees, the fix is designed, and (on the 60-day version) a weekly review rhythm is installed and handed over. With the Counsel you keep a senior thinking partner and accountability for as long as it is useful. The Advisory gives you that sounding board online, with a written summary after each session."
@@ -91,7 +96,7 @@
         {
           "id": "execution",
           "question": "How does Simpleworks handle execution?",
-          "answer": "Execution happens in the Reset and the Counsel. In the Reset, Premraj Menon visits on site once a week (four times a month), and in the 60-day version works with the leadership team for four more weeks while the fix is put in place. The Counsel adds two in-person sessions a month and a quarterly review. The Advisory is online advice, not on-site execution. The Diagnostic stops at the brief and walkthrough."
+          "answer": "Execution happens in the Reset and the Counsel. In the Reset, Premraj Menon visits on site once a week (four times a month), and in the 60-day version works with the leadership team for four more weeks while the fix is put in place. The Counsel adds two days a month at the client's office and a quarterly review. The Advisory is online advice, not on-site execution. The Diagnostic stops at the brief and walkthrough."
         },
         {
           "id": "client-role",
@@ -194,7 +199,7 @@
       "name": "Simple Counsel",
       "fee": "₹75,000 a month, minimum three months",
       "who": "Premraj Menon and the founder",
-      "often": "Two sessions a month, plus a quarterly business review",
+      "often": "Two days a month, plus a quarterly business review",
       "where": "In person, Bangalore",
       "receive": "Senior advice, WhatsApp access for urgent decisions, a quarterly review, and one leadership meeting a quarter if useful",
       "teamDoes": "Brings agenda items and decisions"
