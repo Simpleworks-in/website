@@ -229,7 +229,7 @@ export const QUESTIONS = {
 
 export const START = {
   eyebrow: "How to start",
-  heading: { text: "Not sure which one?", red: "Tell me what is happening." },
+  heading: { text: "Not sure which one?", red: "Let’s start with a conversation." },
   text: "One line is enough. We have a short introductory call, and I tell you honestly whether I can help and which programme fits.",
   dataCta: "programmes-closing",
   message: "Hi Premraj, I'm on your website's pricing page. This is what is happening in my business: ",
