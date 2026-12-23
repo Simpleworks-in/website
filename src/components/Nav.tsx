@@ -144,7 +144,7 @@ export default function Nav() {
 
   return (
     <nav data-cta="nav" className="sticky top-0 z-[100] border-b border-rule/100 bg-bg">
-      <div className="flex items-center justify-between px-6 py-4 md:px-[60px] md:py-5">
+      <div className="flex items-center justify-between px-6 py-4 md:px-[60px] md:py-5 lg:px-6 xl:px-[60px]">
         <Link
           href="/"
           className="flex items-center gap-3"
@@ -157,15 +157,15 @@ export default function Nav() {
             className="h-[34px] w-auto md:h-[38px]"
             priority
           />
-          <span className="text-[14px] font-bold tracking-[0.01em] md:text-[15px]">
+          <span className="whitespace-nowrap text-[14px] font-bold tracking-[0.01em] md:text-[15px]">
             Simpleworks <span className="text-red">Consulting</span>
           </span>
         </Link>
 
         {/* Desktop links */}
         {/* Desktop menu from 1024px; tablets use the hamburger menu (the full menu
-            overflowed by about 49px at 768px). lg:gap-5 keeps 1024px tidy. */}
-        <ul className="hidden list-none items-center whitespace-nowrap lg:flex lg:gap-5 xl:gap-8">
+            overflowed by about 49px at 768px). smaller gap and side padding below 1280px fit the "WhatsApp Premraj" button. */}
+        <ul className="hidden list-none items-center whitespace-nowrap lg:flex lg:gap-3.5 xl:gap-8">
           {links.map((link) => {
             const active = isActive(link.href);
             if (link.href === "/services") {

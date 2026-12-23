@@ -1,5 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
+import { createReader } from "@keystatic/core/reader";
+import keystaticConfig from "../../keystatic.config";
 import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
 import { faqPageSchema, getFaqs, homeFaqIds } from "@/lib/faqs";
@@ -9,33 +12,35 @@ import { FACTS } from "../../content/facts";
 import {
   CONTACT,
   FAQ_SECTION,
-  HELP,
   HERO,
-  PROGRAMMES,
-  STORIES,
-  WHO,
+  HOME_BLOG,
+  HOME_HELP,
+  HOME_STORIES,
+  SOLVE,
+  START,
   WHY,
   type RedHeading,
 } from "@/content/home";
-import StoryArticle from "@/components/StoryArticle";
 import { SHARE_IMAGE } from "@/lib/share-image";
+import styles from "./home.module.css";
 
 const WA_PAGE = whatsappPageName("/");
+
+const DESCRIPTION =
+  "Business growth consultant for SME, MSME and family business owners in Bangalore and across India. Growth stalled and everything depends on you? Let's talk.";
 
 export const metadata = {
   title: {
     absolute: "Business Consultant in Bangalore & India | Simpleworks Consulting",
   },
-  description:
-    "Growth stalled and everything depends on you? Simpleworks Consulting helps MSME owners in Bangalore and across India grow.",
+  description: DESCRIPTION,
   alternates: {
     canonical: "https://www.simpleworks.in",
   },
   openGraph: {
     images: [SHARE_IMAGE],
     title: "Business Consultant in Bangalore & India | Simpleworks Consulting",
-    description:
-      "Growth stalled and everything depends on you? Simpleworks Consulting helps MSME owners in Bangalore and across India grow.",
+    description: DESCRIPTION,
     url: "https://www.simpleworks.in",
     siteName: "Simpleworks Consulting",
     locale: "en_IN",
@@ -45,8 +50,7 @@ export const metadata = {
     images: [SHARE_IMAGE],
     card: "summary_large_image",
     title: "Business Consultant in Bangalore & India | Simpleworks Consulting",
-    description:
-      "Growth stalled and everything depends on you? Simpleworks Consulting helps MSME owners in Bangalore and across India grow.",
+    description: DESCRIPTION,
   },
 };
 
@@ -55,48 +59,73 @@ const HOME_FAQS = getFaqs(homeFaqIds);
 const faqSchema = faqPageSchema(HOME_FAQS);
 
 // ── Shared styles ──
-const SECTION =
-  "reveal py-14 md:py-[72px] px-6 md:pr-[60px] md:pl-[132px] border-t-[0.5px] border-rule";
-// Eyebrows, column labels, delivery-mode labels, captions: 11px / 13px.
+const PAD = "px-6 md:pr-[60px] md:pl-[132px]";
+// One hairline between sections, on the incoming section only.
+const SECTION = `reveal py-14 md:py-[72px] ${PAD} border-t-[0.5px] border-rule`;
+const NEW_SECTION = `${SECTION} ${styles.sec}`;
+// The live classes, used by "Who will help you" and Questions.
 const LABEL = "text-[11px] md:text-[13px] uppercase tracking-widest text-light leading-[1.6]";
 const EYEBROW = `${LABEL} mb-4 md:mb-5`;
-// Every H2 is 28px / 36px; every H3 20px / 24px (FAQ questions excepted).
 const H2 = "text-[28px] md:text-[36px] leading-[1.18] font-bold tracking-tight-1";
 const H3 = "text-[20px] md:text-[24px] font-bold leading-[1.3] text-ink";
-const HEADER = "mb-10"; // eyebrow + H2 block to section content: 40px
+const HEADER = "mb-10";
 const BODY = "text-[16px] md:text-[17px] leading-[1.78] text-mid";
 const HAIRLINE_ITEM = "border-t-[0.5px] border-rule pt-[22px] pb-[26px]";
-const BUTTON =
-  "inline-flex items-center font-serif text-sm tracking-wide-3 text-red border-[1.5px] border-red px-9 py-[14px] rounded-[1px] bg-transparent cursor-pointer transition-colors hover:bg-red hover:text-white w-fit";
 const TEXT_LINK = "text-red hover:underline w-fit";
-const ACTION_ROW = "flex flex-wrap items-center gap-x-8 gap-y-4";
-// "Is this you?" rows: number | the owner's problem | how we help.
-const HELP_GRID = "lg:grid lg:grid-cols-[80px_minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-12";
-
-function Heading({ heading, id }: { heading: RedHeading; id?: string }) {
-  return (
-    <h2 id={id} className={H2}>
-      {heading.text} <span className="text-red">{heading.red}</span>
-    </h2>
-  );
-}
 
 function SectionHeader({ eyebrow, heading }: { eyebrow: string; heading: RedHeading }) {
   return (
     <div className={HEADER}>
       <p className={EYEBROW}>{eyebrow}</p>
-      <Heading heading={heading} />
+      <h2 className={H2}>
+        {heading.text} <span className="text-red">{heading.red}</span>
+      </h2>
     </div>
   );
+}
+
+// Eyebrow and H2 of the rebuilt sections.
+function Title({ eyebrow, heading }: { eyebrow?: string; heading: RedHeading }) {
+  return (
+    <>
+      {eyebrow && <p className={styles.eb}>{eyebrow}</p>}
+      <h2 className={styles.h}>
+        {heading.text} <span className={styles.r}>{heading.red}</span>
+      </h2>
+    </>
+  );
+}
+
+const formatDate = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
+async function getBlogCards() {
+  const reader = createReader(process.cwd(), keystaticConfig);
+  const cards = await Promise.all(
+    HOME_BLOG.cards.map(async (card) => {
+      const post = await reader.collections.posts.read(card.slug);
+      return post?.date ? { ...card, title: post.title, date: post.date } : null;
+    }),
+  );
+  return cards.filter((card) => card !== null);
 }
 
 function escapeHtml(text: string) {
   return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-export default function HomePage() {
+export default async function HomePage() {
   const formspreeId = process.env.NEXT_PUBLIC_FORMSPREE_ID ?? "YOUR_FORM_ID";
   const formActionUrl = `https://formspree.io/f/${formspreeId}`;
+  const blogCards = await getBlogCards();
+  const { fix, time, review } = SOLVE;
+  const { tracker } = review;
+  const { automobile, chemical, labels } = HOME_STORIES;
 
   return (
     <>
@@ -142,9 +171,23 @@ export default function HomePage() {
             >
               <WhatsAppButton pageName={WA_PAGE} dataCta={HERO.cta.dataCta} />
               <p className={`${BODY} max-w-[560px] mt-7 mb-5`}>{HERO.body}</p>
-              <p className={LABEL}>{HERO.tags}</p>
             </div>
           </div>
+
+          {/* Between text and image on phones; a full-width line on desktop. */}
+          <ul className={styles.trust}>
+            {HERO.points.map((point) => (
+              <li key={point}>
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path
+                    d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0z"
+                    fill="currentColor"
+                  />
+                </svg>
+                {point}
+              </li>
+            ))}
+          </ul>
 
           <div
             className="min-w-0 opacity-0 animate-fade-in"
@@ -164,102 +207,223 @@ export default function HomePage() {
       </section>
 
       {/* ── 2. IS THIS YOU? ── */}
-      <section id={HELP.id} className={SECTION}>
-        <div className={HEADER}>
-          <p className={EYEBROW}>{HELP.eyebrow}</p>
-          <Heading heading={HELP.heading} />
-          <p className={`${BODY} max-w-[620px] mt-4 md:mt-5`}>{HELP.lead}</p>
-        </div>
-        {/* Column labels: desktop only; on mobile each row stacks. */}
-        <div
-          aria-hidden="true"
-          className={`hidden ${HELP_GRID} pb-4 ${LABEL}`}
-        >
-          <span />
-          <span>{HELP.columns.problem}</span>
-          <span>{HELP.columns.help}</span>
-        </div>
-        <ol>
-          {HELP.rows.map((row, i) => (
-            <li
-              key={row.label}
-              className={`${HELP_GRID} grid grid-cols-1 gap-y-3 border-t-[0.5px] border-rule py-7 md:py-8`}
-            >
-              <span className="text-[15px] font-bold leading-[1.6] text-red tracking-wide-2 [font-variant-numeric:tabular-nums]">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <div>
-                <p className={`${LABEL} mb-2`}>{row.label}</p>
-                <h3 className={H3}>
-                  &ldquo;{row.problem}&rdquo;
-                </h3>
-              </div>
-              <div>
-                <p className={`lg:hidden ${LABEL} mb-2`}>
-                  {HELP.columns.help}
-                </p>
-                <p className="text-[18px] leading-[1.55] text-ink mb-3">
-                  {row.promise}
-                </p>
-                <Link href={row.link.href} className={TEXT_LINK}>
-                  {row.link.label} &rarr;
-                </Link>
-              </div>
-            </li>
+      <section id={HOME_HELP.id} className={NEW_SECTION}>
+        <Title eyebrow={HOME_HELP.eyebrow} heading={HOME_HELP.heading} />
+        <div className={styles.probs}>
+          {HOME_HELP.problems.map((p) => (
+            <article key={p.line} className={styles.prob}>
+              <h3>&ldquo;{p.quote}&rdquo;</h3>
+              <p className={styles.eb}>{p.line}</p>
+            </article>
           ))}
-        </ol>
-        {/* Button below the quote at every width, as on the /services hub. */}
-        <div className="flex flex-col gap-y-6 border-t-[0.5px] border-rule pt-8">
-          <p className={`${BODY} max-w-[680px]`}>
-            <strong className="font-bold text-ink">&ldquo;{HELP.quoteLead}</strong>{" "}
-            {HELP.quoteBody}&rdquo;{" "}
-            <span className="text-light whitespace-nowrap">&mdash; {HELP.quoteBy}</span>
-          </p>
-          <div className="shrink-0"><WhatsAppButton pageName={WA_PAGE} dataCta={HELP.cta.dataCta} /></div>
+          <article className={styles.say}>
+            <p className={styles.yes}>{HOME_HELP.say.small}</p>
+            <p className={styles.q}>
+              {HOME_HELP.say.large.text} <span className={styles.r}>{HOME_HELP.say.large.red}</span>
+            </p>
+            <p className={styles.pl}>{HOME_HELP.say.text}</p>
+            <WhatsAppButton pageName={WA_PAGE} dataCta={HOME_HELP.say.dataCta} />
+          </article>
         </div>
-      </section>
-
-      {/* ── 3. WHO WE WORK WITH ── */}
-      <section className={SECTION}>
-        <SectionHeader eyebrow={WHO.eyebrow} heading={WHO.heading} />
-        <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8">
-          {WHO.qualifiers.map((q) => (
-            <div key={q.label} className={HAIRLINE_ITEM}>
-              <dt className="text-[11px] md:text-[12px] uppercase tracking-widest text-light mb-2">
-                {q.label}
-              </dt>
-              <dd className="text-[17px] md:text-[18px] font-bold leading-[1.4] text-ink">
-                {q.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <p className={`${BODY} max-w-[720px] mt-2`}>
-          {WHO.paraBefore}
-          {WHO.hubLinks.map((link, i) => (
+        <p className={styles.for1}>
+          {HOME_HELP.work.before}
+          <b>{HOME_HELP.work.revenue}</b>, <b>{HOME_HELP.work.team}</b>
+          {HOME_HELP.work.after}
+          {HOME_HELP.work.links.map((link, i) => (
             <span key={link.href}>
-              {i === WHO.hubLinks.length - 1 ? " or " : i > 0 ? ", " : ""}
-              <Link href={link.href} className="text-red underline hover:no-underline">
+              {i > 0 && " and "}
+              <Link href={link.href} className={styles.inline}>
                 {link.label}
               </Link>
             </span>
           ))}
-          {WHO.paraAfter}
+          .
         </p>
       </section>
 
-      {/* ── 4. WHY SIMPLEWORKS ── */}
-      <section className={SECTION}>
-        <SectionHeader eyebrow={WHY.eyebrow} heading={WHY.heading} />
-        {/* Four points, item 1 first: four across, two on tablet, one on mobile. */}
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-x-8 gap-y-10 mb-14">
-          {WHY.points.map((point) => (
-            <div key={point.title} className="border-l-2 border-red pl-5">
-              <p className="text-[18px] font-bold leading-[1.35] text-ink mb-2">{point.title}</p>
-              <p className={BODY}>{point.text}</p>
+      {/* ── 3. HOW I SOLVE IT ── */}
+      <section id={SOLVE.id} className={NEW_SECTION}>
+        <Title eyebrow={SOLVE.eyebrow} heading={SOLVE.heading} />
+        <p className={styles.lead}>{SOLVE.lead}</p>
+
+        <article className={styles.step}>
+          <p className={styles.sn}>{fix.label}</p>
+          <h3>{fix.title}</h3>
+          <p className={styles.sl}>
+            {fix.textBefore}
+            <Link href={fix.link.href} className={styles.inline}>
+              {fix.link.label}
+            </Link>
+            {fix.textAfter}
+          </p>
+          <div className={`${styles.cols} ${styles.c4}`}>
+            {fix.columns.map((col) => (
+              <div key={col.heading}>
+                <h4>{col.heading}</h4>
+                <p className={styles.ask}>{col.ask}</p>
+                <p className={styles.yg}>{fix.youGet}</p>
+                <p className={styles.yo}>{col.get}</p>
+                <Link href={col.link.href} className={styles.colLink}>
+                  {col.link.label} &rarr;
+                </Link>
+              </div>
+            ))}
+          </div>
+        </article>
+
+        <article className={styles.step}>
+          <p className={styles.sn}>{time.label}</p>
+          <h3>{time.title}</h3>
+          <p className={styles.sl}>{time.text}</p>
+          <div className={`${styles.cols} ${styles.c3}`}>
+            {time.columns.map((col) => (
+              <div key={col.heading}>
+                <h4>{col.heading}</h4>
+                <p>{col.text}</p>
+              </div>
+            ))}
+          </div>
+        </article>
+
+        <article id={review.id} className={styles.step}>
+          <p className={styles.sn}>{review.label}</p>
+          <h3>{review.title}</h3>
+          <p className={styles.sl}>{review.text}</p>
+          {/* Drawn like a spreadsheet; column letters, row numbers and sheet tabs are decoration. */}
+          <div className={styles.sheet}>
+            <table>
+              <thead>
+                <tr className={styles.ltr} aria-hidden="true">
+                  <td />
+                  {["A", "B", "C", "D", "E", "F"].map((letter, i) => (
+                    <td key={letter} className={styles[`c${i}`]}>
+                      {letter}
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <td className={styles.rn} aria-hidden="true">1</td>
+                  <td className={styles.tt} colSpan={4}>{tracker.title}</td>
+                  <td className={styles.c4} />
+                  <td className={styles.c5} />
+                </tr>
+                <tr className={styles.hd}>
+                  <td className={styles.rn} aria-hidden="true">2</td>
+                  {tracker.headers.map((header, i) => (
+                    <th key={header} scope="col" className={styles[`c${i}`]}>
+                      {header}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {tracker.rows.map((row, i) => (
+                  <tr key={row.priority}>
+                    <td className={styles.rn} aria-hidden="true">{i + 3}</td>
+                    <td className={styles.c0}>{row.priority}</td>
+                    <td className={styles.c1}>{row.owner}</td>
+                    <td className={styles.c2}>{row.due}</td>
+                    <td className={`${styles.c3} ${styles[row.status]}`}>{tracker.statuses[row.status]}</td>
+                    <td className={styles.c4}>
+                      <span className={styles.pb} style={{ "--p": `${row.progress}%` } as CSSProperties}>
+                        {row.progress}%
+                      </span>
+                    </td>
+                    <td className={styles.c5}>{row.next}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <div className={styles.tabs} aria-hidden="true">
+              {tracker.tabs.map((tab) => (
+                <span key={tab} className={tab === tracker.currentTab ? styles.cur : undefined}>
+                  {tab}
+                </span>
+              ))}
             </div>
-          ))}
+          </div>
+          <p className={styles.fine}>{review.note}</p>
+        </article>
+      </section>
+
+      {/* ── 4. DOES IT WORK? ── Clients stay unnamed everywhere. */}
+      <section id={HOME_STORIES.id} className={NEW_SECTION}>
+        <Title eyebrow={HOME_STORIES.eyebrow} heading={HOME_STORIES.heading} />
+        {[
+          {
+            story: automobile,
+            image: { src: "/images/stories/automobile-components-manufacturer/image.webp", alt: "Watercolour illustration of a red car", width: 475, height: 360 },
+            now: (
+              <ul>
+                {automobile.now.map((point) => (
+                  <li key={point.strong}>
+                    <b>{point.strong}</b>
+                    {point.rest}
+                  </li>
+                ))}
+              </ul>
+            ),
+          },
+          {
+            story: chemical,
+            image: { src: "/images/stories/bulk-chemical-manufacturer.webp", alt: "Watercolour illustration of chemical storage tanks and drums", width: 1200, height: 670 },
+            now: (
+              <>
+                <dl>
+                  {chemical.now.map((figure) => (
+                    <div key={figure.label}>
+                      <dd>
+                        {figure.from} <span>to</span> <b>{figure.to}</b>
+                      </dd>
+                      <dt>{figure.label}</dt>
+                    </div>
+                  ))}
+                </dl>
+                <p className={styles.nh}>{chemical.nowNote}</p>
+              </>
+            ),
+          },
+        ].map(({ story, image, now }) => (
+          <article key={story.title} className={`${styles.step} ${styles.cs}`}>
+            <div className={styles.ct}>
+              <Image {...image} alt={image.alt} sizes="120px" />
+              <div>
+                <p className={styles.tr}>{story.caption}</p>
+                <h3>{story.title}</h3>
+              </div>
+            </div>
+            <div className={styles.cg}>
+              <div>
+                <h4>{labels.problem}</h4>
+                <p>{story.problem}</p>
+              </div>
+              <div>
+                <h4>{labels.did}</h4>
+                <p>{story.did}</p>
+              </div>
+              <div className={styles.now}>
+                <h4>{labels.now}</h4>
+                {now}
+              </div>
+            </div>
+            <blockquote className={styles.cq}>
+              <p>{story.quote}</p>
+              <cite>{story.cite}</cite>
+            </blockquote>
+            <p className={styles.fine}>{story.note}</p>
+          </article>
+        ))}
+        <div className={styles.foot}>
+          <Link href={HOME_STORIES.link.href} className={styles.lk}>
+            {HOME_STORIES.link.label} &rarr;
+          </Link>
+          <p className={styles.nda}>{HOME_STORIES.trust}</p>
         </div>
+      </section>
+
+      {/* ── 5. WHO WILL HELP YOU ── */}
+      <section id={WHY.id} className={SECTION}>
+        <SectionHeader eyebrow={WHY.eyebrow} heading={WHY.heading} />
         {/* Desktop: portrait with the CTA under it on the left, text on the
             right. Mobile: portrait, text, then the CTA last. */}
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,300px)_1fr] xl:grid-cols-[minmax(0,360px)_1fr] lg:grid-rows-[auto_1fr] gap-x-14 gap-y-8 items-start">
@@ -301,60 +465,27 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── 5. CLIENT STORIES ── */}
-      <section className={SECTION}>
-        <SectionHeader eyebrow={STORIES.eyebrow} heading={STORIES.heading} />
-        {STORIES.items.map((story, s) => (
-          <StoryArticle
-            key={story.title}
-            story={story}
-            className={s > 0 ? "border-t-[0.5px] border-rule mt-12 pt-12" : ""}
-          />
-        ))}
-        <p className="border-t-[0.5px] border-rule mt-12 pt-8 text-[17px] leading-[1.7] text-ink max-w-[760px]">
-          &ldquo;{STORIES.trust}&rdquo;{" "}
-          <span className="text-light whitespace-nowrap">&mdash; {STORIES.trustBy}</span>
-        </p>
-      </section>
-
-      {/* ── 6. HOW TO START ── */}
-      <section className={SECTION}>
-        <div className={HEADER}>
-          <p className={EYEBROW}>{PROGRAMMES.eyebrow}</p>
-          <Heading heading={PROGRAMMES.heading} />
-          <p className={`${BODY} max-w-[620px] mt-4 md:mt-5`}>{PROGRAMMES.intro}</p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-x-8 gap-y-10">
-          {PROGRAMMES.cards.map((card) => (
-            <div key={card.name} className="border-t-2 border-ink pt-6 flex flex-col">
-              <p className={`${LABEL} mb-3`}>{card.mode}</p>
-              <h3 className={`${H3} mb-3`}>
-                Simple <span className="text-red">{card.name}</span>
-              </h3>
-              <p className="text-[17px] leading-[1.6] text-ink mb-5">{card.forWho}</p>
-              <p className="text-[28px] font-bold leading-none text-ink [font-variant-numeric:tabular-nums]">
-                {card.price}
-              </p>
-              <p className="text-[14px] text-light mt-2 mb-4">{card.note}</p>
-              <p className="text-[15px] md:text-[16px] text-mid leading-[1.7] mb-5">{card.desc}</p>
-              <Link href={card.link.href} className={`${TEXT_LINK} mt-auto`}>
-                {card.link.label} &rarr;
-              </Link>
-            </div>
+      {/* ── 6. FROM THE BLOG ── */}
+      <section id={HOME_BLOG.id} className={NEW_SECTION}>
+        <Title eyebrow={HOME_BLOG.eyebrow} heading={HOME_BLOG.heading} />
+        <div className={styles.posts}>
+          {blogCards.map((card) => (
+            <Link key={card.slug} href={`/blog/${card.slug}`} target="_blank" rel="noopener" className={styles.post}>
+              <span className={styles.pq}>{card.line}</span>
+              <h3>{card.title}</h3>
+              <p>{card.text}</p>
+              <span className={styles.pd}>
+                {formatDate(card.date)}
+                <b>{HOME_BLOG.read} &rarr;</b>
+              </span>
+            </Link>
           ))}
         </div>
-        <div className={`${ACTION_ROW} border-t-[0.5px] border-rule mt-8 pt-6`}>
-          <WhatsAppButton pageName={WA_PAGE} dataCta={PROGRAMMES.cta.dataCta} />
-          <p className="text-[15px] text-light leading-[1.6]">
-            {PROGRAMMES.customText}{" "}
-            <Link
-              href={PROGRAMMES.compareLink.href}
-              className="font-bold text-ink hover:text-red transition-colors"
-            >
-              {PROGRAMMES.compareLink.label}
-            </Link>
-          </p>
-        </div>
+        <p className={styles.allp}>
+          <Link href={HOME_BLOG.allLink.href} target="_blank" rel="noopener" className={styles.lk}>
+            {HOME_BLOG.allLink.label} &rarr;
+          </Link>
+        </p>
       </section>
 
       {/* ── 7. QUESTIONS ── */}
@@ -394,51 +525,72 @@ export default function HomePage() {
         </Link>
       </section>
 
-      {/* ── 8. CONTACT US ── */}
-      <section
-        id="contact"
-        className={`${SECTION} grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20 items-start`}
-      >
-        <div>
-          <p className={EYEBROW}>{CONTACT.eyebrow}</p>
-          <Heading heading={CONTACT.heading} />
-          <p className={`${BODY} max-w-body-text mt-4 md:mt-5`}>{CONTACT.body}</p>
-          <address className="not-italic mt-8 flex flex-col gap-2 text-[15px] leading-[1.6] text-mid">
-            <a
-              href={`mailto:${FACTS.email}`}
-              data-cta="contact-email"
-              className="w-fit text-mid transition-colors hover:text-red"
-            >
-              {FACTS.email}
-            </a>
-            <a
-              href={`tel:${FACTS.phone.replace(/\s/g, "")}`}
-              className="w-fit text-mid transition-colors hover:text-red"
-            >
-              {FACTS.phone}
-            </a>
-            <span>{CONTACT.address}</span>
-          </address>
-          <div className={`${ACTION_ROW} mt-8`}>
-            <a
-              href={CONTACT.calendar.href}
-              data-cta={CONTACT.calendar.dataCta}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={BUTTON}
-            >
-              {CONTACT.calendar.label} &nbsp;→
-            </a>
-            <WhatsAppButton pageName={WA_PAGE} dataCta={CONTACT.whatsapp.dataCta} />
+      {/* ── 8. HOW TO START ── */}
+      <section id={START.id} className={NEW_SECTION}>
+        <Title eyebrow={START.eyebrow} heading={START.heading} />
+        <ol className={styles.steps}>
+          {START.steps.map((step, i) => (
+            <li key={step.title}>
+              <b aria-hidden="true">{i + 1}</b>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* ── 9. CONTACT ── continues from "How to start": no hairline, no top padding. */}
+      <section id="contact" className={`reveal pb-14 md:pb-[72px] ${PAD} ${styles.sec}`}>
+        <Title heading={CONTACT.heading} />
+        <p className={styles.lead}>{CONTACT.lead}</p>
+        <div className={styles.cgrid}>
+          <div className={`${styles.cbox} ${styles.wbox}`}>
+            <h3>{CONTACT.message.title}</h3>
+            <p>{CONTACT.message.text}</p>
+            <WhatsAppButton pageName={WA_PAGE} dataCta={CONTACT.message.whatsappCta} large />
+            <dl className={styles.ways}>
+              <div>
+                <dt>{CONTACT.message.calendar.term}</dt>
+                <dd>
+                  <a
+                    href={CONTACT.message.calendar.href}
+                    data-cta={CONTACT.message.calendar.dataCta}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {CONTACT.message.calendar.label} &rarr;
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt>{CONTACT.message.callTerm}</dt>
+                <dd>
+                  <a href={`tel:${FACTS.phone.replace(/\s/g, "")}`}>{FACTS.phone}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>{CONTACT.message.emailTerm}</dt>
+                <dd>
+                  <a href={`mailto:${FACTS.email}`} data-cta="contact-email">
+                    {FACTS.email}
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+          <div className={styles.cbox}>
+            <h3>{CONTACT.form.title}</h3>
+            <p>{CONTACT.form.text}</p>
+            <ContactForm
+              formActionUrl={formActionUrl}
+              pageName={WA_PAGE}
+              source="home"
+              linkLocation="home-contact"
+              variant="home"
+            />
           </div>
         </div>
-
-        <ContactForm
-          formActionUrl={formActionUrl}
-          pageName={WA_PAGE}
-          source="home"
-          linkLocation="home-contact"
-        />
+        <p className={styles.cfit}>{CONTACT.fit}</p>
       </section>
 
       <Reveal />

@@ -49,12 +49,12 @@ export default function FloatingWhatsApp({
       rel="noopener noreferrer"
       aria-hidden={!show}
       tabIndex={show ? 0 : -1}
-      className={`fixed bottom-4 right-4 z-[90] inline-flex min-h-[48px] items-center gap-2 rounded-full border border-red bg-white px-5 text-[16px] font-bold text-ink transition-[opacity,transform,background-color] hover:bg-red/10 duration-200 min-[760px]:hidden ${
+      className={`fixed bottom-4 right-4 z-[90] inline-flex min-h-[48px] items-center gap-2 whitespace-nowrap rounded-full border border-red bg-white px-5 text-[16px] font-bold text-ink transition-[opacity,transform,background-color] hover:bg-red/10 duration-200 min-[760px]:hidden ${
         show ? "opacity-100 translate-y-0" : "pointer-events-none invisible opacity-0 translate-y-2"
       }`}
     >
       <WhatsAppIcon className="!mr-0 !h-5 !w-5" />
-      WhatsApp
+      WhatsApp Premraj
     </a>
   );
 }

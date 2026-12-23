@@ -402,15 +402,13 @@ export function getFaqs(ids: readonly FaqId[]): FaqItem[] {
   });
 }
 
-/** The homepage's seven, in display order. */
+/** The homepage's five, in display order. */
 export const homeFaqIds = [
   "what-growth-consultant-does",
   "client-profile",
   "location",
-  "fees",
   "corporate-background",
   "coaching-or-consulting",
-  "getting-started",
 ] as const satisfies readonly FaqId[];
 
 /** The /services hub's four, in display order. None repeats a homepage answer

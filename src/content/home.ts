@@ -18,11 +18,162 @@ export const HERO = {
     red: "But it shouldn’t depend on you for everything.",
   },
   subhead:
-    "At Simpleworks Consulting, we work with MSME owners and family businesses in Bangalore and across India to get growth moving again, build teams that take ownership, and run a business that doesn’t depend on the owner for everything.",
-  body: "We work alongside you, from the first conversation to the weekly review, so you move from firefighting to focused growth.",
-  cta: { label: "Let’s discuss your business", dataCta: "hero" },
-  tags: "Business Growth · Founder Effectiveness · Team Accountability · Execution",
+    "At Simpleworks Consulting, we work with SME and MSME owners and family businesses in Bangalore and across India to get growth moving again, build teams that take ownership, and run a business that doesn’t depend on the owner for everything.",
+  body: "I work alongside you, from the first conversation to the weekly review, so you move from firefighting to focused growth.",
+  cta: { dataCta: "hero" },
+  points: [
+    "Sales growing again",
+    "More time for you",
+    "Managers who take ownership",
+    "Work that gets finished",
+    "Better systems",
+  ],
   imageAlt: "MSME owner reviewing business growth with Simpleworks Consulting, Bangalore",
+};
+
+// The homepage's own "Is this you?". HELP below is now used by /services only.
+export const HOME_HELP = {
+  id: "help",
+  eyebrow: "Is this you?",
+  heading: { text: "Are you here because you are facing", red: "one of these business problems?" },
+  problems: [
+    { quote: "Revenue has stopped growing despite everyone’s efforts.", line: "The business has stopped growing" },
+    { quote: "I have ideas for growth but struggle to turn them into action.", line: "The business lacks direction" },
+    { quote: "I am involved in almost every important decision.", line: "The founder has become the bottleneck" },
+    { quote: "My managers don’t take enough ownership.", line: "The team is not taking ownership" },
+    { quote: "Everything runs from people’s heads. Nothing is written down.", line: "The business runs on people, not systems" },
+    { quote: "I come to know of problems only when it is too late.", line: "No system to catch them early" },
+  ],
+  say: {
+    small: "Said yes to even one?",
+    large: { text: "Your business can grow again,", red: "without everything depending on you." },
+    text: "Tell Premraj the one that hurts most. He will tell you honestly what he sees, and whether he can help.",
+    dataCta: "recognise",
+  },
+  work: {
+    before: "We work with established businesses: ",
+    revenue: `${FACTS.revenueRange} revenue`,
+    team: "20+ people",
+    after: ", founder-led, family-run or professionally managed. See how I help with ",
+    links: [
+      { label: "family business consulting", href: "/services/family-business-consulting" },
+      { label: "small business consulting", href: "/services/small-business-consulting" },
+    ],
+  },
+};
+
+export const SOLVE = {
+  id: "solve",
+  eyebrow: "How I solve it",
+  heading: { text: "I help you solve it in a structured way,", red: "with my 39+ years of business experience." },
+  lead: "Three steps, in this order. I work through them with you and your team.",
+  fix: {
+    label: "Step 1",
+    title: "Fix the one place where growth is stuck",
+    textBefore: "It is usually one of four. I call this the Simpleworks ",
+    link: { label: "4P framework", href: "/4p-framework" },
+    textAfter: ".",
+    youGet: "You get",
+    columns: [
+      { heading: "Direction", ask: "Where do growth and profit come from?", get: "A clear list of where growth and profit really come from.", link: { label: "Business strategy", href: "/services/msme-consulting" } },
+      { heading: "Customers", ask: "Who else can buy from us?", get: "New customers beyond the few you depend on.", link: { label: "Go-to-market", href: "/services/gtm-consulting" } },
+      { heading: "Follow-through", ask: "Who does what, by when?", get: "Decisions that move without you chasing them.", link: { label: "Execution", href: "/services/execution-consulting" } },
+      { heading: "Focus", ask: "What matters most this quarter?", get: "A team working on the same three things.", link: { label: "OKRs", href: "/services/okr-consulting" } },
+    ],
+  },
+  time: {
+    label: "Step 2",
+    title: "Get your time back",
+    text: "The fix will not hold while every decision still waits for you. So I help you free your day for it.",
+    columns: [
+      { heading: "Keep", text: "What only you can do. You do it first." },
+      { heading: "Hand over", text: "What your team can do, with limits written down." },
+      { heading: "Stop", text: "What nobody needs to do any more." },
+    ],
+  },
+  review: {
+    id: "review",
+    label: "Step 3",
+    title: "Check every week that it got done",
+    text: "One owner, one date and one check for every priority. I stay alongside until your team runs it without me.",
+    tracker: {
+      title: "Weekly review tracker: week 2, January",
+      headers: ["Priority", "Owner", "Due", "Status", "Progress", "Next step"],
+      rows: [
+        { priority: "Write down who decides what, with limits", owner: "Owner", due: "8 Jan", status: "done", progress: 100, next: "In use by all managers" },
+        { priority: "Weekly cash and collections review", owner: "Accounts Head", due: "12 Jan", status: "risk", progress: 40, next: "Call the five largest overdue customers" },
+        { priority: "Open two new distributors in the north cluster", owner: "Sales Manager", due: "15 Jan", status: "on", progress: 60, next: "Second distributor meeting" },
+        { priority: "Price card with a floor for B2B quotes", owner: "Sales Manager", due: "22 Jan", status: "on", progress: 50, next: "Owner to approve the floor price" },
+        { priority: "Move order follow-up off the owner’s desk", owner: "Ops Manager", due: "29 Jan", status: "on", progress: 30, next: "Hand over the open order list" },
+      ],
+      statuses: { done: "Done", risk: "At risk", on: "On track" },
+      tabs: ["Week 1", "Week 2", "Week 3", "Week 4"],
+      currentTab: "Week 2",
+    },
+    note: "Illustrative example of a weekly review board, not a client’s.",
+  },
+} as const;
+
+// The homepage's client stories. STORIES below still serves the service pages.
+export const HOME_STORIES = {
+  id: "stories",
+  eyebrow: "Does it work?",
+  heading: { text: "Two founders were stuck.", red: "Here is what changed." },
+  labels: { problem: "The problem", did: "What we did", now: "What has changed so far" },
+  automobile: {
+    caption: "Automobile components, Bangalore",
+    title: "Growth is moving beyond two customers.",
+    problem: "Revenue was flat for two years. Two customers took most of the output, so every price talk and late payment hit hard.",
+    did: "Rebuilt the go-to-market plan, listed far more potential buyers, and opened the aftermarket through distributors.",
+    now: [
+      { strong: "New B2B customers", rest: " are signing on" },
+      { strong: "First aftermarket distributor", rest: " is on board" },
+    ],
+    quote: "“… a much clearer direction. I will take this as a working plan for the next 90 days and start implementing it step by step.”",
+    cite: "The founder, after Premraj’s recommendations",
+    note: "Client details are confidential.",
+  },
+  chemical: {
+    caption: "Bulk chemicals, Salem",
+    title: "The founder is getting his day back.",
+    problem: "Almost everything ran through the founder. Nothing about who owns what was written down.",
+    did: "Mapped the work of a team of 14, wrote down who decides what, and recommended six moves of work to people who had time.",
+    now: [
+      { from: "12", to: "7", label: "regular decisions he takes himself" },
+      { from: "120%+", to: "about 100%", label: "how full his day is" },
+    ],
+    nowNote: "No one new was hired.",
+    quote: "“I look forward to coming to work every morning, with a clear direction for me and my team.”",
+    cite: "The founder, after acting on Premraj’s advice",
+    note: "Changes still under way. Industry and location changed to protect the client’s confidentiality.",
+  },
+  link: { label: "Read more client stories", href: "/client-success-stories" },
+  trust: "“Your numbers stay private: I will sign an NDA before you share them.” — Premraj Menon",
+};
+
+export const HOME_BLOG = {
+  id: "blog",
+  eyebrow: "From the blog",
+  heading: { text: "Read how Premraj thinks", red: "about your problem." },
+  read: "Read",
+  // Title and date come from the post itself, looked up by slug.
+  cards: [
+    { slug: "my-msme-business-not-growing-4-plateaus-at-rs-10-50-crores", line: "My growth has stopped", text: "Four plateaus look the same on the revenue line. Know which one you are on before you pay for a fix." },
+    { slug: "how-to-make-your-business-run-without-the-owner", line: "Everything waits for me", text: "Owners hand over tasks but keep the decisions. The business runs without you only when the decisions move too." },
+    { slug: "build-a-second-line-of-leadership-in-your-bangalore-msme", line: "My managers do not own it", text: "Give two or three people a result to own, not a title. Then review them differently." },
+  ],
+  allLink: { label: "See all posts", href: "/blog" },
+};
+
+export const START = {
+  id: "start",
+  eyebrow: "How to start",
+  heading: { text: "It starts with", red: "a conversation." },
+  steps: [
+    { title: "Talk to Premraj", text: "One message is enough. He will tell you honestly what he sees, and whether he can help." },
+    { title: "Agree what to fix first", text: "The next step depends on what your business needs. Scope and end date are clear before we begin." },
+    { title: "Fix it with your team", text: "We work alongside your people, until they run it without us." },
+  ],
 };
 
 // "Is this you?" replaced "Sound familiar?" and "What we do" (v3, Nov 2026).
@@ -84,49 +235,11 @@ export const HELP = {
   },
 };
 
-export const WHO = {
-  eyebrow: "Who we work with",
-  heading: { text: "Established MSMEs at", red: "turning points." },
-  qualifiers: [
-    { label: "Revenue", value: FACTS.revenueRange },
-    { label: "Team", value: "20+ people" },
-    { label: "Ownership", value: "Founder-led, family-run or professionally managed" },
-    { label: "Sectors", value: "Manufacturing, consumer goods, retail, distribution, technology" },
-  ],
-  // The paragraph is split around its three hub links.
-  paraBefore:
-    "Usually at a turning point: a turnaround, a new market, or revenue that grows while margins shrink. Depending on where you are, that means ",
-  hubLinks: [
-    { label: "MSME consulting", href: "/services/msme-consulting" },
-    { label: "small business consulting", href: "/services/small-business-consulting" },
-    { label: "family business consulting", href: "/services/family-business-consulting" },
-  ],
-  paraAfter: ". All of them need simple answers, not complex frameworks.",
-};
-
 export const WHY = {
-  eyebrow: "Why Simpleworks",
+  id: "who",
+  eyebrow: "Who will help you",
   heading: { text: "30 years in large companies.", red: "10 years inside MSMEs like yours." },
   portraitAlt: "Premraj Menon, business growth consultant, Bangalore",
-  // Directly under the H2. Order matters: item 1 is the main point.
-  points: [
-    {
-      title: "Advice that gets done",
-      text: "Recommendations are only the start. Every priority gets an owner, a date and a weekly check, and Premraj stays with you until your team runs it without him.",
-    },
-    {
-      title: "Has run businesses, not just advised them",
-      text: "He has managed sales, customers, teams and a full P&L. He knows what a decision costs when it goes wrong.",
-    },
-    {
-      title: "Big companies, MSMEs and his own ventures",
-      text: "He knows how structured organisations work, and how a business runs when money, time and people are short.",
-    },
-    {
-      title: "Simple, not complicated",
-      text: "No frameworks or jargon. Big problems broken into small steps your team can actually finish.",
-    },
-  ],
   h3: "Premraj Menon, Business Growth Consultant and MSME Business Coach",
   proof: [
     {
@@ -152,11 +265,7 @@ export const WHY = {
     },
     { label: "Read about one-to-one MSME coaching", href: "/msme-business-coach" },
   ] satisfies TextLink[],
-  cta: {
-    label: "Talk to Premraj directly",
-    dataCta: "why",
-    whatsappText: "Hi Premraj, I read about your background and would like to talk about my business.",
-  },
+  cta: { dataCta: "why" },
 };
 
 export type StoryRow = { label: string; text: string; emphasis?: boolean };
@@ -299,14 +408,21 @@ export const FAQ_SECTION = {
 };
 
 export const CONTACT = {
-  eyebrow: "Contact Us",
-  heading: { text: "Let’s have an honest conversation about", red: "your business." },
-  body: "Tell us a little about the business. Premraj replies within one business day to set up a free introductory call.",
-  address: `${FACTS.locality}, ${FACTS.city} ${FACTS.postalCode}, ${FACTS.region}`,
-  calendar: {
-    label: "Book an appointment",
-    href: "https://calendar.app.google/rVCgwR2PUwPorN658",
-    dataCta: "contact-calendar",
+  heading: { text: "Tell Premraj", red: "where growth has stopped." },
+  lead: "Premraj reads and answers every message personally, within one business day. The first call is free.",
+  message: {
+    title: "Start with one message",
+    text: "One line about what is stuck is enough.",
+    whatsappCta: "contact-whatsapp",
+    calendar: {
+      term: "Book a time",
+      label: "Choose a slot in his calendar",
+      href: "https://calendar.app.google/rVCgwR2PUwPorN658",
+      dataCta: "contact-calendar",
+    },
+    callTerm: "Call",
+    emailTerm: "Email",
   },
-  whatsapp: { label: "or WhatsApp Premraj", dataCta: "contact-whatsapp" },
+  form: { title: "Or ask him to contact you", text: "Three details and the problem." },
+  fit: `Simpleworks works with founder-led and family businesses with ${FACTS.revenueRange} in revenue.`,
 };

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { pushEvent } from "@/lib/tracking";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import styles from "@/app/home.module.css";
 
 const INTEREST_OPTIONS = [
   "Simple Diagnostic (half-day growth review)",
@@ -29,13 +30,15 @@ function Label({
   htmlFor,
   children,
   optional,
+  className = labelClass,
 }: {
+  className?: string;
   htmlFor: string;
   children: React.ReactNode;
   optional?: boolean;
 }) {
   return (
-    <label htmlFor={htmlFor} className={labelClass}>
+    <label htmlFor={htmlFor} className={className}>
       {children}
       {optional && <span className="font-normal text-light"> (optional)</span>}
     </label>
@@ -47,7 +50,10 @@ export default function ContactForm({
   pageName,
   source = "contact",
   linkLocation = "contact",
+  variant = "full",
 }: {
+  /** "home": name, business, phone and an optional problem only. */
+  variant?: "full" | "home";
   formActionUrl: string;
   /** Page name for the WhatsApp message; null uses the fallback. */
   pageName: string | null;
@@ -101,12 +107,18 @@ export default function ContactForm({
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
 
+  const home = variant === "home";
+  const inputClass = home ? undefined : fieldClass;
+  const groupClass = home ? styles.fl : "flex flex-col gap-2";
+  const wideGroupClass = home ? styles.fl : "flex flex-col gap-2 md:col-span-2";
+  const fieldLabelClass = home ? "" : labelClass;
+
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
 
-    if (String(data.get("one_thing") ?? "").trim().length < MIN_ONE_THING) {
+    if (!home && String(data.get("one_thing") ?? "").trim().length < MIN_ONE_THING) {
       setOneThingError(true);
       document.getElementById("one_thing")?.focus();
       return;
@@ -162,7 +174,7 @@ export default function ContactForm({
   }
 
   return (
-    <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
+    <form className={home ? undefined : "flex flex-col gap-5"} onSubmit={handleSubmit}>
       {/* Honeypot */}
       <input
         type="text"
@@ -172,36 +184,38 @@ export default function ContactForm({
         autoComplete="off"
       />
 
-      <p className="border-l-2 border-red pl-5 text-[16px] leading-[1.78] text-mid md:text-[17px]">
-        Simpleworks works with founder-led businesses with ₹10–200 crore in
-        revenue.
-      </p>
+      {!home && (
+        <p className="border-l-2 border-red pl-5 text-[16px] leading-[1.78] text-mid md:text-[17px]">
+          Simpleworks works with founder-led businesses with ₹10–200 crore in
+          revenue.
+        </p>
+      )}
 
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="name">Your name</Label>
+      <div className={home ? styles.fg : "grid grid-cols-1 gap-5 md:grid-cols-2"}>
+        <div className={groupClass}>
+          <Label className={fieldLabelClass} htmlFor="name">Your name</Label>
           <input
             id="name"
             name="name"
             type="text"
             required
             autoComplete="name"
-            className={fieldClass}
+            className={inputClass}
           />
         </div>
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="company">Business name</Label>
+        <div className={groupClass}>
+          <Label className={fieldLabelClass} htmlFor="company">Business name</Label>
           <input
             id="company"
             name="company"
             type="text"
             required
             autoComplete="organization"
-            className={fieldClass}
+            className={inputClass}
           />
         </div>
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="phone">Phone / WhatsApp</Label>
+        <div className={groupClass}>
+          <Label className={fieldLabelClass} htmlFor="phone">Phone / WhatsApp</Label>
           <input
             id="phone"
             name="phone"
@@ -209,40 +223,44 @@ export default function ContactForm({
             required
             placeholder="+91"
             autoComplete="tel"
-            className={fieldClass}
+            className={inputClass}
           />
         </div>
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="email" optional>
-            Email
-          </Label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            className={fieldClass}
-          />
-        </div>
-        <div className="flex flex-col gap-2 md:col-span-2">
-          <Label htmlFor="interest">What are you interested in?</Label>
-          <select
-            id="interest"
-            name="interest"
-            required
-            value={interest}
-            onChange={(e) => setInterest(e.target.value)}
-            className={fieldClass}
-          >
-            {INTEREST_OPTIONS.map((o) => (
-              <option key={o} value={o}>
-                {o}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="flex flex-col gap-2 md:col-span-2">
-          <Label htmlFor="one_thing">
+        {!home && (
+          <>
+            <div className={groupClass}>
+              <Label className={fieldLabelClass} htmlFor="email" optional>
+                Email
+              </Label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                className={inputClass}
+              />
+            </div>
+            <div className={wideGroupClass}>
+              <Label className={fieldLabelClass} htmlFor="interest">What are you interested in?</Label>
+              <select
+                id="interest"
+                name="interest"
+                required
+                value={interest}
+                onChange={(e) => setInterest(e.target.value)}
+                className={inputClass}
+              >
+                {INTEREST_OPTIONS.map((o) => (
+                  <option key={o} value={o}>
+                    {o}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </>
+        )}
+        <div className={wideGroupClass}>
+          <Label className={fieldLabelClass} htmlFor="one_thing">
             What&rsquo;s the one thing you&rsquo;d most like to fix?
           </Label>
           <textarea
@@ -257,7 +275,7 @@ export default function ContactForm({
                 setOneThingError(false);
               }
             }}
-            className={`${fieldClass} resize-y`}
+            className={home ? undefined : `${fieldClass} resize-y`}
           />
           {oneThingError && (
             <p id="one_thing_error" className="text-[14px] text-red">
@@ -267,6 +285,7 @@ export default function ContactForm({
         </div>
       </div>
 
+      {home && <input type="hidden" name="interest" value={interest} />}
       <input type="hidden" name="source" value={source} />
       <input type="hidden" name="source_page" value={sourcePage} />
       <input type="hidden" name="interest_param" value={interestParam} />
@@ -279,15 +298,19 @@ export default function ContactForm({
         </p>
       )}
 
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+      <div className={home ? undefined : "flex flex-wrap items-center gap-x-6 gap-y-3"}>
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-block whitespace-nowrap rounded-[1px] border border-red bg-transparent px-9 py-[14px] font-serif text-[14px] text-red transition-colors hover:bg-red hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+          className={
+            home
+              ? undefined
+              : "inline-block whitespace-nowrap rounded-[1px] border border-red bg-transparent px-9 py-[14px] font-serif text-[14px] text-red transition-colors hover:bg-red hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+          }
         >
           {status === "submitting" ? "Sending…" : "Send to Premraj"}
         </button>
-        <span className="text-[14px] text-light">Premraj replies personally.</span>
+        {!home && <span className="text-[14px] text-light">Premraj replies personally.</span>}
       </div>
     </form>
   );
