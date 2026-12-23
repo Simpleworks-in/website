@@ -332,65 +332,40 @@ const LIBRARY = [
   // ── /msme-business-coach (v4 handover, 2 Dec 2026), in display order ──
   {
     id: "coach-what-is",
-    q: "What is MSME business coaching?",
-    a: "MSME business coaching is one-to-one work between a founder and an experienced business leader on the problems holding the business back. The coach helps you find the real problem, build a practical growth plan and keep your team on it until it is done. Premraj Menon offers it to founder-led businesses in the ₹10–200 crore range, in person in Bangalore and online across India.",
+    q: "What does an MSME or SME business coach do?",
+    a: "A business coach for MSME and SME owners works one to one with the owner on what is holding the business back. I help you find the real problem, build a practical growth plan, and stay with you while your team carries it out.",
   },
   {
     id: "coach-vs-consultant",
-    q: "What does an MSME business coach do differently from a consultant?",
-    a: "A consultant usually studies the business and hands over a report. A coach works alongside you on the problem, week by week, and stays until your team is running the plan without him.",
+    q: "How is a business coach different from a consultant?",
+    a: "A consultant usually studies the business and hands over a report. A coach works alongside you, and stays until your team is running the plan without him.",
   },
   {
     id: "coach-vs-mentor",
     q: "What is the difference between a business coach and a business mentor?",
-    a: "A coach helps you work through your own decisions and holds you to the follow-through, while a mentor passes on what he has learned from running businesses. Founders often need a coach at one stage and a mentor at another. For ongoing mentoring, the Simple Counsel gives you two visits a month from Premraj at your office and WhatsApp access in between.",
-  },
-  {
-    id: "coach-when",
-    q: "When should an MSME owner hire a business coach?",
-    a: "When growth has stalled, margins are thinning, a few customers carry the business, or every decision still lands on your desk. These are signs that the problem is no longer effort. It is direction and follow-through. A coach helps most when the business is above about ₹10 crore and has a team that can act on the advice.",
+    a: "A mentor passes on what he has learned from running businesses. A coach helps you decide, and holds you to the follow-through. In a year together you will get both from me.",
   },
   {
     id: "coach-bangalore",
-    q: "Is there a business coach in Bangalore for MSME owners?",
-    a: "Yes. Premraj Menon is a business coach based in Bangalore (Marathahalli) who works in person with founders in the city. He also coaches founders online across India, so you do not have to be in Bangalore to work with him.",
+    q: "Is there a business coach in Bangalore, or do you also work online?",
+    a: "Both. I am based in Marathahalli, Bangalore, and visit owners at their offices in the city through the Simple Counsel. I coach owners online across India through the Simple Advisory.",
   },
   {
-    id: "coach-online",
-    q: "Is business coaching in India available online?",
-    a: "Yes. The Simple Diagnostic and the Simple Advisory can run fully online anywhere in India. The Simple Counsel is two visits a month to your office. The Simple Reset needs weekly on-site visits, so it suits founders in Bangalore or able to meet there regularly.",
+    id: "coach-duration",
+    q: "How long does business coaching take?",
+    a: "Most of this work takes about a year. Both programmes have a three-month minimum, and you go on from there as you see it working. If the first month is not worth your money, you can stop there.",
   },
   {
     id: "coach-manufacturing",
-    q: "Does Premraj work with manufacturing businesses?",
-    a: "Yes, on the business side of manufacturing: customers, pricing, distribution and follow-through. One example is an automobile components manufacturer in Bangalore that depended on two customers and widened its buyer base. Premraj does not manage production lines or plant engineering.",
-  },
-  rich(
-    "coach-sme",
-    "Do you work with SME and small business owners?",
-    '<p>Yes, when the business is founder-led, above about ₹10 crore and has a team that can act on the advice. Smaller businesses are better served by the <a href="/services/small-business-consulting">small business coaching page</a>.</p>',
-  ),
-  {
-    id: "coach-duration",
-    q: "How long does a business coaching engagement last?",
-    a: "It depends on the programme, and the length is fixed before you start. The Simple Diagnostic is half a day. The Simple Reset runs for 30 or 60 days. The Simple Counsel runs month to month, with a three-month minimum.",
-  },
-  {
-    id: "coach-first-session",
-    q: "What will I have after the first session?",
-    a: "After the Simple Diagnostic you have, within a week, a written brief that names what is working, what is not and why, a one-hour walkthrough of it, and one clear thing to do first. It is a diagnosis, not an implementation.",
-  },
-  {
-    id: "coach-who",
-    q: "Who is Premraj Menon?",
-    a: "Premraj Menon is a business coach and consultant in Bangalore with 30 years in large companies, rising to Chief Operating Officer of Tata Docomo's Kerala circle, and the last 10 years working in MSMEs, including as co-founder of Viworks Ventures and on the management team at Neoffice. He has coached around 3,000 MSME dealers and distributors. His credentials are from IIM Bangalore and the Ross School of Business, University of Michigan.",
+    q: "Do you coach manufacturing businesses and SMEs?",
+    a: "Yes. I work with manufacturers, traders, distributors and service firms above about ₹10 crore, and with family businesses preparing the next generation. In manufacturing I work on the business side: customers, pricing, distribution and follow-through, not production lines.",
   },
   rich(
     "coach-cost",
     "How much does business coaching cost?",
-    '<p>Every programme has a fixed fee, agreed before we start, with no hourly billing. The Simple Diagnostic is the usual first step. The full list is on the <a href="/programmes">Pricing page</a>.</p>',
+    `<p>Every programme has a fixed fee, agreed before we start, with no hourly billing. For the Simple Counsel and the Simple Advisory you pay at the end of each month. If the first month is not worth your money, I will not charge you for it, and you can stop there. The full list is on the <a href="/programmes">Pricing page</a>.</p>`,
   ),
-] as const satisfies readonly FaqItem[];
+];
 
 export type FaqId = (typeof LIBRARY)[number]["id"];
 
@@ -499,13 +474,8 @@ export const coachFaqIds = [
   "coach-what-is",
   "coach-vs-consultant",
   "coach-vs-mentor",
-  "coach-when",
   "coach-bangalore",
-  "coach-online",
-  "coach-manufacturing",
-  "coach-sme",
   "coach-duration",
-  "coach-first-session",
-  "coach-who",
+  "coach-manufacturing",
   "coach-cost",
 ] as const satisfies readonly FaqId[];

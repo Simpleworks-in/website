@@ -13,15 +13,18 @@ export default function WhatsAppButton({
   pageName,
   dataCta,
   large = false,
+  message,
 }: {
   pageName: string | null;
   dataCta: string;
   /** Full-width version for the homepage contact box. */
   large?: boolean;
+  /** Overrides the page's usual prefilled message. */
+  message?: string;
 }) {
   return (
     <a
-      href={whatsappLink(pageName)}
+      href={whatsappLink(pageName, message)}
       data-cta={dataCta}
       target="_blank"
       rel="noopener noreferrer"

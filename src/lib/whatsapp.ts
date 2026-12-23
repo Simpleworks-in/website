@@ -34,7 +34,7 @@ export function whatsappMessage(pageName: string | null): string {
 
 // encodeURIComponent leaves apostrophes as they are; they are encoded as %27
 // as well so the link matches the handover's example exactly.
-export function whatsappLink(pageName: string | null): string {
-  const text = encodeURIComponent(whatsappMessage(pageName)).replace(/'/g, "%27");
+export function whatsappLink(pageName: string | null, message?: string): string {
+  const text = encodeURIComponent(message ?? whatsappMessage(pageName)).replace(/'/g, "%27");
   return `https://wa.me/${FACTS.whatsappNumber}?text=${text}`;
 }
