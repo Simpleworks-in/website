@@ -94,7 +94,7 @@ const serviceSchema = {
       "@type": "Offer",
       name: "The Simple Counsel",
       description:
-        "In person in Bangalore. Two full days a month at your office, WhatsApp access and a quarterly review with the leadership team. Three-month minimum. Paid at the end of each month.",
+        "In person in Bangalore. Two days a month at your office, WhatsApp access and a quarterly review with the leadership team. Three-month minimum. Paid at the end of each month.",
       priceSpecification: {
         "@type": "UnitPriceSpecification",
         price: String(PRICES.counsel),

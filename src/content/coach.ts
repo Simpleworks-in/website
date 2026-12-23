@@ -128,7 +128,7 @@ export const WAYS = {
   eyebrow: "How we meet",
   heading: { text: "Two ways to work with me.", red: "Always one to one." },
   programmes: [
-    { where: "In person, in Bangalore", name: "Simple Counsel", text: "I come to your office and spend the day with you and your team.", large: "Two full days a month", under: "at your office", ticks: ["WhatsApp me between visits", "A leadership review every quarter", "Three-month minimum, paid at the end of each month"] },
+    { where: "In person, in Bangalore", name: "Simple Counsel", text: "I come to your office and spend the day with you and your team.", large: "Two days a month", under: "at your office", ticks: ["WhatsApp me between visits", "A leadership review every quarter", "Three-month minimum, paid at the end of each month"] },
     { where: "Online, anywhere in India", name: "Simple Advisory", text: "For owners outside Bangalore. We meet online and work through what is next.", large: "Two sessions a month", under: "90 minutes each", ticks: ["One to one, always with me", "We check what got done since last time", "Three-month minimum, paid at the end of each month"] },
   ],
   promise: {
