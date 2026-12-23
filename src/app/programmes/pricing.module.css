@@ -1,0 +1,114 @@
+/* /programmes, from pricing-page-reference.html. Headings, eyebrows, links and
+   the contact box come from app/home.module.css. */
+.big { font-size: 18px; line-height: 1.7; color: var(--mid); max-width: 680px; margin-top: 18px; }
+
+/* Fees and price cards */
+.top h1 { font-size: 14px; line-height: 1.6; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: rgb(102 102 102); }
+.hl { font-size: 38px; line-height: 1.1; font-weight: 700; letter-spacing: -0.01em; margin-top: 14px; text-wrap: balance; }
+.top .big { margin-top: 14px; }
+.price4 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px 20px; margin-top: 34px; }
+.grp { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.grp > h2 { font-size: 26px; line-height: 1.25; font-weight: 700; padding-bottom: 10px; border-bottom: 2px solid var(--text); }
+.grp > h2 span { display: block; font-size: 17px; font-weight: 400; color: var(--mid); margin-top: 2px; }
+.pc { border: 1px solid rgb(201 201 201); padding: 22px 20px 20px; display: flex; flex-direction: column; min-width: 0; }
+.pc.first { border: 2px solid var(--red); }
+.tag { font-size: 15px; font-weight: 700; color: var(--red); min-height: 24px; line-height: 24px; }
+.pc .hd3 h3 { font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; margin-top: 4px; }
+.wh { font-size: 15px; line-height: 1.5; color: rgb(89 89 89); margin-top: 4px; }
+.nm { font-size: 18px; line-height: 1.4; color: var(--text); margin-top: 14px; text-wrap: balance; }
+.sw { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--text); margin-top: 12px; }
+.sw button { min-height: 44px; font-family: inherit; font-size: 15px; background: var(--bg); color: var(--text); cursor: pointer; }
+.sw button[aria-pressed="true"] { background: rgb(237 28 36 / 0.08); box-shadow: inset 0 0 0 2px var(--red); font-weight: 700; }
+.sw button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.amt { font-size: 38px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: lining-nums; margin-top: 20px; white-space: nowrap; }
+.amt small { font-size: 16px; font-weight: 400; letter-spacing: 0; color: var(--mid); }
+.pay { font-size: 15px; line-height: 1.5; color: rgb(89 89 89); margin-top: 10px; }
+.pc > a { display: flex; justify-content: center; width: 100%; min-height: 50px; margin-top: 18px; border-width: 1.5px; font-size: 16px; }
+.ticks { list-style: none; margin-top: 16px; border-top: 0.5px solid rgb(201 201 201); padding-top: 10px; }
+.ticks li { position: relative; padding: 7px 0 7px 26px; font-size: 16px; line-height: 1.5; color: var(--text); }
+.ticks li::before { content: ""; position: absolute; left: 3px; top: 12px; width: 6px; height: 11px; border: solid var(--text); border-width: 0 1.5px 1.5px 0; transform: rotate(42deg); }
+.more { margin-top: auto; padding-top: 14px; }
+.more a { color: var(--red); font-size: 16px; }
+.more a:hover { text-decoration: underline; }
+.pc .off { display: none; }
+
+.cus { border: 1px solid rgb(201 201 201); padding: 22px 20px; margin-top: 20px; display: flex; flex-direction: column; gap: 18px; scroll-margin-top: 90px; }
+.cus div h3 { font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; font-weight: 700; }
+.cus div p { font-size: 17px; line-height: 1.6; color: var(--mid); max-width: 720px; margin-top: 8px; }
+.cus > a { display: flex; justify-content: center; min-height: 50px; border-width: 1.5px; font-size: 16px; }
+
+.terms { list-style: none; margin-top: 28px; padding-top: 20px; border-top: 0.5px solid rgb(201 201 201); display: grid; gap: 10px 28px; font-size: 16px; line-height: 1.5; }
+.terms li { display: flex; gap: 9px; align-items: flex-start; }
+.terms svg { width: 18px; height: 18px; color: var(--red); flex: none; margin-top: 3px; }
+.travel { font-size: 16px; line-height: 1.6; color: var(--mid); margin-top: 20px; max-width: 760px; }
+
+/* What each programme covers */
+.cov { border: 1px solid rgb(201 201 201); padding: 26px 22px; margin-top: 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; scroll-margin-top: 90px; }
+.big + .cov { margin-top: 34px; }
+.cov > div > h3 { font-size: 26px; line-height: 1.25; }
+.line { font-size: 17px; line-height: 1.6; color: var(--mid); max-width: 640px; margin-top: 8px; }
+.fee { font-weight: 700; font-size: 17px; line-height: 1.5; margin-top: 14px; }
+.lnk { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 14px; }
+.cov dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 32px; }
+.cov dl > div { border-top: 0.5px solid rgb(201 201 201); padding: 16px 0; }
+.cov dt { font-size: 15px; font-weight: 700; color: var(--red); }
+.cov dd { margin-top: 6px; font-size: 16px; line-height: 1.6; color: var(--mid); }
+.cov dl > div:nth-child(2) dd { color: var(--text); font-weight: 700; }
+.cov dl > div:nth-child(4) dt { color: rgb(89 89 89); }
+
+/* Is it worth it? */
+.sum { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 34px; }
+.bx { border: 1px solid rgb(201 201 201); padding: 26px 22px; }
+.sum .bx h3 { font-size: 22px; }
+.ask { list-style: none; margin-top: 16px; }
+.ask li { border-top: 0.5px solid rgb(201 201 201); padding: 14px 0; font-size: 17px; line-height: 1.5; }
+.calc { margin-top: 16px; }
+.calc div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; border-top: 0.5px solid rgb(201 201 201); padding: 14px 0; font-size: 17px; line-height: 1.5; }
+.calc dt { color: var(--mid); }
+.calc dd { font-weight: 700; }
+.calc div:last-child dd { font-size: 30px; line-height: 1.1; color: var(--red); }
+.honest { font-size: 21px; line-height: 1.5; border-left: 2px solid var(--red); padding-left: 22px; margin-top: 30px; max-width: 760px; }
+
+/* How to start */
+.start { max-width: 760px; margin-top: 36px; }
+.start > p:first-child { margin-top: 0; }
+
+@media (min-width: 640px) {
+  .grp { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grp > h2 { grid-column: 1 / -1; }
+  .terms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cov dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) {
+  .tag:empty { display: none; }
+  .pc .hd3 h3 { margin-top: 0; }
+}
+@media (min-width: 768px) {
+  .hl { font-size: 52px; }
+  .cov { padding: 32px 34px; }
+  .sum { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bx { padding: 32px 34px; }
+  .cus { flex-direction: row; align-items: center; justify-content: space-between; gap: 40px; }
+  .cus > a { flex: none; width: 256px; }
+}
+@media (min-width: 1000px) {
+  .cov { grid-template-columns: minmax(0, 290px) minmax(0, 1fr); gap: 48px; }
+  .cov dl > div:nth-child(-n + 2) { border-top: 0; padding-top: 4px; }
+}
+@media (min-width: 1200px) {
+  /* Four across, with prices, buttons and ticks lined up across the cards. */
+  .price4 { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(10, auto); row-gap: 0; }
+  .grp { grid-column: span 2; grid-row: 1 / -1; grid-template-columns: subgrid; grid-template-rows: subgrid; row-gap: 0; }
+  .grp > h2 { margin-bottom: 18px; }
+  .pc { grid-row: 2 / -1; display: grid; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+  .pc > * { min-width: 0; }
+  .pc .hd3 { grid-row: 2; }
+  .pc .nm { grid-row: 3; }
+  .pc .sw { grid-row: 4; }
+  .pc .amt { grid-row: 5; }
+  .pc .pay { grid-row: 6; }
+  .pc > a { grid-row: 7; }
+  .pc .ticks { grid-row: 8; }
+  .pc .more { grid-row: 9; align-self: end; }
+  .terms { display: flex; flex-wrap: wrap; justify-content: space-between; }
+}

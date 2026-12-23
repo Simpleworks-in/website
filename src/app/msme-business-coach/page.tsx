@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { FACTS } from "../../../content/facts";
 import { whatsappPageName } from "@/lib/whatsapp";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import StoryBoxes from "@/components/StoryBoxes";
+import FaqList from "@/components/FaqList";
+import ContactWays from "@/components/ContactWays";
 import { PRICES } from "@/lib/programmes";
 import { coachFaqIds, getFaqs } from "@/lib/faqs";
 import { SHARE_IMAGE } from "@/lib/share-image";
@@ -133,10 +134,6 @@ function Title({ eyebrow, heading, breakLine }: { eyebrow: string; heading: RedH
       </h2>
     </>
   );
-}
-
-function escapeHtml(text: string) {
-  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 export default function MsmeBusinessCoachPage() {
@@ -450,22 +447,7 @@ export default function MsmeBusinessCoachPage() {
             {FAQ.heading.text} <span className="text-red">{FAQ.heading.red}</span>
           </h2>
         </div>
-        <div className="max-w-[900px] border-b-[0.5px] border-rule">
-          {FAQS.map((item, i) => (
-            <details key={item.id} open={i === 0} className="faq-item border-t-[0.5px] border-rule">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-[22px] [&::-webkit-details-marker]:hidden">
-                <h3 className="text-[18px] md:text-[20px] font-bold leading-[1.4] text-ink">{item.q}</h3>
-                <span aria-hidden="true" className="faq-pm flex-shrink-0 text-[26px] leading-none text-red transition-transform duration-200">
-                  +
-                </span>
-              </summary>
-              <div
-                className="text-[16px] md:text-[17px] leading-[1.78] text-mid pb-[26px] max-w-[760px] [&_a]:text-red [&_a]:underline hover:[&_a]:no-underline"
-                dangerouslySetInnerHTML={{ __html: item.aHtml ?? `<p>${escapeHtml(item.a)}</p>` }}
-              />
-            </details>
-          ))}
-        </div>
+        <FaqList items={FAQS} />
         <Link href={FAQ.allLink.href} className="text-red hover:underline w-fit inline-block mt-8">
           {FAQ.allLink.label} &rarr;
         </Link>
@@ -479,30 +461,7 @@ export default function MsmeBusinessCoachPage() {
             <h3>{BOOK.title}</h3>
             <p>{BOOK.text}</p>
             <WhatsAppButton pageName={WA_PAGE} dataCta="final-cta" message={BOOK.message} large />
-            <dl className={s.ways}>
-              <div>
-                <dt>{BOOK.calendar.term}</dt>
-                <dd>
-                  <a href={BOOK.calendar.href} data-cta="contact-calendar" target="_blank" rel="noopener noreferrer">
-                    {BOOK.calendar.label} &rarr;
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt>{BOOK.callTerm}</dt>
-                <dd>
-                  <a href={`tel:${FACTS.phone.replace(/\s/g, "")}`}>{FACTS.phone}</a>
-                </dd>
-              </div>
-              <div>
-                <dt>{BOOK.emailTerm}</dt>
-                <dd>
-                  <a href={`mailto:${FACTS.email}`} data-cta="contact-email">
-                    {FACTS.email}
-                  </a>
-                </dd>
-              </div>
-            </dl>
+            <ContactWays calendar={BOOK.calendar} callTerm={BOOK.callTerm} emailTerm={BOOK.emailTerm} />
           </div>
           <div className={s.cbox}>
             <h3>{BOOK.nextTitle}</h3>
