@@ -346,9 +346,14 @@ export default function FourPFrameworkPage() {
         <HowToStart copy={BOOK} pageName={WA_PAGE} />
         <p className={c.also}>
           {MORE.text}
-          <Link href={MORE.link.href} className={s.lk}>
-            {MORE.link.label}
-          </Link>
+          {MORE.links.map((link, i) => (
+            <span key={link.href}>
+              {i > 0 && (i === MORE.links.length - 1 ? " and " : ", ")}
+              <Link href={link.href} className={s.lk}>
+                {link.label}
+              </Link>
+            </span>
+          ))}
         </p>
       </section>
 

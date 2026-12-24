@@ -238,8 +238,19 @@ export const BOOK: HowToStartCopy = {
 
 export const MORE = {
   text: "Want to read more? ",
-  link: {
-    label: "The longer article on the 4P Framework",
-    href: "/blog/business-strategy-consulting-for-indian-msm-es-how-the-simpleworks-4-p-framework-turns-problems-into-plans",
-  },
+  // The page joins these as "one, two and three".
+  links: [
+    {
+      label: "The longer article on the 4P Framework",
+      href: "/blog/business-strategy-consulting-for-indian-msm-es-how-the-simpleworks-4-p-framework-turns-problems-into-plans",
+    },
+    {
+      label: "how to grow your MSME",
+      href: "/blog/how-to-grow-your-msme-stop-adding-start-removing-the-constraint-holding-you-back",
+    },
+    {
+      label: "what a business turnaround looks like",
+      href: "/blog/what-a-business-turnaround-actually-looks-like-an-indian-msme-case-study",
+    },
+  ],
 };
