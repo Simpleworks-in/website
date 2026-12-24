@@ -11,6 +11,7 @@ const PAGE_NAMES: Record<string, string> = {
   "/services/okr-consulting": "OKR consulting",
   "/msme-business-coach": "business coach",
   "/services/small-business-consulting": "small business",
+  "/services/family-business-consulting": "family business",
   "/client-success-stories": "client stories",
   "/startup-mentor-bengaluru": "startup mentor",
   "/tamil-nadu-msme-consultant": "Tamil Nadu",
@@ -21,6 +22,7 @@ const PAGE_NAMES: Record<string, string> = {
 // Pages whose message is not the usual "I think you can help" (24 Dec 2026).
 const PAGE_MESSAGES: Record<string, string> = {
   "startup mentor": "Hi Premraj, I'm on your website's startup mentor page. I want to start something new. Can we speak?",
+  "family business": "Hi Premraj, I'm on your website's family business page. My next generation is joining the business. Can we speak?",
 };
 
 /** The page name for a path, or null when the page has none. */

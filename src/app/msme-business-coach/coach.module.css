@@ -1,5 +1,5 @@
 /* Styles for /msme-business-coach, from coach-page-reference.html, some shared
-   with /startup-mentor-bengaluru (.big .scene .me .pic .facts .links .also). The
+   with the startup mentor and family business pages (.big .scene .me .pic .facts .links .also). The
    rest come from app/home.module.css. */
 .big { font-size: 18px; line-height: 1.7; color: var(--mid); max-width: 680px; margin-top: 18px; }
 .scene { font-size: 17px; line-height: 1.6; color: var(--mid); margin-top: 14px; }
