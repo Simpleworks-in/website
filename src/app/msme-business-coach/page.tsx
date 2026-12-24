@@ -305,13 +305,21 @@ export default function MsmeBusinessCoachPage() {
                 <p className={s.yg}>{ROADMAP.said}</p>
                 <p className={c.said}>{col.said}</p>
                 <p className={c.gap} />
-                <Link href={col.link.href} className={s.colLink}>
-                  {col.link.label} &rarr;
-                </Link>
+                {col.links.map((link) => (
+                  <Link key={link.href} href={link.href} className={s.colLink}>
+                    {link.label} &rarr;
+                  </Link>
+                ))}
               </div>
             ))}
           </div>
         </article>
+        <p className={c.also}>
+          {ROADMAP.over.text}
+          <Link href={ROADMAP.over.link.href} className={s.inline}>
+            {ROADMAP.over.link.label}
+          </Link>
+        </p>
       </section>
 
       {/* ── 6. BEEN TO A GROUP PROGRAMME? ── */}

@@ -16,6 +16,7 @@ const PAGE_NAMES: Record<string, string> = {
   "/client-success-stories": "client stories",
   "/startup-mentor-bengaluru": "startup mentor",
   "/tamil-nadu-msme-consultant": "Tamil Nadu",
+  "/4p-framework": "4P framework",
   "/about": "about",
   "/contact": "contact",
 };
@@ -24,6 +25,7 @@ const PAGE_NAMES: Record<string, string> = {
 const PAGE_MESSAGES: Record<string, string> = {
   "startup mentor": "Hi Premraj, I'm on your website's startup mentor page. I want to start something new. Can we speak?",
   "small business": "Hi Premraj, I'm on your website's small business page and I have one problem to solve. Can we speak?",
+  "4P framework": "Hi Premraj, I read your 4P framework page and I think you can help. Can we speak?",
   "family business": "Hi Premraj, I'm on your website's family business page. My next generation is joining the business. Can we speak?",
 };
 

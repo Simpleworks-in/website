@@ -76,10 +76,10 @@ export const SOLVE = {
     textAfter: ".",
     youGet: "You get",
     columns: [
-      { heading: "Direction", ask: "Where do growth and profit come from?", get: "A clear list of where growth and profit really come from.", link: { label: "Business strategy", href: "/services/msme-consulting" } },
-      { heading: "Customers", ask: "Who else can buy from us?", get: "New customers beyond the few you depend on.", link: { label: "Go-to-market", href: "/services/gtm-consulting" } },
-      { heading: "Follow-through", ask: "Who does what, by when?", get: "Decisions that move without you chasing them.", link: { label: "Execution", href: "/services/execution-consulting" } },
-      { heading: "Focus", ask: "What matters most this quarter?", get: "A team working on the same three things.", link: { label: "OKRs", href: "/services/okr-consulting" } },
+      { heading: "Plan", ask: "Where do growth and profit come from?", get: "A clear list of where growth and profit really come from.", links: [{ label: "Business strategy", href: "/services/msme-consulting" }, { label: "Quarterly goals", href: "/services/okr-consulting" }] },
+      { heading: "Pipeline", ask: "Who else can buy from us?", get: "New customers beyond the few you depend on.", links: [{ label: "Go-to-market", href: "/services/gtm-consulting" }] },
+      { heading: "People", ask: "Who does what, by when?", get: "Decisions that move without you chasing them.", links: [{ label: "Execution", href: "/services/execution-consulting" }] },
+      { heading: "Process", ask: "How does work move without me?", get: "A system that runs without you, written down.", links: [] },
     ],
   },
   time: {

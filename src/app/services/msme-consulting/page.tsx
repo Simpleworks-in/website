@@ -267,6 +267,13 @@ export default function MsmeConsultingPage() {
           ))}
         </div>
 
+        <p className={c.also}>
+          {HOW.over.text}
+          <Link href={HOW.over.link.href} className={s.inline}>
+            {HOW.over.link.label}
+          </Link>
+        </p>
+
         <h3 className={m.sub}>
           <span className={s.r}>{HOW.stepsHeading.red}</span> {HOW.stepsHeading.text}
         </h3>

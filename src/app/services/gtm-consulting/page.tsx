@@ -403,7 +403,7 @@ export default function GtmConsultingPage() {
           ))}
         </ol>
         <p className="mt-5 text-[14px] md:text-[15px] text-light">
-          Go-to-market is the second pillar of the Simpleworks Consulting{" "}
+          Go-to-market is the Pipeline part of the Simpleworks Consulting{" "}
           <Link href={FOUR_P_POST} className="text-red hover:underline">
             4P framework
           </Link>

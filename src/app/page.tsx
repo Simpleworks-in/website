@@ -260,9 +260,11 @@ export default async function HomePage() {
                 <p className={styles.ask}>{col.ask}</p>
                 <p className={styles.yg}>{fix.youGet}</p>
                 <p className={styles.yo}>{col.get}</p>
-                <Link href={col.link.href} className={styles.colLink}>
-                  {col.link.label} &rarr;
-                </Link>
+                {col.links.map((link) => (
+                  <Link key={link.href} href={link.href} className={styles.colLink}>
+                    {link.label} &rarr;
+                  </Link>
+                ))}
               </div>
             ))}
           </div>

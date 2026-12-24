@@ -4,6 +4,7 @@
 // you" promise appears on this page only.
 import { FACTS } from "../../content/facts";
 import type { HowToStartCopy } from "@/components/HowToStart";
+import { OVER_ALL_FOUR } from "@/content/four-p";
 import { HOME_STORIES } from "@/content/home";
 
 export const HERO = {
@@ -86,11 +87,12 @@ export const ROADMAP = {
   workOut: "What we work out",
   said: "If you said",
   columns: [
-    { heading: "Direction", question: "Where should this business go?", work: "Three or four priorities for the year, chosen from where you really make money.", said: "“I am not clear what to do next.”", link: { label: "Business strategy", href: "/services/msme-consulting" } },
-    { heading: "Customers", question: "Where will growth come from?", work: "The right customers, products and channels, beyond the few you depend on.", said: "“Sales have stopped growing.”", link: { label: "Go-to-market", href: "/services/gtm-consulting" } },
-    { heading: "Follow-through", question: "How do I get my team to deliver?", work: "An owner for every task, simple systems, and a check every week.", said: "“My managers don’t take ownership.” “Things don’t get done.” “Nothing is written down.”", link: { label: "Execution", href: "/services/execution-consulting" } },
-    { heading: "Focus", question: "Where should our time go?", work: "A few goals each quarter. And for you: what to keep, hand over and stop.", said: "“My whole day goes in firefighting.”", link: { label: "OKRs", href: "/services/okr-consulting" } },
+    { heading: "Plan", question: "Where should this business go?", work: "Three or four priorities for the year, chosen from where you really make money.", said: "“I am not clear what to do next.”", links: [{ label: "Business strategy", href: "/services/msme-consulting" }, { label: "Quarterly goals", href: "/services/okr-consulting" }] },
+    { heading: "Pipeline", question: "Where will growth come from?", work: "The right customers, products and channels, beyond the few you depend on.", said: "“Sales have stopped growing.”", links: [{ label: "Go-to-market", href: "/services/gtm-consulting" }] },
+    { heading: "People", question: "How do I get my team to deliver?", work: "An owner and a date for every task, and a check every week.", said: "“My managers don’t take ownership.” “Things don’t get done.”", links: [{ label: "Execution", href: "/services/execution-consulting" }] },
+    { heading: "Process", question: "How does work move without me?", work: "How the work is done and who decides what, written down with limits.", said: "“Nothing is written down.” “My whole day goes in firefighting.”", links: [] },
   ],
+  over: OVER_ALL_FOUR,
 };
 
 export const BESIDE = {
@@ -110,14 +112,14 @@ export const BESIDE = {
 export const YEAR = {
   eyebrow: "Not a quick fix",
   heading: { text: "What a year together", red: "looks like." },
-  lead: "One question leads at a time, so you never face all four at once. Here is how the year could run if yours is Direction.",
+  lead: "One question leads at a time, so you never face all four at once. Here is how the year could run if yours is Plan.",
   title: "Your year: an example plan",
   headers: ["When", "The question that leads", "What we do together", "What we aim to have in place"],
   rows: [
-    { when: "Months 1 to 3", lead: "Direction", question: "Where should this business go?", work: "Look at your customers, products and margins. Decide what to push and what to stop.", aim: "Three or four priorities you and your team agree on" },
-    { when: "Months 4 to 6", lead: "Customers", question: "Where will growth come from?", work: "List new buyers, open another route to market, and start selling to them.", aim: "New customers in the pipeline, beyond the usual few" },
-    { when: "Months 7 to 9", lead: "Follow-through", question: "How do I get my team to deliver?", work: "Name an owner for every task. Write down how the work gets done. Review it weekly.", aim: "Managers who run the weekly review themselves" },
-    { when: "Months 10 to 12", lead: "Focus", question: "Where should our time go?", work: "Set a few goals for the quarter. Move the decisions your team can now take off your desk.", aim: "More of your week for growing the business, and less need for me" },
+    { when: "Months 1 to 3", lead: "Plan", question: "Where should this business go?", work: "Look at your customers, products and margins. Decide what to push and what to stop.", aim: "Three or four priorities you and your team agree on" },
+    { when: "Months 4 to 6", lead: "Pipeline", question: "Where will growth come from?", work: "List new buyers, open another route to market, and start selling to them.", aim: "New customers in the pipeline, beyond the usual few" },
+    { when: "Months 7 to 9", lead: "People", question: "How do I get my team to deliver?", work: "Name an owner and a date for every task. Review it weekly.", aim: "Managers who run the weekly review themselves" },
+    { when: "Months 10 to 12", lead: "Process", question: "How does work move without me?", work: "Write down how the work gets done and who decides what. Move the decisions your team can now take off your desk.", aim: "More of your week for growing the business, and less need for me" },
   ],
   tabs: ["Year plan", "This quarter", "Weekly review"],
   note: "An example, not a client’s plan. If you are stuck on another question, the year starts there.",

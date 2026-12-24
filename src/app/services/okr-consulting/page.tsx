@@ -214,7 +214,7 @@ const FIT = {
   heading: { text: "OKRs are one part of", red: "strategy implementation." },
   yes: {
     label: "What you get: OKRs inside execution",
-    text: "OKRs sit alongside the review rhythm and clear ownership that turn a plan into results. OKRs are the fourth pillar of the Simpleworks Consulting 4P framework. They run inside the weekly execution review, not as a separate project.",
+    text: "OKRs sit alongside the review rhythm and clear ownership that turn a plan into results. OKRs belong to Plan, the first part of the Simpleworks Consulting 4P framework. They run inside the weekly execution review, not as a separate project.",
     link: { label: "See strategy implementation", href: "/services/execution-consulting" },
   },
   no: {

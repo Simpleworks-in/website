@@ -4,6 +4,7 @@
 // Rules: no programme prices on this page, and never name either client in STORY.
 import type { HowToStartCopy } from "@/components/HowToStart";
 import { FACTS } from "../../content/facts";
+import { OVER_ALL_FOUR } from "@/content/four-p";
 
 export const HERO = {
   h1: "MSME Strategy Consultant in Bangalore & India",
@@ -28,7 +29,7 @@ export const PROBLEMS = [
     quote: "Sales have stopped growing.",
     text: "Everyone is busy, but last year’s numbers are this year’s numbers.",
     ask: "Which customers bought less from you this year, and do you know why?",
-    area: "Customers",
+    area: "Pipeline",
     start: "We look at who buys from you today, and find where the next customers will come from.",
   },
   {
@@ -36,7 +37,7 @@ export const PROBLEMS = [
     quote: "We sell more but earn less.",
     text: "Costs and discounts rise faster than the money coming in.",
     ask: "Which customer looks big in sales, but leaves you very little at the end of the month?",
-    area: "Direction",
+    area: "Plan",
     start: "We find out which customers and products really make you money, and which don’t.",
   },
   {
@@ -44,7 +45,7 @@ export const PROBLEMS = [
     quote: "The market has changed on us.",
     text: "Customers or competitors have moved, and the old way isn’t working.",
     ask: "What did a customer tell you this year that you had never heard before?",
-    area: "Direction",
+    area: "Plan",
     start: "We look at what has changed, and choose the three or four things to do about it.",
   },
   {
@@ -52,7 +53,7 @@ export const PROBLEMS = [
     quote: "Every decision comes to me.",
     text: "You can’t step away for a week.",
     ask: "What did your team ask you this week that they could have decided themselves?",
-    area: "Focus",
+    area: "Process",
     start: "We list the decisions you take, and agree which ones your team can take without you.",
   },
   {
@@ -60,7 +61,7 @@ export const PROBLEMS = [
     quote: "The business depends on me.",
     text: "If you stepped back, it would slow down or stop.",
     ask: "If you were away for two weeks, what would stop first?",
-    area: "Follow-through",
+    area: "People",
     start: "We write down how the work gets done and who owns it, so it runs when you are away.",
   },
   {
@@ -68,7 +69,7 @@ export const PROBLEMS = [
     quote: "I have plans, but things don’t get done.",
     text: "Everyone agrees in the meeting. Then nothing moves.",
     ask: "What did you decide three months ago that has still not moved?",
-    area: "Follow-through",
+    area: "People",
     start: "We put one name against every task, and check it every week.",
   },
 ];
@@ -148,9 +149,9 @@ export const HOW = {
     {
       title: STALLED,
       areas: [
-        { name: "Direction", text: "Three or four priorities for the year, chosen from where you really make money.", problems: [1, 2], link: null },
+        { name: "Plan", text: "Three or four priorities for the year, chosen from where you really make money.", problems: [1, 2], link: { label: "Quarterly goals", href: "/services/okr-consulting" } },
         {
-          name: "Customers",
+          name: "Pipeline",
           text: "The right customers, products and channels, beyond the few you depend on.",
           problems: [0],
           link: { label: "Sales and distribution", href: "/services/gtm-consulting" },
@@ -161,20 +162,21 @@ export const HOW = {
       title: DEPENDS,
       areas: [
         {
-          name: "Follow-through",
-          text: "One owner for every task, simple systems, and a check every week.",
+          name: "People",
+          text: "One owner and one date for every task, and a check every week.",
           problems: [4, 5],
           link: { label: "Getting plans done", href: "/services/execution-consulting" },
         },
         {
-          name: "Focus",
-          text: "A few goals each quarter, and what you should keep, hand over and stop.",
+          name: "Process",
+          text: "How the work is done and who decides what, written down with limits.",
           problems: [3],
-          link: { label: "Quarterly goals", href: "/services/okr-consulting" },
+          link: null,
         },
       ],
     },
   ],
+  over: OVER_ALL_FOUR,
   stepsHeading: { red: "Small first step.", text: "You decide if there is a second." },
   steps: [
     {

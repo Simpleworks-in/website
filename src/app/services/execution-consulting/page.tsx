@@ -13,7 +13,7 @@ const WA_PAGE = whatsappPageName("/services/execution-consulting");
 // /services/execution-consulting, redesigned 24 Nov 2026
 // (execution-consulting-page-audit.md plus Premraj's decisions). Same
 // blueprint as the MSME and GTM pages. The 4P framework is the only method
-// name: execution enablement is its third pillar, OKRs its fourth (own page).
+// name: execution enablement is its People part, OKRs belong to Plan (own page).
 
 const TITLE = "Strategy Implementation Consultant in India | Simpleworks Consulting";
 const DESCRIPTION =
@@ -135,7 +135,7 @@ const COVERS = {
     },
   ],
   okr: {
-    lead: "Setting the quarter’s goals is the fourth pillar, and it runs inside this same weekly review.",
+    lead: "Setting the quarter’s goals belongs to Plan, and it runs inside this same weekly review.",
     link: { label: "See how OKRs work", href: "/services/okr-consulting" },
   },
 };
@@ -368,17 +368,17 @@ export default function ExecutionConsultingPage() {
         </div>
       </section>
 
-      {/* ── 4. WHAT STRATEGY IMPLEMENTATION COVERS ── third pillar of the 4P framework. */}
+      {/* ── 4. WHAT STRATEGY IMPLEMENTATION COVERS ── the People part of the 4P framework. */}
       <section className={SECTION}>
         <div className={HEADER}>
           <p className={EYEBROW}>{COVERS.eyebrow}</p>
           <Heading heading={COVERS.heading} />
           <p className={`${BODY} max-w-[680px] mt-4 md:mt-5`}>
-            Execution enablement is the third pillar of the Simpleworks Consulting{" "}
+            Execution enablement is the People part of the Simpleworks Consulting{" "}
             <Link href={FOUR_P_POST} className="text-red hover:underline">
               4P framework
             </Link>
-            : business strategy, go-to-market, execution enablement and OKRs.
+            : Plan, Pipeline, People and Process.
           </p>
         </div>
         <ol>
