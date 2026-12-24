@@ -10,6 +10,7 @@ const PAGE_NAMES: Record<string, string> = {
   "/services": "services",
   "/services/okr-consulting": "OKR consulting",
   "/msme-business-coach": "business coach",
+  "/services/msme-consulting": "MSME consulting",
   "/services/small-business-consulting": "small business",
   "/services/family-business-consulting": "family business",
   "/client-success-stories": "client stories",

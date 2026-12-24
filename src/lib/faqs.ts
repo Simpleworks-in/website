@@ -130,35 +130,30 @@ const LIBRARY = [
   ),
   // ── /services/msme-consulting ──
   {
-    id: "msme-what-strategy-consultant-does",
-    q: "What does an MSME strategy consultant actually do?",
-    a: "We work out where your next growth will come from, agree the few priorities that matter, and help your team carry them out. You keep running the business; we help you decide and follow through.",
+    id: "msme-my-size",
+    q: "You come from large companies. Will you understand a business my size?",
+    a: "Yes. For the last 10 years I have worked inside MSMEs, as a co-founder and on a management team. Before that, I coached around 3,000 MSME dealers and distributors, many of them family businesses. I know what it is like when money, time and people are short.",
   },
-  {
-    id: "msme-manufacturing",
-    q: "Do you work with manufacturing businesses?",
-    a: "Yes. Many MSMEs are manufacturers, and we work on the business side: strategy, pricing, sales and distribution, and execution. We don’t run or redesign your shop floor or production line. If that is what you need, we will tell you on the first call.",
-  },
+  rich(
+    "msme-consultant-or-coach",
+    "Do I need a consultant or a coach?",
+    `<p>A consultant if you have one problem to fix, with an end date. A coach if you want someone experienced beside you through the year. I do both, so I will tell you which one fits. See <a href="/msme-business-coach">MSME business coach</a>.</p>`,
+  ),
   {
     id: "msme-location",
-    q: "Do you work only in Bangalore?",
-    a: "We are based in Bangalore and work with owners across India. The Simple Diagnostic can run in person or online, and the Simple Advisory is fully online, so both suit owners anywhere in India. The Simple Reset and the Simple Counsel are in person, so they suit owners in Bangalore or able to meet there regularly.",
+    q: "I am not in Bangalore. Can we still work together?",
+    a: "Yes. The Simple Diagnostic can run online, anywhere in India. The Simple Reset needs me at your office every week, so it suits owners in Bangalore.",
   },
-  rich(
-    "msme-duration-cost",
-    "How long does an engagement take, and what does it cost?",
-    `<p>That depends on the programme. Each one has a fixed fee, so you know the cost before you start. Most owners begin with a Simple Diagnostic.</p><p><a href="https://www.simpleworks.in/programmes">See all programmes and fees →</a></p>`,
-  ),
   {
-    id: "msme-vs-large-firm",
-    q: "How is this different from a large consulting firm?",
-    a: "You work with Premraj himself, not a team of juniors. There are no long reports for the shelf: we agree a short plan and check that it gets done.",
+    id: "msme-what-strategy-consultant-does",
+    q: "What does an MSME strategy consultant do?",
+    a: "I find what is holding the business back, agree with you the few things that matter most, and work with your team to get them done. You keep running the business.",
   },
-  rich(
-    "msme-right-fit",
-    "Is my business right for this?",
-    `<p>We work with founder-led businesses that are ready to move. If you run a very small business, see our <a href="https://www.simpleworks.in/services/small-business-consulting">page for small business owners</a>.</p>`,
-  ),
+  {
+    id: "msme-just-a-report",
+    q: "Will I just get a report?",
+    a: "No. You get a short written brief that says what is wrong and what to do first. If you want help putting it in place, I work on it with your team.",
+  },
   // ── /services/gtm-consulting ──
   {
     id: "gtm-find-distributors",
@@ -395,14 +390,13 @@ export const hubFaqIds = [
   "getting-started-hub",
 ] as const satisfies readonly FaqId[];
 
-/** /services/msme-consulting's six, in display order. */
+/** /services/msme-consulting's five, in display order. */
 export const msmeFaqIds = [
-  "msme-what-strategy-consultant-does",
-  "msme-manufacturing",
+  "msme-my-size",
+  "msme-consultant-or-coach",
   "msme-location",
-  "msme-duration-cost",
-  "msme-vs-large-firm",
-  "msme-right-fit",
+  "msme-what-strategy-consultant-does",
+  "msme-just-a-report",
 ] as const satisfies readonly FaqId[];
 
 /** /services/gtm-consulting's six, in display order. */

@@ -8,10 +8,12 @@ import { FACTS } from "../../content/facts";
 import s from "@/app/home.module.css";
 import h from "./HowToStart.module.css";
 
-// "How to start" on the homepage, coach, startup mentor and family business pages
+// "How to start" on the homepage, coach, startup mentor, family business and MSME
+// consulting pages
 // (handover, 24 Dec 2026). The reader taps a choice and its words go into the
 // WhatsApp message, on the page and in the button's link. Nothing is sent or
 // stored by the site. The page supplies the <section> and all page-specific text.
+// Pass `selected` and `onSelect` when the page keeps the choice itself.
 export type HowToStartCopy = {
   eyebrow: string;
   heading: { text: string; red: string };
@@ -51,14 +53,31 @@ function LineIcon({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function HowToStart({ copy, pageName }: { copy: HowToStartCopy; pageName: string | null }) {
-  const [words, setWords] = useState(copy.startingWords);
+export default function HowToStart({
+  copy,
+  pageName,
+  selected,
+  onSelect,
+}: {
+  copy: HowToStartCopy;
+  pageName: string | null;
+  /** Position in copy.choices, or null for none. */
+  selected?: number | null;
+  onSelect?: (index: number) => void;
+}) {
+  const [own, setOwn] = useState<number | null>(null);
+  const shared = selected !== undefined;
+  const chosen = shared ? selected : own;
+  const choose = onSelect ?? setOwn;
+  const words = chosen === null ? copy.startingWords : copy.choices[chosen].words;
   const fieldset = useRef<HTMLFieldSetElement>(null);
 
   // A choice tapped before the page's JavaScript was ready.
   useEffect(() => {
-    const early = fieldset.current?.querySelector<HTMLInputElement>("input:checked");
-    if (early) setWords(early.value);
+    const inputs = [...(fieldset.current?.querySelectorAll<HTMLInputElement>("input") ?? [])];
+    const early = inputs.findIndex((input) => input.checked);
+    if (early >= 0) choose(early);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const { before, after } = copy.message;
@@ -74,14 +93,15 @@ export default function HowToStart({ copy, pageName }: { copy: HowToStartCopy; p
         <fieldset ref={fieldset}>
           <legend>{copy.ask}</legend>
           <div className={h.opts}>
-            {copy.choices.map((choice) => (
+            {copy.choices.map((choice, i) => (
               <label key={choice.label}>
                 <input
                   type="radio"
                   name="topic"
                   value={choice.words}
                   autoComplete="off"
-                  onChange={() => setWords(choice.words)}
+                  checked={shared ? chosen === i : undefined}
+                  onChange={() => choose(i)}
                 />
                 <span>{choice.label}</span>
               </label>
