@@ -181,6 +181,14 @@ export default function Footer() {
           </li>
           <li>
             <Link
+              href="/4p-framework"
+              className="text-xs tracking-wide-3 text-mid transition-colors hover:text-red"
+            >
+              4P Framework
+            </Link>
+          </li>
+          <li>
+            <Link
               href="/programmes"
               className="text-xs tracking-wide-3 text-mid transition-colors hover:text-red"
             >
