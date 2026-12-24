@@ -283,6 +283,7 @@ const DEEPER = {
     { title: "MSME Consulting: Why a Focused Firm Delivers More Than a Full-Service One", href: "/blog/msme-consulting-why-a-focused-firm-delivers-more-than-a-full-service-one" },
     { title: "Who Is Your Customer, Really?", href: "/blog/who-is-your-customer-really" },
     { title: "OKR Consulting for Indian MSMEs: Why Less Is More", href: "/blog/okr-consulting-for-indian-msm-es-why-less-is-more" },
+    { title: "OKR for Small Business India: Why You Probably Need KPIs First", href: "/blog/okr-for-small-business-india-why-you-probably-need-kp-is-first" },
   ],
 };
 
@@ -693,7 +694,7 @@ export default function OkrConsultingPage() {
         </div>
       </section>
 
-      {/* ── 14. GOING DEEPER ── the four existing posts. */}
+      {/* ── 14. GOING DEEPER ── existing posts. */}
       <section className="reveal border-t-[0.5px] border-rule px-6 py-10 md:pr-[60px] md:pl-[132px]">
         <p className={`${LABEL} mb-4`}>{DEEPER.eyebrow}</p>
         <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-3 max-w-[1000px]">

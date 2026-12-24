@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import FaqList from "@/components/FaqList";
@@ -290,10 +291,14 @@ export default function FamilyBusinessConsultingPage() {
           .
           <br />
           {BELOW.also}
-          <Link href={BELOW.post.href} className={s.inline}>
-            {BELOW.post.label}
-          </Link>
-          .
+          {BELOW.posts.map((post) => (
+            <Fragment key={post.href}>
+              <Link href={post.href} className={s.inline}>
+                {post.label}
+              </Link>
+              {post.after}
+            </Fragment>
+          ))}
         </p>
       </section>
 

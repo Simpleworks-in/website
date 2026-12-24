@@ -129,8 +129,21 @@ export const BELOW = {
   fit: `I work with family businesses with ${FACTS.revenueRange} in revenue. Is your son or daughter starting something new instead? See `,
   startup: { label: "startup mentor", href: "/startup-mentor-bengaluru" },
   also: "Also read: ",
-  post: {
-    label: "5 hard questions before the next generation takes over",
-    href: "/blog/is-your-family-business-ready-for-the-next-generation-5-hard-questions-every-owner-must-answer",
-  },
+  posts: [
+    {
+      label: "5 hard questions before the next generation takes over",
+      href: "/blog/is-your-family-business-ready-for-the-next-generation-5-hard-questions-every-owner-must-answer",
+      after: ", ",
+    },
+    {
+      label: "how to prepare a second generation leader to take over",
+      href: "/blog/how-do-you-prepare-a-second-generation-leader-to-take-over-a-family-business-a-practical-succession-plan",
+      after: " and ",
+    },
+    {
+      label: "why family MSMEs must separate ownership from management",
+      href: "/blog/why-family-msm-es-must-separate-ownership-from-management-to-scale",
+      after: ".",
+    },
+  ],
 };
