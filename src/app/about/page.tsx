@@ -214,7 +214,7 @@ export default function AboutPage() {
       </div>
 
       {/* STORY */}
-      <section className="reveal flex flex-col md:grid md:grid-cols-[1fr_380px] items-start gap-12 md:gap-20 border-b-[0.5px] border-rule px-6 py-12 md:py-[88px] md:pl-[132px] md:pr-[60px]">
+      <section className="reveal flex flex-col lg:grid lg:grid-cols-[1fr_380px] items-start gap-12 lg:gap-20 border-b-[0.5px] border-rule px-6 py-12 md:py-[88px] md:pl-[132px] md:pr-[60px]">
         <div>
           <p className="mb-5 text-eyebrow-lg font-medium uppercase tracking-wide-5 text-light">
             The Story
@@ -280,7 +280,7 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="w-full md:w-[380px] md:sticky md:top-[100px] md:pt-[52px]">
+        <div className="w-full lg:w-[380px] lg:sticky lg:top-[100px] lg:pt-[52px]">
           <div className="border-l-[3px] border-red bg-warm py-7 pl-6 pr-7">
             <p className="mb-4 text-[17px] md:text-[18px] italic leading-[1.6] text-ink">
               &ldquo;What I bring is not a framework from a textbook. It&rsquo;s 39 years of real
