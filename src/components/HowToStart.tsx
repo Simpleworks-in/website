@@ -8,8 +8,8 @@ import { FACTS } from "../../content/facts";
 import s from "@/app/home.module.css";
 import h from "./HowToStart.module.css";
 
-// "How to start" on the homepage, coach, startup mentor, family business and MSME
-// consulting pages
+// "How to start" on the homepage, coach, startup mentor, family business, MSME
+// consulting and small business pages
 // (handover, 24 Dec 2026). The reader taps a choice and its words go into the
 // WhatsApp message, on the page and in the button's link. Nothing is sent or
 // stored by the site. The page supplies the <section> and all page-specific text.

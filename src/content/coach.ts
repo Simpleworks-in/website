@@ -38,7 +38,7 @@ export const SIGNS = {
     revenue: `${FACTS.revenueRange} revenue`,
     team: "20+ people",
     after: ". Smaller than that? See ",
-    link: { label: "small business coaching", href: "/services/small-business-consulting" },
+    link: { label: "small business consulting", href: "/services/small-business-consulting" },
   },
 };
 

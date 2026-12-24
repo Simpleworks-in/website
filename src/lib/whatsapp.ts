@@ -23,6 +23,7 @@ const PAGE_NAMES: Record<string, string> = {
 // Pages whose message is not the usual "I think you can help" (24 Dec 2026).
 const PAGE_MESSAGES: Record<string, string> = {
   "startup mentor": "Hi Premraj, I'm on your website's startup mentor page. I want to start something new. Can we speak?",
+  "small business": "Hi Premraj, I'm on your website's small business page and I have one problem to solve. Can we speak?",
   "family business": "Hi Premraj, I'm on your website's family business page. My next generation is joining the business. Can we speak?",
 };
 

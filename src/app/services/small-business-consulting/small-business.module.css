@@ -1,0 +1,72 @@
+/* Styles only /services/small-business-consulting needs, from small-business-page-reference.html.
+   The rest come from app/home.module.css, the coach page and the MSME consulting page. */
+
+/* Which one keeps coming back? One box, with the answer joined below it. */
+.six.six { grid-template-columns: minmax(0, 1fr); }
+.six.six legend { float: none; width: 1px; padding: 0; }
+.rows { display: grid; grid-template-columns: minmax(0, 1fr); }
+.six .rows label:first-child { border-top: 0; }
+.six .rows label > span { padding-right: 20px; }
+.six .rows label > span b { margin: 0; font-size: 20px; line-height: 1.35; }
+.find { border: 1px solid rgb(201 201 201); border-top: 0; padding: 26px 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px 48px; }
+.answer { font-size: 21px; line-height: 1.4; font-weight: 700; margin-top: 6px; text-wrap: balance; }
+.note { font-size: 17px; line-height: 1.6; color: var(--mid); margin-top: 6px; }
+
+/* The fee */
+.deal { display: grid; grid-template-columns: minmax(0, 1fr); border: 1px solid rgb(201 201 201); margin-top: 36px; }
+.deal > div { padding: 28px 24px; }
+.deal .cost { border-bottom: 1px solid rgb(201 201 201); display: flex; flex-direction: column; align-items: flex-start; }
+.deal .cost h3 { font-size: 22px; }
+.amount { font-size: 56px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: lining-nums; margin-top: 18px; }
+.deal .points { margin: 18px 0 24px; }
+.deal .points li { color: var(--text); }
+.deal .cost > a { margin-top: auto; }
+.deal ol { list-style: none; }
+.deal ol li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 28px; padding: 22px 0; border-top: 0.5px solid rgb(201 201 201); }
+.deal ol li:first-child { border-top: 0; padding-top: 0; }
+.deal ol li:last-child { padding-bottom: 0; }
+.deal ol b { font-size: 22px; line-height: 1.3; color: var(--red); }
+.deal ol h3 { font-size: 20px; line-height: 1.35; }
+.deal ol p { font-size: 17px; line-height: 1.6; color: var(--mid); margin-top: 4px; }
+.notYet.notYet { margin-top: 32px; }
+
+/* The written brief */
+.brief { display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px; margin-top: 36px; align-items: center; }
+.paper { border: 1px solid rgb(201 201 201); padding: 28px 24px; }
+.sheetTitle { font-size: 15px; color: rgb(102 102 102); padding-bottom: 16px; border-bottom: 2px solid var(--text); }
+.paper dl div { padding: 16px 0; border-bottom: 0.5px solid rgb(201 201 201); }
+.paper dl div:last-child { border: 0; padding-bottom: 0; }
+.paper dt { font-size: 15px; color: rgb(102 102 102); }
+.paper dd { margin-top: 4px; font-size: 17px; line-height: 1.55; }
+.paper .key dt { color: var(--red); font-weight: 700; }
+.paper .key dd { font-size: 20px; line-height: 1.4; font-weight: 700; }
+.gets { list-style: none; }
+.gets li { padding: 18px 0; border-top: 0.5px solid rgb(201 201 201); font-size: 17px; line-height: 1.6; color: var(--mid); }
+.gets li:first-child { border-top: 0; padding-top: 0; }
+.gets b { display: block; font-size: 20px; line-height: 1.35; color: var(--text); }
+
+/* One client story */
+.one { border: 1px solid rgb(201 201 201); padding: 28px 24px; margin-top: 36px; }
+.one .top h3 { font-size: 28px; line-height: 1.25; }
+.one .client { margin-top: 6px; color: var(--mid); font-size: 16px; }
+.top { display: flex; flex-direction: column-reverse; gap: 20px; }
+/* Crops the white space above and below the car. */
+.top img { width: 100%; max-width: 300px; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 58%; mix-blend-mode: multiply; }
+.one .columns { display: grid; grid-template-columns: minmax(0, 1fr); }
+
+@media (min-width: 768px) {
+  .rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .six .rows label:nth-child(2) { border-top: 0; }
+  .six .rows label:nth-child(2n) { border-left: 1px solid var(--rule); }
+  .find { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 32px 36px; }
+  .deal > div, .paper, .one { padding: 36px; }
+  .deal ol li { grid-template-columns: 130px minmax(0, 1fr); }
+  .top { flex-direction: row; align-items: center; justify-content: space-between; gap: 40px; }
+  .top img { width: 300px; flex: 0 0 auto; }
+  .one .columns { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 36px; margin-top: 28px; }
+}
+@media (min-width: 1000px) {
+  .deal { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); }
+  .deal .cost { border-bottom: 0; border-right: 1px solid rgb(201 201 201); }
+  .brief { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 64px; }
+}

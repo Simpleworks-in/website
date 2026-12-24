@@ -94,10 +94,10 @@ const AUDIENCES = {
       link: { label: "Explore MSME Consulting", href: "/services/msme-consulting" },
     },
     {
-      title: "Small Business Growth & Coaching",
-      text: "Owners of smaller businesses who want a working thinking partner, not just a coach on the side.",
+      title: "Small Business Consulting",
+      text: "Owners with ₹2–20 crore revenue and one problem they can’t get past. We find the real cause online, in half a day.",
       link: {
-        label: "Explore Small Business Growth & Coaching",
+        label: "Explore Small Business Consulting",
         href: "/services/small-business-consulting",
       },
     },

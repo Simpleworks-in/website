@@ -2,10 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import FaqList from "@/components/FaqList";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import { ProblemProvider, ProblemStart } from "@/components/ProblemChoice";
 import Reveal from "@/components/Reveal";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import type { RedHeading } from "@/content/home";
-import { ALSO, FAQ, HERO, HOW, SIGNS, STORY, WHO } from "@/content/msme";
+import { ALSO, ASK_AGAIN, BOOK, FAQ, HERO, HOW, PROBLEMS, SIGNS, STORY, WHO } from "@/content/msme";
 import { faqPageSchema, getFaqs, msmeFaqIds } from "@/lib/faqs";
 import { SHARE_IMAGE } from "@/lib/share-image";
 import { whatsappPageName } from "@/lib/whatsapp";
@@ -13,11 +14,11 @@ import s from "../../home.module.css";
 import c from "../../msme-business-coach/coach.module.css";
 import u from "../../startup-mentor-bengaluru/startup.module.css";
 import m from "./msme.module.css";
-import { ProblemPicker, ProblemProvider, ProblemStart, Said } from "./ProblemChoice";
+import { ProblemPicker, Said } from "./ProblemPicker";
 
 // /services/msme-consulting (handover, 24 Dec 2026): for an owner with one
 // problem he wants fixed. The problem he taps in section 4 follows him down the
-// page (ProblemChoice.tsx). Copy lives in content/msme.ts. No programme prices.
+// page (components/ProblemChoice.tsx). Copy lives in content/msme.ts. No programme prices.
 
 const WA_PAGE = whatsappPageName("/services/msme-consulting");
 const PORTRAIT = "/images/landing/prem-menon-portrait.webp";
@@ -94,7 +95,7 @@ function Title({ eyebrow, heading }: { eyebrow: string; heading: RedHeading }) {
 
 export default function MsmeConsultingPage() {
   return (
-    <ProblemProvider>
+    <ProblemProvider book={BOOK} askAgain={ASK_AGAIN} problems={PROBLEMS.length}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaMarkup) }} />
 
       {/* ── 1. BANNER ── */}

@@ -45,8 +45,8 @@ const serviceGroups = [
       },
       {
         href: "/services/small-business-consulting",
-        label: "Small Business Growth & Coaching",
-        line: "A working thinking partner for owners",
+        label: "Small Business Consulting",
+        line: "One problem, found online in half a day",
       },
       {
         href: "/services/family-business-consulting",
