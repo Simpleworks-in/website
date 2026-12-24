@@ -109,6 +109,7 @@ export const DEAL = {
     text: "In Bangalore? We can do the three hours at your office. For the other programmes, see ",
     link: { label: "Pricing", href: "/programmes" },
   },
+  larger: "Is your revenue above ₹20 crore? You can take the Diagnostic too, at the same fee.",
 };
 
 export const BRIEF = {

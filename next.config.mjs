@@ -91,6 +91,12 @@ const nextConfig = {
         destination: "/blog/how-to-choose-a-cofounder-for-your-startup",
         permanent: true,
       },
+      {
+        // Sold the same Diagnostic at the same fee (24 Dec 2026).
+        source: "/business-growth-review",
+        destination: "/services/small-business-consulting",
+        permanent: true,
+      },
     ];
   },
   async headers() {

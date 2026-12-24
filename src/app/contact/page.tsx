@@ -260,7 +260,7 @@ export default function ContactPage() {
                   <strong className="font-bold text-ink">A clear next step.</strong>{" "}
                   For most founders that&rsquo;s the{" "}
                   <Link
-                    href="/business-growth-review"
+                    href="/services/small-business-consulting"
                     className="text-red underline hover:no-underline"
                   >
                     Simple Diagnostic

@@ -39,7 +39,7 @@ const LIBRARY = [
   rich(
     "fees",
     "How much does an MSME consultant cost in India?",
-    `<p>Simpleworks publishes fixed fees: the Simple Diagnostic, also called the <a href="/business-growth-review">growth review</a>, is ${price("diagnostic")}; the Simple Reset is from ${price("reset30")}; Simple Counsel is ${price("counsel")} a month; and Simple Advisory is ${price("advisory")} a month. Custom work gets a fixed written quote.</p>`,
+    `<p>Simpleworks publishes fixed fees: the Simple Diagnostic, also called the <a href="/services/small-business-consulting">growth review</a>, is ${price("diagnostic")}; the Simple Reset is from ${price("reset30")}; Simple Counsel is ${price("counsel")} a month; and Simple Advisory is ${price("advisory")} a month. Custom work gets a fixed written quote.</p>`,
   ),
 
   // ── Shared facts (rewritten 16 Nov 2026; used by the homepage) ──
@@ -89,7 +89,7 @@ const LIBRARY = [
   rich(
     "fees-programmes",
     "What is your consulting fee?",
-    `<p>Every programme has a fixed fee, agreed before we start. The <a href="/business-growth-review">Simple Diagnostic</a>, also called the <a href="/business-growth-review">growth review</a>, is ${price("diagnostic")}. The Simple Reset is ${price("reset30")} for 30 days or ${price("reset60")} for 60 days. The Simple Counsel is ${price("counsel")} a month in person, with a minimum of three months. The Simple Advisory is ${price("advisory")} a month for two 90-minute sessions online, with a minimum of three months. A Custom Engagement gets a fixed written quote before we begin. There's no hourly billing.</p><p><a href="https://www.simpleworks.in/programmes">See full programme details →</a></p>`,
+    `<p>Every programme has a fixed fee, agreed before we start. The <a href="/services/small-business-consulting">Simple Diagnostic</a>, also called the <a href="/services/small-business-consulting">growth review</a>, is ${price("diagnostic")}. The Simple Reset is ${price("reset30")} for 30 days or ${price("reset60")} for 60 days. The Simple Counsel is ${price("counsel")} a month in person, with a minimum of three months. The Simple Advisory is ${price("advisory")} a month for two 90-minute sessions online, with a minimum of three months. A Custom Engagement gets a fixed written quote before we begin. There's no hourly billing.</p><p><a href="https://www.simpleworks.in/programmes">See full programme details →</a></p>`,
   ),
   rich(
     "duration",

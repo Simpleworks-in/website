@@ -1,5 +1,5 @@
 // Single source for programme prices. The homepage cards, the FAQ fee answers,
-// /programmes, /business-growth-review and every Offer in JSON-LD read from
+// /programmes, /services/small-business-consulting and every Offer in JSON-LD read from
 // here, so a price can never differ between pages. Change a fee here once.
 
 export const PRICES = {
@@ -35,7 +35,7 @@ export const offerCatalog = {
       name: "Simple Diagnostic",
       price: String(PRICES.diagnostic),
       priceCurrency: "INR",
-      url: `${SITE}/business-growth-review`,
+      url: `${SITE}/services/small-business-consulting`,
     },
     {
       "@type": "Offer",

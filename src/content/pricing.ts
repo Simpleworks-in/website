@@ -144,7 +144,7 @@ export const COVERS = {
       line: "A health check on the one problem you name.",
       prices: [`${price("diagnostic")} · half a day`],
       links: [
-        { label: "What the Diagnostic covers", href: "/business-growth-review" },
+        { label: "What the Diagnostic covers", href: "/services/small-business-consulting" },
         { label: "See a sample report", href: "/sample-diagnostic-report" },
       ],
       answers: [

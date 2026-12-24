@@ -381,7 +381,7 @@ export const PROGRAMMES = {
       price: price("diagnostic"),
       note: "One time · paid before we begin",
       desc: "One problem you name, worked through in a three-hour working session, then a one-hour walkthrough of what to do next.",
-      link: { label: "Simple Diagnostic details", href: "/business-growth-review" },
+      link: { label: "Simple Diagnostic details", href: "/services/small-business-consulting" },
     },
     {
       name: "Reset",

@@ -224,7 +224,7 @@ export default function FourPFrameworkPage() {
           </p>
           <div className="flex flex-wrap items-center gap-6">
             <Link
-              href="/business-growth-review"
+              href="/services/small-business-consulting"
               className="inline-block whitespace-nowrap rounded-[1px] border border-red px-9 py-4 font-serif text-[15px] text-red transition-colors hover:bg-red hover:text-white"
             >
               About the Diagnostic

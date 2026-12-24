@@ -225,6 +225,7 @@ export default function SmallBusinessConsultingPage() {
           </Link>
           .
         </p>
+        <p className={c.also}>{DEAL.larger}</p>
       </section>
 
       {/* ── 4. THE WRITTEN BRIEF ── */}
