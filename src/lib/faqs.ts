@@ -381,15 +381,6 @@ export const homeFaqIds = [
   "coaching-or-consulting",
 ] as const satisfies readonly FaqId[];
 
-/** The /services hub's four, in display order. None repeats a homepage answer
- *  word for word except "coaching-or-consulting". */
-export const hubFaqIds = [
-  "which-service",
-  "coaching-or-consulting",
-  "tax-compliance",
-  "getting-started-hub",
-] as const satisfies readonly FaqId[];
-
 /** /services/msme-consulting's five, in display order. */
 export const msmeFaqIds = [
   "msme-my-size",
