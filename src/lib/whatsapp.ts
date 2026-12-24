@@ -12,10 +12,15 @@ const PAGE_NAMES: Record<string, string> = {
   "/msme-business-coach": "business coach",
   "/services/small-business-consulting": "small business",
   "/client-success-stories": "client stories",
-  "/startup-mentor-bengaluru": "startup",
+  "/startup-mentor-bengaluru": "startup mentor",
   "/tamil-nadu-msme-consultant": "Tamil Nadu",
   "/about": "about",
   "/contact": "contact",
+};
+
+// Pages whose message is not the usual "I think you can help" (24 Dec 2026).
+const PAGE_MESSAGES: Record<string, string> = {
+  "startup mentor": "Hi Premraj, I'm on your website's startup mentor page. I want to start something new. Can we speak?",
 };
 
 /** The page name for a path, or null when the page has none. */
@@ -27,6 +32,7 @@ export function whatsappPageName(pathname: string | null | undefined): string | 
 }
 
 export function whatsappMessage(pageName: string | null): string {
+  if (pageName && PAGE_MESSAGES[pageName]) return PAGE_MESSAGES[pageName];
   return pageName
     ? `Hi Premraj, I'm on your website's ${pageName} page and I think you can help. Can we speak?`
     : "Hi Premraj, I found you through your website and I think you can help. Can we speak?";

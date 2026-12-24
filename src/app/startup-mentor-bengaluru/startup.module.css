@@ -1,0 +1,20 @@
+/* Styles only /startup-mentor-bengaluru needs, from startup-page-reference.html.
+   The rest come from app/home.module.css and the coach page. */
+
+/* Four boxes, two by two */
+@media (min-width: 768px) {
+  .four.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .four.four > article { grid-column: auto; }
+}
+
+/* Three steps side by side */
+.path { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 36px; }
+.path > article { margin: 0; display: flex; flex-direction: column; }
+.aim { margin-top: auto; }
+.yg { font-size: 14px; color: rgb(102 102 102); margin-top: 22px; padding-top: 16px; border-top: 0.5px solid rgb(201 201 201); }
+.get { font-size: 18px; line-height: 1.45; font-weight: 700; margin-top: 4px; }
+.father { font-size: 21px; line-height: 1.5; border-left: 2px solid var(--red); padding-left: 22px; margin-top: 32px; max-width: 800px; }
+@media (min-width: 1000px) {
+  .path { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .path > article { padding: 30px 28px; }
+}

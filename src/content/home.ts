@@ -6,6 +6,7 @@
 // and JSON-LD). "Premraj Menon" / "Premraj", never "Prem".
 
 import { price } from "@/lib/programmes";
+import type { HowToStartCopy } from "@/components/HowToStart";
 import { FACTS } from "../../content/facts";
 
 export type RedHeading = { text: string; red: string };
@@ -165,15 +166,33 @@ export const HOME_BLOG = {
   allLink: { label: "See all posts", href: "/blog" },
 };
 
-export const START = {
-  id: "start",
+export const START: HowToStartCopy = {
   eyebrow: "How to start",
-  heading: { text: "It starts with", red: "a conversation." },
-  steps: [
-    { title: "Talk to Premraj", text: "One message is enough. He will tell you honestly what he sees, and whether he can help." },
-    { title: "Agree what to fix first", text: "The next step depends on what your business needs. Scope and end date are clear before we begin." },
-    { title: "Fix it with your team", text: "We work alongside your people, until they run it without us." },
+  heading: { text: "What is holding", red: "your business back?" },
+  ask: "Tap the one that hurts most",
+  message: { before: "Hi Premraj, I'm on your website's home page. I need help because ", after: ". Can we speak?" },
+  startingWords: "something is stuck",
+  choices: [
+    { label: "Growth has stopped", words: "our growth has stopped" },
+    { label: "Ideas don’t turn into action", words: "our ideas don’t turn into action" },
+    { label: "Everything comes to me", words: "every decision comes to me" },
+    { label: "My team doesn’t take ownership", words: "my team doesn’t take ownership" },
+    { label: "Nothing is written down", words: "nothing is written down" },
+    { label: "I hear of problems too late", words: "I hear of problems too late" },
+    { label: "I am not sure", words: "something is stuck, and I am not sure what" },
   ],
+  steps: [
+    { title: "I reply within", red: "one business day", text: "Myself, not an assistant." },
+    { title: "We have a", red: "quick introductory call", text: "It is free. I tell you honestly what I see, and whether I can help." },
+    { title: "We agree", red: "what to fix first", text: "Scope and end date are clear before we begin." },
+  ],
+  dataCta: "final-cta",
+};
+
+export const START_FORM = {
+  before: "Prefer a form? ",
+  link: { label: "Fill in a short one", href: "/contact" },
+  after: `. I work with founder-led and family businesses with ${FACTS.revenueRange} in revenue.`,
 };
 
 // "Is this you?" replaced "Sound familiar?" and "What we do" (v3, Nov 2026).
@@ -405,24 +424,4 @@ export const FAQ_SECTION = {
   eyebrow: "Questions",
   heading: { text: "What owners ask before", red: "the first call." },
   allLink: { label: "See all questions", href: "/simpleworks-questions" },
-};
-
-export const CONTACT = {
-  heading: { text: "Tell Premraj", red: "where growth has stopped." },
-  lead: "Premraj reads and answers every message personally, within one business day. The first call is free.",
-  message: {
-    title: "Start with one message",
-    text: "One line about what is stuck is enough.",
-    whatsappCta: "contact-whatsapp",
-    calendar: {
-      term: "Book a time",
-      label: "Choose a slot in his calendar",
-      href: "https://calendar.app.google/rVCgwR2PUwPorN658",
-      dataCta: "contact-calendar",
-    },
-    callTerm: "Call",
-    emailTerm: "Email",
-  },
-  form: { title: "Or ask him to contact you", text: "Three details and the problem." },
-  fit: `Simpleworks works with founder-led and family businesses with ${FACTS.revenueRange} in revenue.`,
 };

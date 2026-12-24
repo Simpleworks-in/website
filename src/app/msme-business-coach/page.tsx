@@ -6,7 +6,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import StoryBoxes from "@/components/StoryBoxes";
 import FaqList from "@/components/FaqList";
-import ContactWays from "@/components/ContactWays";
+import HowToStart from "@/components/HowToStart";
 import { PRICES } from "@/lib/programmes";
 import { coachFaqIds, getFaqs } from "@/lib/faqs";
 import { SHARE_IMAGE } from "@/lib/share-image";
@@ -455,26 +455,7 @@ export default function MsmeBusinessCoachPage() {
 
       {/* ── 10. HOW TO START ── */}
       <section id="book" className={NEW_SECTION}>
-        <Title eyebrow={BOOK.eyebrow} heading={BOOK.heading} />
-        <div className={c.endg}>
-          <div className={`${s.cbox} ${s.wbox}`}>
-            <h3>{BOOK.title}</h3>
-            <p>{BOOK.text}</p>
-            <WhatsAppButton pageName={WA_PAGE} dataCta="final-cta" message={BOOK.message} large />
-            <ContactWays calendar={BOOK.calendar} callTerm={BOOK.callTerm} emailTerm={BOOK.emailTerm} />
-          </div>
-          <div className={s.cbox}>
-            <h3>{BOOK.nextTitle}</h3>
-            <ol className={c.next}>
-              {BOOK.next.map((step) => (
-                <li key={step.title}>
-                  <b>{step.title}</b>
-                  {step.text}
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
+        <HowToStart copy={BOOK} pageName={WA_PAGE} />
       </section>
 
       {/* ── 11. FROM THE BLOG ── */}

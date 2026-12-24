@@ -3,7 +3,6 @@
 // page: the coach page's first-month promise, GST, a price per hour, "most
 // popular", or a client or competitor's name.
 import { PRICES, price } from "@/lib/programmes";
-import { BOOK as COACH_BOOK } from "@/content/coach";
 
 export const TOP = {
   h1: "Business Consultant Fees & Programmes for MSMEs",
@@ -231,7 +230,7 @@ export const START = {
   text: "One line is enough. We have a short introductory call, and I tell you honestly whether I can help and which programme fits.",
   dataCta: "programmes-closing",
   message: "Hi Premraj, I'm on your website's pricing page. This is what is happening in my business: ",
-  calendar: COACH_BOOK.calendar,
-  callTerm: COACH_BOOK.callTerm,
-  emailTerm: COACH_BOOK.emailTerm,
+  calendar: { term: "Book a time", label: "Choose a slot in my calendar", href: "https://calendar.app.google/rVCgwR2PUwPorN658" },
+  callTerm: "Call",
+  emailTerm: "Email",
 };

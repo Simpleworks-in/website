@@ -3,6 +3,7 @@
 // "WhatsApp Premraj". No fee amounts in visible copy. The "I will not charge
 // you" promise appears on this page only.
 import { FACTS } from "../../content/facts";
+import type { HowToStartCopy } from "@/components/HowToStart";
 import { HOME_STORIES } from "@/content/home";
 
 export const HERO = {
@@ -146,21 +147,27 @@ export const FAQ = {
   allLink: { label: "See all questions", href: "/simpleworks-questions" },
 };
 
-export const BOOK = {
+export const BOOK: HowToStartCopy = {
   eyebrow: "How to start",
-  heading: { text: "Start with", red: "a conversation." },
-  title: "Which question are you stuck on?",
-  text: "Direction, customers, follow-through or focus. One line is enough.",
-  message: "Hi Premraj, I'm on your website's business coach page. The question I'm stuck on is: ",
-  calendar: { term: "Book a time", label: "Choose a slot in my calendar", href: "https://calendar.app.google/rVCgwR2PUwPorN658" },
-  callTerm: "Call",
-  emailTerm: "Email",
-  nextTitle: "What happens next",
-  next: [
-    { title: "I reply within one business day", text: "Myself, not an assistant." },
-    { title: "We have a quick introductory call", text: "I tell you honestly what I see, and whether I can help." },
-    { title: "You choose Counsel or Advisory", text: "You know the fee before we begin, and pay at the end of the month." },
+  heading: { text: "What are you", red: "stuck on?" },
+  ask: "Tap the one that sounds like you",
+  message: { before: "Hi Premraj, I'm on your website's business coach page. I need help because ", after: ". Can we speak?" },
+  startingWords: "something is stuck",
+  choices: [
+    { label: "I am not clear what to do next", words: "I am not clear what to do next" },
+    { label: "Sales have stopped growing", words: "sales have stopped growing" },
+    { label: "Managers don’t take ownership", words: "my managers don’t take ownership" },
+    { label: "Things don’t get done", words: "things don’t get done" },
+    { label: "Nothing is written down", words: "nothing is written down" },
+    { label: "My day goes in firefighting", words: "my whole day goes in firefighting" },
+    { label: "I am not sure", words: "something is stuck, and I am not sure what" },
   ],
+  steps: [
+    { title: "I reply within", red: "one business day", text: "Myself, not an assistant." },
+    { title: "We have a", red: "quick introductory call", text: "I tell you honestly what I see, and whether I can help." },
+    { title: "You choose", red: "Counsel or Advisory", text: "You know the fee before we begin, and pay at the end of the month." },
+  ],
+  dataCta: "final-cta",
 };
 
 export const BLOG = {

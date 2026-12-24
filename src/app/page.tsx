@@ -4,14 +4,12 @@ import type { CSSProperties } from "react";
 import { createReader } from "@keystatic/core/reader";
 import keystaticConfig from "../../keystatic.config";
 import Reveal from "@/components/Reveal";
-import ContactForm from "@/components/ContactForm";
+import HowToStart from "@/components/HowToStart";
 import { faqPageSchema, getFaqs, homeFaqIds } from "@/lib/faqs";
 import { whatsappPageName } from "@/lib/whatsapp";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import StoryBoxes from "@/components/StoryBoxes";
-import { FACTS } from "../../content/facts";
 import {
-  CONTACT,
   FAQ_SECTION,
   HERO,
   HOME_BLOG,
@@ -19,6 +17,7 @@ import {
   HOME_STORIES,
   SOLVE,
   START,
+  START_FORM,
   WHY,
   type RedHeading,
 } from "@/content/home";
@@ -121,8 +120,6 @@ function escapeHtml(text: string) {
 }
 
 export default async function HomePage() {
-  const formspreeId = process.env.NEXT_PUBLIC_FORMSPREE_ID ?? "YOUR_FORM_ID";
-  const formActionUrl = `https://formspree.io/f/${formspreeId}`;
   const blogCards = await getBlogCards();
   const { fix, time, review } = SOLVE;
   const { tracker } = review;
@@ -462,72 +459,18 @@ export default async function HomePage() {
         </Link>
       </section>
 
-      {/* ── 8. HOW TO START ── */}
-      <section id={START.id} className={NEW_SECTION}>
-        <Title eyebrow={START.eyebrow} heading={START.heading} />
-        <ol className={styles.steps}>
-          {START.steps.map((step, i) => (
-            <li key={step.title}>
-              <b aria-hidden="true">{i + 1}</b>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* ── 9. CONTACT ── continues from "How to start": no hairline, no top padding. */}
-      <section id="contact" className={`reveal pb-14 md:pb-[72px] ${PAD} ${styles.sec}`}>
-        <Title heading={CONTACT.heading} />
-        <p className={styles.lead}>{CONTACT.lead}</p>
-        <div className={styles.cgrid}>
-          <div className={`${styles.cbox} ${styles.wbox}`}>
-            <h3>{CONTACT.message.title}</h3>
-            <p>{CONTACT.message.text}</p>
-            <WhatsAppButton pageName={WA_PAGE} dataCta={CONTACT.message.whatsappCta} large />
-            <dl className={styles.ways}>
-              <div>
-                <dt>{CONTACT.message.calendar.term}</dt>
-                <dd>
-                  <a
-                    href={CONTACT.message.calendar.href}
-                    data-cta={CONTACT.message.calendar.dataCta}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {CONTACT.message.calendar.label} &rarr;
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt>{CONTACT.message.callTerm}</dt>
-                <dd>
-                  <a href={`tel:${FACTS.phone.replace(/\s/g, "")}`}>{FACTS.phone}</a>
-                </dd>
-              </div>
-              <div>
-                <dt>{CONTACT.message.emailTerm}</dt>
-                <dd>
-                  <a href={`mailto:${FACTS.email}`} data-cta="contact-email">
-                    {FACTS.email}
-                  </a>
-                </dd>
-              </div>
-            </dl>
-          </div>
-          <div className={styles.cbox}>
-            <h3>{CONTACT.form.title}</h3>
-            <p>{CONTACT.form.text}</p>
-            <ContactForm
-              formActionUrl={formActionUrl}
-              pageName={WA_PAGE}
-              source="home"
-              linkLocation="home-contact"
-              variant="home"
-            />
-          </div>
-        </div>
-        <p className={styles.cfit}>{CONTACT.fit}</p>
+      {/* ── 8. HOW TO START ── replaced the steps, contact box and form (24 Dec 2026). */}
+      <section id="start" className={`${NEW_SECTION} scroll-mt-12`}>
+        {/* Old /#contact links land here, level with /#start: 48px plus the section's padding. */}
+        <span id="contact" className="block scroll-mt-[104px] md:scroll-mt-[120px]" />
+        <HowToStart copy={START} pageName={WA_PAGE} />
+        <p className={styles.cfit}>
+          {START_FORM.before}
+          <Link href={START_FORM.link.href} className={styles.inline}>
+            {START_FORM.link.label}
+          </Link>
+          {START_FORM.after}
+        </p>
       </section>
 
       <Reveal />

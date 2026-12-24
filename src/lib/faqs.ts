@@ -226,36 +226,36 @@ const LIBRARY = [
     "How long does it take, and what does it cost?",
     `<p>Execution work usually starts with a Simple Reset, over 30 or 60 days. The 60-day version puts the weekly review in place with your team. After that, the Simple Counsel (in person) or the Simple Advisory (online) continues month by month, with a three-month minimum. Each has a fixed fee, so you know the cost before we begin.</p><p><a href="https://www.simpleworks.in/programmes">See all programmes and fees →</a></p>`,
   ),
-  // ── /startup-mentor-bengaluru ──
+  // ── /startup-mentor-bengaluru (handover, 24 Dec 2026), in display order ──
   {
-    id: "startup-saas-experience",
-    q: "My company is SaaS. Why would your experience help?",
-    a: "Premraj spent five years managing growth and product at an enterprise SaaS business, and before that built sales systems through dealers, distributors and telecom channels. The problem at your stage is the same one: making revenue predictable when it can no longer depend on one person. What he doesn’t bring is fundraising, product or engineering help, and he will say so on the first call.",
+    id: "startup-what-mentor-does",
+    q: "What does a startup mentor do?",
+    a: "A startup mentor helps you decide what to build, who to sell it to and what to do first, using experience you don’t have yet. I work with you one to one. The decisions stay yours.",
   },
   {
-    id: "startup-mentorship-programme",
-    q: "Do you run a startup mentorship programme?",
-    a: "Not a cohort programme. Accelerators work with ten or twenty startups at once on a fixed curriculum. Premraj works with a few founders at a time, one to one, on your business and the one constraint holding it back, through the Simple Counsel or the Simple Advisory.",
+    id: "startup-too-early",
+    q: "I only have an idea. Is it too early to talk?",
+    a: "No. It is the best time, because very little money has been spent. Many people look for a mentor for a business start-up after the shop is rented or the stock is bought. By then the choices are fewer.",
   },
   {
-    id: "startup-stage",
-    q: "What stage of startup do you work with?",
-    a: "Past product-market fit: you have paying customers and repeat revenue, and the question has moved from whether anyone will buy to whether anyone but you can sell it. In practice that is usually ₹2 crore ARR and above. Earlier than that, an accelerator will serve you better.",
+    id: "startup-distribution",
+    q: "Can you help me start a distribution business?",
+    a: "Yes. I have worked with dealers and distributors for most of my career. Before you sign with a company, we look at the margin, the stock you must hold, the credit you must give and how many shops you need to make it pay.",
+  },
+  {
+    id: "startup-no-family-business",
+    q: "My family does not own a business. Can you still help?",
+    a: "Yes, if you are putting in your own money and want an experienced view before you start. The founder in the story above came from a job in software startups.",
   },
   {
     id: "startup-equity",
-    q: "Do you take equity?",
-    a: "No. The work is on a fixed fee with no equity, so the only incentive is the quality of the advice.",
-  },
-  {
-    id: "startup-location",
-    q: "In person or online?",
-    a: "Both. The Simple Counsel is in person in Bangalore. The Simple Advisory is fully online, wherever you are in India, and the Simple Diagnostic can run in person or online.",
+    q: "Do you take a share in the business?",
+    a: "No. I work for a fixed fee and take no equity. I don’t help with raising funds, or with product engineering.",
   },
   rich(
-    "startup-duration-cost",
-    "How long does it take, and what does it cost?",
-    `<p>Most founders start with the Simple Diagnostic, a half-day session at ${price("diagnostic")}. After that, the Simple Counsel (${price("counsel")} a month, in person) or the Simple Advisory (${price("advisory")} a month, online) continues month by month, with a three-month minimum. Each has a fixed fee, agreed before we begin.</p><p><a href="https://www.simpleworks.in/programmes">See all programmes and fees →</a></p>`,
+    "startup-cost",
+    "What does it cost, and can we work online?",
+    `<p>Most people start with the Simple Diagnostic: half a day on one question, such as which idea to choose. It is ${price("diagnostic")}, in person or online. If you then want a new business mentor beside you every month, there is the Simple Counsel in person in Bengaluru, or the Simple Advisory online across India. All fees are on the <a href="/programmes">Pricing page</a>.</p>`,
   ),
   // ── /services/okr-consulting (handover 25 Nov; order fixed) ──
   {
@@ -429,12 +429,12 @@ export const executionFaqIds = [
 
 /** /startup-mentor-bengaluru's six, in display order. */
 export const startupFaqIds = [
-  "startup-saas-experience",
-  "startup-mentorship-programme",
-  "startup-stage",
+  "startup-what-mentor-does",
+  "startup-too-early",
+  "startup-distribution",
+  "startup-no-family-business",
   "startup-equity",
-  "startup-location",
-  "startup-duration-cost",
+  "startup-cost",
 ] as const satisfies readonly FaqId[];
 
 /** /services/okr-consulting's nine, in the handover's order. */
